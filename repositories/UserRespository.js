@@ -17,7 +17,6 @@ class AuthenticationRepository {
 
 	async stripeVerification(code) {
 		try {
-			console.log("code: stripeVerification", code);
 			const request = await Repository.post(`${baseUrl}${routes.stripeCodeVerification}`, { code });
 			return request.data;
 		} catch (error) {

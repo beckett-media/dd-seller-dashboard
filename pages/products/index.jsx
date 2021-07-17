@@ -8,6 +8,7 @@ import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
 import { getProductListings } from "~/store/product/action";
+import { getPublicGradedAndProductsListings } from "~/store/common/action";
 
 const { Option } = Select;
 const ProductPage = () => {
@@ -15,6 +16,7 @@ const ProductPage = () => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getProductListings());
+		dispatch(getPublicGradedAndProductsListings());
 	}, []);
 	return (
 		<ContainerDefault title="Products">

@@ -1,18 +1,48 @@
 import actionTypes from "./actionTypes";
 import { all, call, put, takeLatest, select } from "redux-saga/effects";
-import { getFilters, getPagination } from "./selectors";
+import { getPagination } from "./selectors";
 import ProductRespository from "~/repositories/ProductRespository";
+import { handleProductListLoading, handleProductLoading, setProductListings } from "./action";
+import Router from "next/router";
+import { notification } from "antd";
+const log = console.log;
 
 function* getProductListings() {
-	const filters = yield select(getFilters);
-	const pagination = yield select(getPagination);
+	try {
+		put(handleProductListLoading(true));
+		const pagination = yield select(getPagination);
+		const products = yield call(ProductRespository.productList, pagination);
+		put(setProductListings(pagination.page, products?.data?.listing || []));
+		put(handleProductListLoading(false));
+	} catch (error) {
+		log("error:getProductListings ", error);
+	}
 }
 
 function* addProduct({ product }) {
-	const { images, ...productRest } = product;
-	console.log("action: addProduct", { images, productRest });
-	const addedProduct = yield call(ProductRespository.createProduct, productRest);
-	console.log("addedProduct: ", addedProduct);
+	try {
+		yield put(handleProductLoading(true));
+		const { images = [], ...productRest } = product;
+		if (!productRest.isPublic) productRest.isPublic = false;
+		if (!productRest.cardId) productRest.cardId = "";
+		const addedProduct = yield call(ProductRespository.createProduct, productRest);
+
+		if (images && images.length) {
+			const listingId = addedProduct?.data?.listing?.id || null;
+
+			if (Boolean(listingId)) {
+				yield call(ProductRespository.addImagesToProduct, listingId, images);
+			}
+		}
+
+		yield put(handleProductLoading(false));
+		yield put(getProductListings());
+		Router.replace("/products");
+		notification.success({ message: "Created", description: "The product has been successfully created" });
+	} catch (error) {
+		notification.error({ message: "Error", description: "Something went wrong. Try again later" });
+		log("error:addProduct ", error);
+	}
 }
 
 export default function* rootSaga() {

@@ -4,10 +4,12 @@ import auth from "./auth/reducer";
 import app from "./app/reducer";
 import userInfo from "./userInfo/reducer";
 import product from "./product/reducer";
+import common from "./common/reducer";
 
 export default combineReducers({
 	auth,
 	app,
 	userInfo,
 	product,
+	common,
 });

@@ -1,5 +1,5 @@
 import React from "react";
-import { Tag, Input, Tooltip, Form, Upload, Modal } from "antd";
+import { message, Upload, Modal } from "antd";
 function getBase64(file) {
 	return new Promise((resolve, reject) => {
 		const reader = new FileReader();
@@ -36,6 +36,13 @@ class PicturesWall extends React.Component {
 			if (this.props.onChange) this.props.onChange(fileList);
 		});
 
+	beforeUpload = (file) => {
+		if (file.type !== "image/png") {
+			message.error(`${file.name} is not a png file`);
+		}
+		return file.type === "image/png" ? true : Upload.LIST_IGNORE;
+	};
+
 	render() {
 		const { previewVisible, previewImage, fileList, previewTitle } = this.state;
 		const uploadButton = (
@@ -46,7 +53,7 @@ class PicturesWall extends React.Component {
 		);
 		return (
 			<>
-				<Upload listType="picture-card" fileList={fileList} onPreview={this.handlePreview} onChange={this.handleChange}>
+				<Upload listType="picture-card" fileList={fileList} onPreview={this.handlePreview} onChange={this.handleChange} beforeUpload={this.beforeUpload}>
 					{fileList.length >= 8 ? null : uploadButton}
 				</Upload>
 				<Modal visible={previewVisible} title={previewTitle} footer={null} onCancel={this.handleCancel}>
@@ -58,3 +65,10 @@ class PicturesWall extends React.Component {
 }
 
 export default PicturesWall;
+
+/*
+ beforeUpload: file => {
+     
+    },
+
+*/

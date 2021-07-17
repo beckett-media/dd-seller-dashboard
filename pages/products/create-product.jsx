@@ -3,12 +3,16 @@ import ContainerDefault from "~/components/layouts/ContainerDefault";
 import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
-import { Input, Form, Switch, Row, Col } from "antd";
+import { Input, Form, Switch, Row, Select, InputNumber, Spin } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct } from "~/store/product/action";
+import { getPublicProductAndGrade } from "~/store/common/selectors";
+import { getProductCreateLoading } from "~/store/product/selectors";
 
-const CreateProductPage = () => {
+const { Option } = Select;
+
+const CreateProductPage = (props) => {
 	const dispatch = useDispatch();
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
@@ -18,11 +22,18 @@ const CreateProductPage = () => {
 		dispatch(createNewProduct(values));
 	};
 
+	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
+
 	return (
 		<ContainerDefault title="Create new product">
 			<HeaderDashboard title="Create Product" description="Martfury Create New Product " />
 			<section className="ps-new-item">
-				<Form className="ps-form ps-form--new-product" onFinish={handleProductSubmit} layout="vertical">
+				<Form
+					className="ps-form ps-form--new-product"
+					onFinish={handleProductSubmit}
+					layout="vertical"
+					initialValue={{ cardId: "", productId: "teamSetCard", gradeId: "Grade100", title: "sdf", description: "sdf", quantity: 1, price: 1, condition: "good", serialNumber: "2342343432", tags: ["sportsCard", "music"], isPublic: true, playerNames: ["Naem"] }}
+				>
 					<div className="ps-form__content">
 						<div className="row">
 							<div className="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
@@ -45,34 +56,34 @@ const CreateProductPage = () => {
 										</div>
 
 										<div className="form-group">
-											<Form.Item
-												label="Price"
-												name="price"
-												rules={[
-													{
-														required: true,
-														message: "Please input your price",
-													},
-												]}
-											>
-												<Input className="form-control" type="text" placeholder="" />
-											</Form.Item>
+											<Row align="middle" justify="space-between">
+												<Form.Item
+													label="Price"
+													name="price"
+													rules={[
+														{
+															required: true,
+															message: "Please input your price",
+														},
+													]}
+												>
+													<InputNumber className="form-control" type="text" placeholder="" />
+												</Form.Item>
+												<Form.Item
+													label="Quantity"
+													name="quantity"
+													rules={[
+														{
+															required: true,
+															message: "Please input your quantity",
+														},
+													]}
+												>
+													<InputNumber className="form-control" type="number" placeholder="" />
+												</Form.Item>
+											</Row>
 										</div>
 
-										<div className="form-group">
-											<Form.Item
-												label="Quantity"
-												name="quantity"
-												rules={[
-													{
-														required: true,
-														message: "Please input your quantity",
-													},
-												]}
-											>
-												<Input className="form-control" type="number" placeholder="" />
-											</Form.Item>
-										</div>
 										<div className="form-group">
 											<Form.Item
 												label="Product Condition"
@@ -108,7 +119,7 @@ const CreateProductPage = () => {
 												name="cardId"
 												rules={[
 													{
-														required: true,
+														required: false,
 														message: "Please input your Card Id",
 													},
 												]}
@@ -128,7 +139,10 @@ const CreateProductPage = () => {
 													},
 												]}
 											>
-												<Input className="form-control" type="text" placeholder="" />
+												<Select placeholder="Select a option" allowClear>
+													<Option value="">Choose</Option>
+													{publicProducts && publicProducts.length ? publicProducts.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
+												</Select>
 											</Form.Item>
 										</div>
 
@@ -143,7 +157,10 @@ const CreateProductPage = () => {
 													},
 												]}
 											>
-												<Input className="form-control" type="text" placeholder="" />
+												<Select placeholder="Select a option" allowClear>
+													<Option value="">Choose</Option>
+													{publicGrades && publicGrades.length ? publicGrades.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
+												</Select>
 											</Form.Item>
 										</div>
 
@@ -247,12 +264,16 @@ const CreateProductPage = () => {
 
 						<Row align="middle" justify="center">
 							<Form.Item name="isPublic" label="Is public" style={{ marginRight: 20 }}>
-								<Switch />
+								<Switch disabled={isLoading} />
 							</Form.Item>
 							<div>
-								<button className="ps-btn" type="submit">
-									Submit
-								</button>
+								{!isLoading ? (
+									<button disabled={isLoading} className="ps-btn" type="submit">
+										Submit
+									</button>
+								) : (
+									<Spin />
+								)}
 							</div>
 						</Row>
 					</div>
@@ -261,4 +282,12 @@ const CreateProductPage = () => {
 		</ContainerDefault>
 	);
 };
-export default connect((state) => state.app)(CreateProductPage);
+
+const connectStateToProps = (state) => {
+	return {
+		...getPublicProductAndGrade(state),
+		isLoading: getProductCreateLoading(state),
+	};
+};
+
+export default connect(connectStateToProps)(CreateProductPage);

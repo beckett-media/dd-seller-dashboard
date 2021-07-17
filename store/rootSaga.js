@@ -3,7 +3,8 @@ import AppSaga from "./app/saga";
 import AuthSaga from "./auth/saga";
 import UserSaga from "./userInfo/saga";
 import ProductSaga from "./product/saga";
+import CommonSaga from "./common/saga";
 
 export default function* rootSaga() {
-	yield all([AppSaga(), AuthSaga(), UserSaga(), ProductSaga()]);
+	yield all([AppSaga(), AuthSaga(), UserSaga(), ProductSaga(), CommonSaga()]);
 }
