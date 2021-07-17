@@ -10,6 +10,7 @@ import { toggleDrawerMenu } from "~/store/app/action";
 import { getProductListings } from "~/store/product/action";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
 import { getCurrentProductList } from "~/store/product/selectors";
+import Authenticated from "~/repositories/AuthHoc";
 
 const { Option } = Select;
 const ProductPage = (props) => {
@@ -92,4 +93,4 @@ const connectStateToProps = (state) => {
 	};
 };
 
-export default connect(connectStateToProps)(ProductPage);
+export default connect(connectStateToProps)(Authenticated(ProductPage));

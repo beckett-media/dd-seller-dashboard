@@ -22,7 +22,7 @@ instance.interceptors.request.use(
 	(config) => {
 		const _xAuthToken = localStorage.getItem(`${appName}_xAuthToken`) || null;
 		if (_xAuthToken) config.headers["x-auth-token"] = _xAuthToken;
-		if ((config.url || "").indexOf("/update-lsiting-images") > -1) config.headers["Content-Type"] = "multipart/form-data";
+		if ((config.url || "").indexOf("/update-lsiting-images") > -1 || (config.url || "").indexOf("/add-update-profile-picture") > -1) config.headers["Content-Type"] = "multipart/form-data";
 		return config;
 	},
 	(error) => {

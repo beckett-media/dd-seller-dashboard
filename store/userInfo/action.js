@@ -11,3 +11,11 @@ export function toggleUserInfoLoading(value) {
 export function verifyStripeToken(code) {
 	return { type: actionTypes.STRIPE_CODE_VERIFICTION_REQUEST, code };
 }
+
+export function updateUserName(userName) {
+	return { type: actionTypes.UPDATE_USER_NAME, userName };
+}
+
+export function updateProfilePhoto(image) {
+	return { type: actionTypes.UPDATE_PROFILE_PHOTO, image };
+}
