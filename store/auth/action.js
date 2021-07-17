@@ -7,8 +7,8 @@ export function register(payload) {
 	return { type: actionTypes.SIGNUP_REQUEST, payload };
 }
 
-export function loginSuccess() {
-	return { type: actionTypes.LOGIN_SUCCESS };
+export function loginSuccess(user) {
+	return { type: actionTypes.LOGIN_SUCCESS, user };
 }
 
 export function signUpSuccess() {

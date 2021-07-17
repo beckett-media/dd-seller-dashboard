@@ -2,6 +2,7 @@ import actionTypes from "./actionTypes";
 
 export const initState = {
 	isLoggedIn: false,
+	user: null,
 };
 
 function reducer(state = initState, action) {
@@ -9,7 +10,7 @@ function reducer(state = initState, action) {
 		case actionTypes.LOGIN_SUCCESS:
 			return {
 				...state,
-				...{ isLoggedIn: true },
+				...{ isLoggedIn: true, user: action.user },
 			};
 		case actionTypes.LOGOUT_SUCCESS:
 			return {

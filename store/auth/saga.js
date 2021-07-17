@@ -2,7 +2,7 @@ import AuthService from "~/repositories/AuthenticationRespository";
 import { all, call, put, takeLatest } from "redux-saga/effects";
 import { notification } from "antd";
 import actionTypes from "./actionTypes";
-import { logOutSuccess } from "./action";
+import { loginSuccess, logOutSuccess } from "./action";
 import { appName } from "~/repositories/Repository";
 
 const modalSuccess = (type) => {
@@ -31,11 +31,9 @@ function* signUpSaga(action) {
 function* loginSaga(action) {
 	try {
 		const { payload, tokens } = yield call(AuthService.login, action.payload);
-		for (const key of Object.keys(tokens)) {
-			localStorage.setItem(`${appName}_${key}`, tokens[key]);
-		}
-
+		for (const key of Object.keys(tokens)) localStorage.setItem(`${appName}_${key}`, tokens[key]);
 		modalSuccess("success");
+		yield put(loginSuccess(payload.user));
 	} catch (error) {
 		throw error;
 	}
@@ -43,7 +41,10 @@ function* loginSaga(action) {
 
 function* logOutSaga() {
 	try {
+		yield call(AuthService.logout);
 		yield put(logOutSuccess());
+		localStorage.removeItem(`${appName}_xAuthToken`);
+		localStorage.removeItem(`${appName}_refreshToken`);
 		modalWarning("warning");
 	} catch (err) {}
 }
@@ -51,5 +52,6 @@ function* logOutSaga() {
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.SIGNUP_REQUEST, signUpSaga)]);
 	yield all([takeLatest(actionTypes.LOGIN_REQUEST, loginSaga)]);
+
 	yield all([takeLatest(actionTypes.LOGOUT, logOutSaga)]);
 }

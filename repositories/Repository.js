@@ -13,10 +13,14 @@ export const customHeaders = {
 
 export const baseUrl = `${baseDomain}`;
 
-axios.interceptors.request.use(
+const instance = axios.create({
+	baseUrl,
+	headers: customHeaders,
+});
+
+instance.interceptors.request.use(
 	(config) => {
 		const _xAuthToken = localStorage.getItem(`${appName}_xAuthToken`) || null;
-		console.log("_xAuthToken: interceptors.request", _xAuthToken);
 		if (_xAuthToken) config.headers["x-auth-token"] = _xAuthToken;
 		return config;
 	},
@@ -24,11 +28,7 @@ axios.interceptors.request.use(
 		return Promise.reject(error);
 	}
 );
-
-export default axios.create({
-	baseUrl,
-	headers: customHeaders,
-});
+export default instance;
 
 export const serializeQuery = (query) => {
 	return Object.keys(query)

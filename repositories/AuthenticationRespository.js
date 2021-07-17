@@ -5,6 +5,7 @@ const randomstring = require("randomstring");
 const routes = {
 	register: "/user/register-user",
 	login: "/authenticate/sign-in-user",
+	logout: "/authenticate/sign-out",
 };
 
 const deviceToken = randomstring.generate();
@@ -28,6 +29,14 @@ class AuthenticationRepository {
 			const xAuthToken = request.headers["x-auth-token"];
 			const refreshToken = request.headers["x-refresh-token"];
 			return { tokens: { xAuthToken, refreshToken }, payload: request.data };
+		} catch (error) {
+			throw error;
+		}
+	}
+	async logout() {
+		try {
+			const val = await Repository.post(`${baseUrl}${routes.logout}`, { deviceToken });
+			console.log("val: ", val);
 		} catch (error) {
 			throw error;
 		}
