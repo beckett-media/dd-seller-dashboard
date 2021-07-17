@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import Link from "next/link";
-import Router from "next/router";
+
 import { register } from "../../../store/auth/action";
 
 import { Form, Input } from "antd";
@@ -14,7 +14,7 @@ class Register extends Component {
 
 	onFinish = (values) => {
 		this.props.dispatch(register(values));
-		Router.push("/account/login");
+		//  Router.push("/account/stripe");
 	};
 
 	onFinishFailed = (errorInfo) => {};

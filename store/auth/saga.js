@@ -5,6 +5,7 @@ import actionTypes from "./actionTypes";
 import { loginSuccess, logOutSuccess } from "./action";
 import { appName } from "~/repositories/Repository";
 import { toggleUserInfoLoading } from "../userInfo/action";
+import Router from "next/router";
 
 const modalSuccess = (type) => {
 	notification[type]({
@@ -22,8 +23,12 @@ const modalWarning = (type) => {
 
 function* signUpSaga(action) {
 	try {
-		yield call(AuthService.register, action.payload);
+		const { payload, tokens } = yield call(AuthService.register, action.payload);
+		for (const key of Object.keys(tokens)) localStorage.setItem(`${appName}_${key}`, tokens[key]);
 		modalSuccess("success");
+		yield put(loginSuccess(payload.user));
+		yield put(toggleUserInfoLoading(false));
+		Router.replace("/account/stripe");
 	} catch (err) {
 		throw err;
 	}
@@ -54,6 +59,5 @@ function* logOutSaga() {
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.SIGNUP_REQUEST, signUpSaga)]);
 	yield all([takeLatest(actionTypes.LOGIN_REQUEST, loginSaga)]);
-
 	yield all([takeLatest(actionTypes.LOGOUT, logOutSaga)]);
 }
