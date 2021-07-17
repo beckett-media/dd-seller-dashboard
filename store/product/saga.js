@@ -12,8 +12,8 @@ function* getProductListings() {
 		put(handleProductListLoading(true));
 		const pagination = yield select(getPagination);
 		const products = yield call(ProductRespository.productList, pagination);
-		put(setProductListings(pagination.page, products?.data?.listing || []));
-		put(handleProductListLoading(false));
+		yield put(setProductListings(pagination.page, products?.data?.listing || []));
+		yield put(handleProductListLoading(false));
 	} catch (error) {
 		log("error:getProductListings ", error);
 	}

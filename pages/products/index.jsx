@@ -9,15 +9,19 @@ import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
 import { getProductListings } from "~/store/product/action";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
+import { getCurrentProductList } from "~/store/product/selectors";
 
 const { Option } = Select;
-const ProductPage = () => {
+const ProductPage = (props) => {
 	const dispatch = useDispatch();
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getProductListings());
 		dispatch(getPublicGradedAndProductsListings());
 	}, []);
+
+	const { list } = props;
+
 	return (
 		<ContainerDefault title="Products">
 			<HeaderDashboard title="Products" description="Martfury Product Listing " />
@@ -30,7 +34,7 @@ const ProductPage = () => {
 						</a>
 					</Link>
 				</div>
-				<div className="ps-section__header">
+				{/* <div className="ps-section__header">
 					<div className="ps-section__filter">
 						<form className="ps-form--filter" action="index.html" method="get">
 							<div className="ps-form__left">
@@ -69,16 +73,23 @@ const ProductPage = () => {
 							</button>
 						</form>
 					</div>
-				</div>
+				</div> */}
 				<div className="ps-section__content">
-					<TableProjectItems />
+					<TableProjectItems list={list || []} />
 				</div>
-				<div className="ps-section__footer">
+				{/* <div className="ps-section__footer">
 					<p>Show 10 in 30 items.</p>
 					<Pagination />
-				</div>
+				</div> */}
 			</section>
 		</ContainerDefault>
 	);
 };
-export default connect((state) => state.app)(ProductPage);
+
+const connectStateToProps = (state) => {
+	return {
+		list: getCurrentProductList(state),
+	};
+};
+
+export default connect(connectStateToProps)(ProductPage);

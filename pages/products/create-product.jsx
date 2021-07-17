@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import ContainerDefault from "~/components/layouts/ContainerDefault";
 import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
@@ -9,13 +9,26 @@ import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading } from "~/store/product/selectors";
+import { useRouter } from "next/router";
 
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
+	const formRef = useRef();
+
+	const router = useRouter();
+
 	const dispatch = useDispatch();
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
+
+		if (Boolean(router?.query?.editValue)) {
+			const value = JSON.parse(router.query.editValue);
+
+			formRef.current.setFieldsValue({
+				...value,
+			});
+		}
 	}, []);
 
 	const handleProductSubmit = (values) => {
@@ -29,6 +42,7 @@ const CreateProductPage = (props) => {
 			<HeaderDashboard title="Create Product" description="Martfury Create New Product " />
 			<section className="ps-new-item">
 				<Form
+					ref={formRef}
 					className="ps-form ps-form--new-product"
 					onFinish={handleProductSubmit}
 					layout="vertical"
@@ -260,10 +274,12 @@ const CreateProductPage = (props) => {
 						</div>
 					</div>
 					<div className="ps-form__bottom">
-						<button className="ps-btn ps-btn--gray">Cancel</button>
+						<button onClick={() => router.replace("/products")} className="ps-btn ps-btn--gray">
+							Cancel
+						</button>
 
 						<Row align="middle" justify="center">
-							<Form.Item name="isPublic" label="Is public" style={{ marginRight: 20 }}>
+							<Form.Item name="isPublic" label="Publish" style={{ marginRight: 20 }}>
 								<Switch disabled={isLoading} />
 							</Form.Item>
 							<div>
