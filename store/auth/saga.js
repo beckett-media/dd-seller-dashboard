@@ -4,6 +4,7 @@ import { notification } from "antd";
 import actionTypes from "./actionTypes";
 import { loginSuccess, logOutSuccess } from "./action";
 import { appName } from "~/repositories/Repository";
+import { toggleUserInfoLoading } from "../userInfo/action";
 
 const modalSuccess = (type) => {
 	notification[type]({
@@ -34,6 +35,7 @@ function* loginSaga(action) {
 		for (const key of Object.keys(tokens)) localStorage.setItem(`${appName}_${key}`, tokens[key]);
 		modalSuccess("success");
 		yield put(loginSuccess(payload.user));
+		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
 		throw error;
 	}

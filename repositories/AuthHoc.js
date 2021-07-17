@@ -8,6 +8,7 @@ import { getUserInfoLoading } from "~/store/userInfo/selectors";
 const Wrapper = (WrappedComponent) => {
 	return (props) => {
 		const [isAuthenticated, loading] = checkUserAuthentication();
+
 		if (loading) return <div>...loading</div>;
 		if (isAuthenticated && !loading) return <WrappedComponent {...props} />;
 		else

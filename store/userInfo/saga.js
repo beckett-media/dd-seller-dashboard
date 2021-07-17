@@ -6,12 +6,12 @@ import { toggleUserInfoLoading } from "./action";
 
 function* getUserDetails() {
 	try {
-		put(toggleUserInfoLoading());
+		put(toggleUserInfoLoading(true));
 		const userInfo = yield call(UserService.getUserInfo);
 		yield put(loginSuccess(userInfo.user));
-		yield put(toggleUserInfoLoading());
+		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
-		yield put(toggleUserInfoLoading());
+		yield put(toggleUserInfoLoading(false));
 		yield put(logOutSuccess());
 	}
 }

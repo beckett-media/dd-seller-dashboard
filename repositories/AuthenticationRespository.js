@@ -36,7 +36,6 @@ class AuthenticationRepository {
 	async logout() {
 		try {
 			const val = await Repository.post(`${baseUrl}${routes.logout}`, { deviceToken });
-			console.log("val: ", val);
 		} catch (error) {
 			throw error;
 		}

@@ -9,7 +9,7 @@ function reducer(state = initState, action) {
 		case actionTypes.TOGGLE_USER_INFO_LOADING:
 			return {
 				...state,
-				isUserInfoLoading: !state.isUserInfoLoading,
+				isUserInfoLoading: action.hasOwnProperty("value") ? action.value : !state.isUserInfoLoading,
 			};
 		default:
 			return state;
