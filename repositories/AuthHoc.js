@@ -4,19 +4,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { isUserAuthenticated, getUserInfo } from "~/store/auth/selectors";
 import { getUserDetails } from "~/store/userInfo/action";
 import { getUserInfoLoading } from "~/store/userInfo/selectors";
-
+import Router from "next/router";
 const Wrapper = (WrappedComponent) => {
 	return (props) => {
 		const [isAuthenticated, loading] = checkUserAuthentication();
 
 		if (loading) return <div>...loading</div>;
 		if (isAuthenticated && !loading) return <WrappedComponent {...props} />;
-		else
-			return (
-				<>
-					<Link href="/account/login">go to login</Link>
-				</>
-			);
+		else return <GoToLogin />;
 	};
 };
 
@@ -30,4 +25,12 @@ const checkUserAuthentication = () => {
 	const isAuthenticated = useSelector(isUserAuthenticated);
 	const userInfoLoading = useSelector(getUserInfoLoading);
 	return [isAuthenticated, userInfoLoading];
+};
+
+const GoToLogin = () => {
+	React.useEffect(() => {
+		Router.push("/account/login");
+	}, []);
+
+	return <React.Fragment />;
 };
