@@ -32,6 +32,7 @@ const CreateProductPage = (props) => {
 	}, []);
 
 	const handleProductSubmit = (values) => {
+		console.log("values: ", values);
 		dispatch(createNewProduct(values));
 	};
 

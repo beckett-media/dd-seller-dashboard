@@ -9,6 +9,7 @@ export function setProductListings(page, lists) {
 }
 
 export function createNewProduct(product) {
+	console.log("product: createNewProduct", product);
 	return { type: actionTypes.ADD_NEW_PRODUCT_REQUEST, product };
 }
 

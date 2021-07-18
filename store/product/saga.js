@@ -2,7 +2,7 @@ import actionTypes from "./actionTypes";
 import { all, call, put, takeLatest, select } from "redux-saga/effects";
 import { getPagination } from "./selectors";
 import ProductRespository from "~/repositories/ProductRespository";
-import { handleProductListLoading, handleProductLoading, setProductListings } from "./action";
+import { handleProductListLoading, handleProductLoading, setProductListings, getProductListings as getMainProductListings } from "./action";
 import Router from "next/router";
 import { notification } from "antd";
 const log = console.log;
@@ -36,7 +36,7 @@ function* addProduct({ product }) {
 		}
 
 		yield put(handleProductLoading(false));
-		yield put(getProductListings());
+		yield put(getMainProductListings());
 		Router.replace("/products");
 		notification.success({ message: "Created", description: "The product has been successfully created" });
 	} catch (error) {
