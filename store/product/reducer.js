@@ -4,7 +4,7 @@ export const initState = {
 	lists: {},
 	isListLoading: true,
 	filters: {},
-	pagination: { page: 1, perPage: 10 },
+	pagination: { page: 1, perPage: 100 },
 	isProductCreateLoading: false,
 	gradesList: [],
 };
@@ -27,7 +27,7 @@ function reducer(state = initState, action) {
 				...state,
 				lists: {
 					...state.lists,
-					[action.page]: [...(state.lists[action.page] || []), ...action.lists],
+					[action.page]: action.lists,
 				},
 			};
 
