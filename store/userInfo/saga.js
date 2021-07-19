@@ -40,7 +40,7 @@ function* stripeCodeVerification(action) {
 function* updateUserName({ userName }) {
 	try {
 		const userInfo = yield call(UserService.updateUserName, userName);
-		yield put(loginSuccess(userInfo.user));
+		yield put(loginSuccess(userInfo.data.user));
 		notification.success({ message: "Updated", description: "User Name Updated" });
 	} catch (error) {
 		notification.error({ message: "Failed", description: error });
@@ -49,7 +49,6 @@ function* updateUserName({ userName }) {
 
 function* updateProfilePhoto({ image, callback }) {
 	try {
-		console.log("callback: ", callback);
 		const userInfo = yield call(UserService.updateProfilePhoto, image);
 
 		yield put(loginSuccess({ ...userInfo.data.user, number: Math.random() }));
