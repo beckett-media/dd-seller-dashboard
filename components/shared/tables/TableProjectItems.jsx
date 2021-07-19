@@ -1,10 +1,114 @@
 import React from "react";
 import DropdownAction from "~/components/elements/basic/DropdownAction";
 import Router from "next/router";
+import { Table } from "antd";
+
+/*
+<th>ID</th>
+						<th>Name</th>
+						<th>Quantity</th>
+						<th>Condition</th>
+						<th>Grade</th>
+						<th>Price</th>
+						<th>Tags</th>
+						<th>PlayerNames</th>
+						<th>Date</th>
+
+*/
 
 const TableProjectItems = ({ list = [] }) => {
+	const tableData = list;
+
+	const tableColumn = [
+		{
+			title: "Id",
+			dataIndex: "id",
+			rowKey: "id",
+			key: "invoiceId",
+			render: (text, record) => record.id,
+		},
+		{
+			title: "Name",
+			dataIndex: "Name",
+			rowKey: "Name",
+			key: "Name",
+			render: (text, record) => record.title,
+		},
+		{
+			title: "Quantity",
+			rowKey: "Quantity",
+			dataIndex: "Quantity",
+			key: "Quantity",
+			render: (text, item) => <strong>{item.quantity || ""}</strong>,
+		},
+		{
+			title: "Condition",
+			rowKey: "Condition",
+			dataIndex: "Condition",
+			key: "Condition",
+			render: (text, item) => item.condition || "",
+		},
+
+		{
+			title: "Grade",
+			rowKey: "Grade",
+			dataIndex: "Grade",
+			key: "Grade",
+			render: (text, item) => item.grade || "",
+		},
+
+		{
+			title: "Price",
+			rowKey: "Price",
+			dataIndex: "Price",
+			key: "Price",
+			render: (text, item) => <strong>{item.price || "N/A"}</strong>,
+		},
+
+		{
+			title: "Tags",
+			rowKey: "Tags",
+			dataIndex: "Tags",
+			key: "Tags",
+			render: (text, item) => (
+				<p className="ps-item-categories">
+					{item.tags.map((tag) => (
+						<a key={tag}>{tag}</a>
+					))}
+				</p>
+			),
+		},
+
+		{
+			title: "PlayerNames",
+			rowKey: "PlayerNames",
+			dataIndex: "PlayerNames",
+			key: "PlayerNames",
+			render: (text, item) => (
+				<p className="ps-item-categories">
+					{item.playerNames.map((tag) => (
+						<a key={tag}>{tag}</a>
+					))}
+				</p>
+			),
+		},
+
+		{
+			title: "Date",
+			rowKey: "Date",
+			dataIndex: "Date",
+			key: "Date",
+			render: (text, item) => item.updatedAt,
+		},
+	];
+	return (
+		<div className="table-responsive">
+			{" "}
+			<Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id || record._id} />
+		</div>
+	);
+
 	const onMenuClick = (key, value) => {
-		console.log("key, value: ", key, value);
 		if (key === "edit") {
 			Router.push({
 				pathname: "/products/create-product",

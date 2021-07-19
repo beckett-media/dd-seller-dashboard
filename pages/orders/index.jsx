@@ -25,22 +25,22 @@ const OrdersPage = (props) => {
 					<div className="ps-section__filter">
 						<form className="ps-form--filter" action="index.html" method="get">
 							<div className="ps-form__left">
-								<div className="form-group">
+								{/* <div className="form-group">
 									<input className="form-control" type="text" placeholder="Search..." />
-								</div>
-								<div className="form-group">
+								</div> */}
+								{/* <div className="form-group">
 									<Select placeholder="Status" className="ps-ant-dropdown" listItemHeight={20}>
 										<Option value="active">Active</Option>
 										<Option value="in-active">InActive</Option>
 									</Select>
-								</div>
+								</div> */}
 							</div>
-							<div className="ps-form__right">
+							{/* <div className="ps-form__right">
 								<button className="ps-btn ps-btn--gray">
 									<i className="icon icon-funnel mr-2"></i>
 									Filter
 								</button>
-							</div>
+							</div> */}
 						</form>
 					</div>
 					{/* <div className="ps-section__actions">

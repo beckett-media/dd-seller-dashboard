@@ -22,7 +22,7 @@ function* getProductListings() {
 function* addProduct({ product }) {
 	try {
 		yield put(handleProductLoading(true));
-		throw "eror";
+
 		const { images = [], ...productRest } = product;
 		if (!productRest.isPublic) productRest.isPublic = false;
 		if (!productRest.cardId) productRest.cardId = "";

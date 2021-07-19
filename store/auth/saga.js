@@ -53,6 +53,7 @@ function* logOutSaga() {
 		localStorage.removeItem(`${appName}_xAuthToken`);
 		localStorage.removeItem(`${appName}_refreshToken`);
 		modalWarning("warning");
+		Router.replace("/account/login");
 	} catch (err) {}
 }
 
