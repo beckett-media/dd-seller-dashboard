@@ -8,6 +8,7 @@ export function register(payload) {
 }
 
 export function loginSuccess(user) {
+	console.log("user: loginSuccess", user);
 	return { type: actionTypes.LOGIN_SUCCESS, user };
 }
 

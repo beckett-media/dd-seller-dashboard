@@ -22,6 +22,7 @@ function* getProductListings() {
 function* addProduct({ product }) {
 	try {
 		yield put(handleProductLoading(true));
+		throw "eror";
 		const { images = [], ...productRest } = product;
 		if (!productRest.isPublic) productRest.isPublic = false;
 		if (!productRest.cardId) productRest.cardId = "";
@@ -41,6 +42,8 @@ function* addProduct({ product }) {
 		notification.success({ message: "Created", description: "The product has been successfully created" });
 	} catch (error) {
 		notification.error({ message: "Error", description: "Something went wrong. Try again later" });
+		yield put(handleProductLoading(false));
+		console.log("dsa");
 		log("error:addProduct ", error);
 	}
 }

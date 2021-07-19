@@ -8,10 +8,13 @@ import { useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
 import CardTopCountries from "~/components/shared/cards/CardTopCountries";
 import Authenticated from "~/repositories/AuthHoc";
+import Router from "next/router";
 
 const Index = () => {
 	const dispatch = useDispatch();
 	useEffect(() => {
+		Router.replace("/products");
+		return;
 		dispatch(toggleDrawerMenu(false));
 	}, []);
 

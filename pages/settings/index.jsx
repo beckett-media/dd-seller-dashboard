@@ -14,9 +14,9 @@ const SettingsPage = (props) => {
 		dispatch(toggleDrawerMenu(false));
 	}, []);
 
-	const { userInfo } = props;
+	const { userInfo = {} } = props;
 
-	const profilePhoto = userInfo.profilePicture;
+	const profilePhoto = userInfo?.profilePicture;
 
 	return (
 		<ContainerDefault title="Settings">

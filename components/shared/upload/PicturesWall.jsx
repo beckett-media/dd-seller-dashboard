@@ -1,6 +1,6 @@
 import React from "react";
 import { message, Upload, Modal } from "antd";
-function getBase64(file) {
+export function getBase64(file) {
 	return new Promise((resolve, reject) => {
 		const reader = new FileReader();
 		reader.readAsDataURL(file);

@@ -1,22 +1,40 @@
 import React from "react";
-import { Avatar, Upload } from "antd";
+import { Avatar, Upload, Spin, Row } from "antd";
 import { useDispatch } from "react-redux";
 import { updateProfilePhoto } from "~/store/userInfo/action";
 import { baseUrl } from "~/repositories/Repository";
+import { useState } from "react";
+import { getBase64 } from "./PicturesWall";
 
 const AvatarUpload = ({ profilePhoto }) => {
+	const [isloadingComplete, setLoading] = useState(true);
+
 	const dispatch = useDispatch();
 
-	const onChange = ({ fileList }) => {
-		dispatch(updateProfilePhoto(fileList[0]));
+	const onFileUploadComplete = (file) => {
+		if (!file) return setLoading(true);
+		getBase64(file.originFileObj).then((base64) => {
+			setLoading(base64);
+		});
 	};
+
+	const onChange = (payload) => {
+		const { file } = payload;
+
+		if (!isloadingComplete) return;
+
+		setLoading(true);
+		dispatch(updateProfilePhoto(file, (item) => onFileUploadComplete(item)));
+	};
+
+	const url = `${baseUrl}/${profilePhoto}`;
 
 	return (
 		<>
-			<Upload onChange={onChange}>
+			<Upload multiple={false} maxCount={1} onChange={onChange}>
 				<div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-					<Avatar {...(profilePhoto ? { src: `${baseUrl}/${profilePhoto}` } : {})} size={200}>
-						{"user"}
+					<Avatar {...(profilePhoto && isloadingComplete ? { src: typeof isloadingComplete === "string" ? isloadingComplete : url } : {})} size={200}>
+						{!isloadingComplete ? <Spin /> : "User"}
 					</Avatar>
 				</div>
 			</Upload>

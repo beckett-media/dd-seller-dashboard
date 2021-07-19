@@ -10,6 +10,7 @@ import { createNewProduct } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading } from "~/store/product/selectors";
 import { useRouter } from "next/router";
+import { getPublicGradedAndProductsListings } from "~/store/common/action";
 
 const { Option } = Select;
 
@@ -19,9 +20,10 @@ const CreateProductPage = (props) => {
 	const router = useRouter();
 
 	const dispatch = useDispatch();
+
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
-
+		dispatch(getPublicGradedAndProductsListings());
 		if (Boolean(router?.query?.editValue)) {
 			const value = JSON.parse(router.query.editValue);
 
@@ -32,7 +34,6 @@ const CreateProductPage = (props) => {
 	}, []);
 
 	const handleProductSubmit = (values) => {
-		console.log("values: ", values);
 		dispatch(createNewProduct(values));
 	};
 
@@ -155,7 +156,9 @@ const CreateProductPage = (props) => {
 												]}
 											>
 												<Select placeholder="Select a option" allowClear>
-													<Option value="">Choose</Option>
+													<Option disabled value="">
+														Choose
+													</Option>
 													{publicProducts && publicProducts.length ? publicProducts.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
 												</Select>
 											</Form.Item>
@@ -173,7 +176,9 @@ const CreateProductPage = (props) => {
 												]}
 											>
 												<Select placeholder="Select a option" allowClear>
-													<Option value="">Choose</Option>
+													<Option disabled value="">
+														Choose
+													</Option>
 													{publicGrades && publicGrades.length ? publicGrades.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
 												</Select>
 											</Form.Item>

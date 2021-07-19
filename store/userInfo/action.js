@@ -16,6 +16,6 @@ export function updateUserName(userName) {
 	return { type: actionTypes.UPDATE_USER_NAME, userName };
 }
 
-export function updateProfilePhoto(image) {
-	return { type: actionTypes.UPDATE_PROFILE_PHOTO, image };
+export function updateProfilePhoto(image, callback) {
+	return { type: actionTypes.UPDATE_PROFILE_PHOTO, image, callback };
 }

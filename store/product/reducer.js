@@ -12,6 +12,7 @@ export const initState = {
 function reducer(state = initState, action) {
 	switch (action.type) {
 		case actionTypes.TOOGLE_PRODUCT_CREATE_LOADER:
+			console.log("action.value: ", action.value);
 			return {
 				...state,
 				isProductCreateLoading: action.value,

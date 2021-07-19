@@ -18,7 +18,6 @@ const ProductPage = (props) => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getProductListings());
-		dispatch(getPublicGradedAndProductsListings());
 	}, []);
 
 	const { list } = props;

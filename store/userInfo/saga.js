@@ -5,7 +5,7 @@ import { loginSuccess, logOutSuccess } from "../auth/action";
 import { toggleUserInfoLoading } from "./action";
 import { notification } from "antd";
 
-const showNotification = (type, payload) => {
+const showNotification = (type = "error", payload) => {
 	/*
 	payload:{
 		message: string,
@@ -31,9 +31,9 @@ function* getUserDetails() {
 function* stripeCodeVerification(action) {
 	try {
 		yield call(UserService.stripeVerification, action.code);
-		showNotification("success", { message: "Verification Complete", description: "The stripe verifcation has been completed" });
+		notification.success({ message: "Verification Complete", description: "The stripe verifcation has been completed" });
 	} catch (error) {
-		showNotification("error", { message: "Verification Failed", description: error });
+		notification.error({ message: "Verification Failed", description: error });
 	}
 }
 
@@ -41,19 +41,23 @@ function* updateUserName({ userName }) {
 	try {
 		const userInfo = yield call(UserService.updateUserName, userName);
 		yield put(loginSuccess(userInfo.user));
-		showNotification("success", { message: "Updated", description: "User Name Updated" });
+		notification.success({ message: "Updated", description: "User Name Updated" });
 	} catch (error) {
-		showNotification("error", { message: "Failed", description: error });
+		notification.error({ message: "Failed", description: error });
 	}
 }
 
-function* updateProfilePhoto({ image }) {
+function* updateProfilePhoto({ image, callback }) {
 	try {
+		console.log("callback: ", callback);
 		const userInfo = yield call(UserService.updateProfilePhoto, image);
-		yield put(loginSuccess(userInfo.user));
-		showNotification("success", { message: "Updated", description: "Profile Photo Updated" });
+
+		yield put(loginSuccess({ ...userInfo.data.user, number: Math.random() }));
+		if (callback) callback(image);
+		notification.success({ message: "Updated", description: "Profile Photo Updated" });
 	} catch (error) {
-		showNotification("error", { message: "Failed", description: error });
+		notification.error({ message: "Failed", description: error });
+		if (callback) callback();
 	}
 }
 

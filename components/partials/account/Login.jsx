@@ -30,7 +30,7 @@ class Login extends Component {
 
 	handleLoginSubmit = (values) => {
 		this.props.dispatch(login(values));
-		Router.push("/");
+		Router.push("/products");
 	};
 
 	render() {
