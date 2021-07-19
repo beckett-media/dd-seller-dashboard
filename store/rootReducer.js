@@ -5,6 +5,7 @@ import app from "./app/reducer";
 import userInfo from "./userInfo/reducer";
 import product from "./product/reducer";
 import common from "./common/reducer";
+import orders from "./invoices/reducer";
 
 export default combineReducers({
 	auth,
@@ -12,4 +13,5 @@ export default combineReducers({
 	userInfo,
 	product,
 	common,
+	orders,
 });
