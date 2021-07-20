@@ -21,22 +21,22 @@ const WidgetUserWelcome = () => {
 
 	const photo = userInfo?.profilePicture && `${baseUrl}/${userInfo.profilePicture}`;
 
+	const name = userInfo?.username || userInfo?.fullName || "";
+
 	return (
 		<div className="ps-block--user-wellcome">
 			<div className="ps-block__left">
 				{loading ? null : userInfo?.profilePicture ? (
-					<Avatar size="large" src={photo} alt="">
-						{userInfo.name}
-					</Avatar>
+					<Avatar size="large" src={photo} alt=""></Avatar>
 				) : (
 					<Avatar size="large" alt="">
-						{((userInfo.name || "").charAt(0) || "").toUpperCase()}
+						{((name || "").charAt(0) || "").toUpperCase()}
 					</Avatar>
 				)}
 			</div>
 			<div className="ps-block__right">
 				<p>
-					Hello,<a href="#">{userInfo?.username || ""}</a>
+					Hello,<a href="#">{name}</a>
 				</p>
 			</div>
 			<div className="ps-block__action">

@@ -1,5 +1,7 @@
 import React from "react";
-import { Dropdown, Menu } from "antd";
+import { Dropdown, Menu, Popconfirm, Spin } from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import Router from "next/router";
 
 const DropdownAction = (props) => {
 	const onClick = (key) => {
@@ -12,9 +14,11 @@ const DropdownAction = (props) => {
 				<i className="icon-pencil mr-2"></i>
 				Edit
 			</Menu.Item>
-			<Menu.Item key={0} onClick={() => onClick("delete")}>
-				<i className="icon-trash2 mr-2"></i>
-				Delete
+			<Menu.Item key={0}>
+				<Popconfirm title="Are you sure to delete this task?" onConfirm={() => onClick("delete")} okText="Yes" cancelText="No">
+					<i className="icon-trash2 mr-2"></i>
+					Delete
+				</Popconfirm>
 			</Menu.Item>
 		</Menu>
 	);
@@ -28,3 +32,42 @@ const DropdownAction = (props) => {
 };
 
 export default DropdownAction;
+
+export const TableActions = ({ editDisabled, item, editPath, deleteAction, editAction, loaderSelector }) => {
+	const loader = useSelector(loaderSelector);
+
+	const dispatch = useDispatch();
+	const onEditConfirm = () => {
+		dispatch(editAction(item));
+		if (editPath) Router.push(editPath);
+	};
+
+	const onDeleteConfirm = () => dispatch(deleteAction(item));
+
+	return (
+		<React.Fragment>
+			<span style={editDisabled ? { cursor: "disabled", pointerEvents: "none" } : { cursor: "pointer" }} onClick={onEditConfirm}>
+				<i className="icon-pencil mr-2"></i>
+			</span>
+
+			{loader ? (
+				<span style={{ marginLeft: 5, pointerEvents: "none" }}>
+					<Spin />
+				</span>
+			) : (
+				<Popconfirm placement="leftTop" title="Are you sure to delete this task?" onConfirm={onDeleteConfirm} okText="Yes" cancelText="No">
+					<span style={{ marginLeft: 5, cursor: "pointer" }}>
+						<i className="icon-trash2 mr-2"></i>
+					</span>
+				</Popconfirm>
+			)}
+		</React.Fragment>
+	);
+};
+
+TableActions.defaultProps = {
+	deleteAction: () => {},
+	editAction: () => {},
+	loaderSelector: () => {},
+	editPath: null,
+};

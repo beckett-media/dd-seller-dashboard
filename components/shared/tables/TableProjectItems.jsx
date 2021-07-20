@@ -1,20 +1,10 @@
 import React from "react";
-import DropdownAction from "~/components/elements/basic/DropdownAction";
+import DropdownAction, { TableActions } from "~/components/elements/basic/DropdownAction";
 import Router from "next/router";
 import { Table } from "antd";
-
-/*
-<th>ID</th>
-						<th>Name</th>
-						<th>Quantity</th>
-						<th>Condition</th>
-						<th>Grade</th>
-						<th>Price</th>
-						<th>Tags</th>
-						<th>PlayerNames</th>
-						<th>Date</th>
-
-*/
+import { handleDeleteProductRequest, handleProductEdit } from "~/store/product/action";
+import { getProductDeleteLoader } from "~/store/product/selectors";
+const dayjs = require("dayjs");
 
 const TableProjectItems = ({ list = [] }) => {
 	const tableData = list;
@@ -80,7 +70,7 @@ const TableProjectItems = ({ list = [] }) => {
 		},
 
 		{
-			title: "PlayerNames",
+			title: "Player Names",
 			rowKey: "PlayerNames",
 			dataIndex: "PlayerNames",
 			key: "PlayerNames",
@@ -98,12 +88,18 @@ const TableProjectItems = ({ list = [] }) => {
 			rowKey: "Date",
 			dataIndex: "Date",
 			key: "Date",
-			render: (text, item) => item.updatedAt,
+			render: (text, item) => dayjs(item.updatedAt).format("DD-MMM-YYYY"),
+		},
+		{
+			title: "",
+			rowKey: "menu",
+			dataIndex: "menu",
+			key: "menu",
+			render: (text, item) => <TableActions editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath="/products/create-product" />,
 		},
 	];
 	return (
 		<div className="table-responsive">
-			{" "}
 			<Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id || record._id} />
 		</div>
 	);

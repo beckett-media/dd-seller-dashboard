@@ -2,7 +2,7 @@ import actionTypes from "./actionTypes";
 import { all, call, put, takeLatest, select } from "redux-saga/effects";
 import { getPagination } from "./selectors";
 import ProductRespository from "~/repositories/ProductRespository";
-import { handleProductListLoading, handleProductLoading, setProductListings, getProductListings as getMainProductListings } from "./action";
+import { handleProductListLoading, handleProductLoading, setProductListings, getProductListings as getMainProductListings, handleProductDeleteLoading } from "./action";
 import Router from "next/router";
 import { notification } from "antd";
 const log = console.log;
@@ -19,36 +19,56 @@ function* getProductListings() {
 	}
 }
 
-function* addProduct({ product }) {
+function* addProduct({ product, isEdit }) {
 	try {
 		yield put(handleProductLoading(true));
 
 		const { images = [], ...productRest } = product;
 		if (!productRest.isPublic) productRest.isPublic = false;
 		if (!productRest.cardId) productRest.cardId = "";
-		const addedProduct = yield call(ProductRespository.createProduct, productRest);
 
-		if (images && images.length) {
-			const listingId = addedProduct?.data?.listing?.id || null;
+		if (isEdit) {
+			yield call(ProductRespository.editProduct, productRest);
+		} else {
+			const addedProduct = yield call(ProductRespository.createProduct, productRest);
 
-			if (Boolean(listingId)) {
-				yield call(ProductRespository.addImagesToProduct, listingId, images);
+			if (!isEdit && images && images.length) {
+				const listingId = addedProduct?.data?.listing?.id || null;
+
+				if (Boolean(listingId)) {
+					yield call(ProductRespository.addImagesToProduct, listingId, images);
+				}
 			}
 		}
 
 		yield put(handleProductLoading(false));
 		yield put(getMainProductListings());
 		Router.replace("/products");
-		notification.success({ message: "Created", description: "The product has been successfully created" });
+		notification.success({ message: "Created", description: `The product has been successfully ${isEdit ? "updated" : "created"} ` });
 	} catch (error) {
-		notification.error({ message: "Error", description: "Something went wrong. Try again later" });
+		notification.error({ message: "Error", description: error + "" });
 		yield put(handleProductLoading(false));
-		console.log("dsa");
 		log("error:addProduct ", error);
+	}
+}
+
+function* deleteProduct({ product }) {
+	try {
+		console.log("product: ", product);
+		yield put(handleProductDeleteLoading(true));
+		yield call(ProductRespository.deleteProduct, product._id);
+		yield put(getMainProductListings());
+		notification.success({ message: "Created", description: "The product has been successfully deleted" });
+		yield put(handleProductDeleteLoading(false));
+	} catch (error) {
+		notification.error({ message: "Error", description: error + "" });
+		yield put(handleProductDeleteLoading(false));
+		log("error:deleteProduct ", error);
 	}
 }
 
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.GET_PRODUCT_LISTINGS_REQUEST, getProductListings)]);
 	yield all([takeLatest(actionTypes.ADD_NEW_PRODUCT_REQUEST, addProduct)]);
+	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_REQUEST, deleteProduct)]);
 }

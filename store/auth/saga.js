@@ -33,7 +33,7 @@ function* signUpSaga(action) {
 		yield put(toggleUserInfoLoading(false));
 		notification.error({
 			message: "Failed",
-			description: "Something Went wrong",
+			description: err + "",
 		});
 		throw err;
 	}
@@ -47,12 +47,12 @@ function* loginSaga(action) {
 		yield put(loginSuccess(payload.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
+		console.log("error: ", error);
 		yield put(toggleUserInfoLoading(false));
 		notification.error({
 			message: "Failed",
-			description: "User not found",
+			description: error + "",
 		});
-		throw error;
 	}
 }
 

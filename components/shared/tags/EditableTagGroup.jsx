@@ -9,6 +9,11 @@ class EditableTagGroup extends React.Component {
 		editInputValue: "",
 	};
 
+	componentDidMount() {
+		const { editValues } = this.props;
+		if (editValues && editValues.length) this.setState({ tags: editValues });
+	}
+
 	handleClose = (removedTag) => {
 		const tags = this.state.tags.filter((tag) => tag !== removedTag);
 

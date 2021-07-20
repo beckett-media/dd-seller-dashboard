@@ -8,40 +8,45 @@ import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
-import { getProductCreateLoading } from "~/store/product/selectors";
+import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
+import AuthHoc from "~/repositories/AuthHoc";
 
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
+	const { selectedProduct } = props;
 	const formRef = useRef();
 
 	const router = useRouter();
 
 	const dispatch = useDispatch();
 
+	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
-		if (Boolean(router?.query?.editValue)) {
-			const value = JSON.parse(router.query.editValue);
-
-			formRef.current.setFieldsValue({
-				...value,
-			});
-		}
 	}, []);
 
-	const handleProductSubmit = (values) => {
-		dispatch(createNewProduct(values));
-	};
+	useEffect(() => {
+		if (Boolean(selectedProduct)) {
+			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
 
-	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
+			formRef.current.setFieldsValue(obj);
+		}
+	}, [publicGrades.length, publicProducts.length]);
+
+	const handleProductSubmit = (values) => {
+		const isEdit = Boolean(values._id);
+
+		if (!values.cardId) values.cardId = "";
+		dispatch(createNewProduct(values, isEdit));
+	};
 
 	return (
 		<ContainerDefault title="Create new product">
-			<HeaderDashboard title="Create Product" description="Martfury Create New Product " />
+			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
@@ -56,6 +61,12 @@ const CreateProductPage = (props) => {
 								<figure className="ps-block--form-box">
 									<figcaption>General</figcaption>
 									<div className="ps-block__content">
+										<div style={{ display: "none" }} className="form-group">
+											<Form.Item name="_id" rules={[{ required: false }]}>
+												<Input className="form-control" />
+											</Form.Item>
+										</div>
+
 										<div className="form-group">
 											<Form.Item
 												label="Product Name"
@@ -131,23 +142,9 @@ const CreateProductPage = (props) => {
 
 										<div className="form-group">
 											<Form.Item
-												label="Product Card Id"
-												name="cardId"
-												rules={[
-													{
-														required: false,
-														message: "Please input your Card Id",
-													},
-												]}
-											>
-												<Input className="form-control" type="text" placeholder="" />
-											</Form.Item>
-										</div>
-
-										<div className="form-group">
-											<Form.Item
 												label="Product Id"
 												name="productId"
+												shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
 												rules={[
 													{
 														required: true,
@@ -155,12 +152,13 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<Select placeholder="Select a option" allowClear>
+												<Selector options={publicProducts} />
+												{/* <Select placeholder="Select a option" allowClear>
 													<Option disabled value="">
 														Choose
 													</Option>
 													{publicProducts && publicProducts.length ? publicProducts.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
-												</Select>
+												</Select> */}
 											</Form.Item>
 										</div>
 
@@ -168,6 +166,7 @@ const CreateProductPage = (props) => {
 											<Form.Item
 												label="Product Grade Id"
 												name="gradeId"
+												shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
 												rules={[
 													{
 														required: true,
@@ -175,27 +174,14 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<Select placeholder="Select a option" allowClear>
+												<Selector options={publicGrades} />
+
+												{/* <Select placeholder="Select a option" allowClear>
 													<Option disabled value="">
 														Choose
 													</Option>
 													{publicGrades && publicGrades.length ? publicGrades.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
-												</Select>
-											</Form.Item>
-										</div>
-
-										<div className="form-group">
-											<Form.Item
-												label="Product Serial Number"
-												name="serialNumber"
-												rules={[
-													{
-														required: true,
-														message: "Please input your Serial Number",
-													},
-												]}
-											>
-												<Input className="form-control" type="text" placeholder="" />
+												</Select> */}
 											</Form.Item>
 										</div>
 
@@ -251,7 +237,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<EditableTagGroup />
+												<EditableTagGroup editValues={(selectedProduct && selectedProduct["tags"]) || null} />
 											</Form.Item>
 										</div>
 									</div>
@@ -270,7 +256,7 @@ const CreateProductPage = (props) => {
 														},
 													]}
 												>
-													<EditableTagGroup />
+													<EditableTagGroup editValues={(selectedProduct && selectedProduct["playerNames"]) || null} />
 												</Form.Item>
 											</div>
 										</div>
@@ -280,7 +266,13 @@ const CreateProductPage = (props) => {
 						</div>
 					</div>
 					<div className="ps-form__bottom">
-						<button onClick={() => router.replace("/products")} className="ps-btn ps-btn--gray">
+						<button
+							onClick={(event) => {
+								event.preventDefault();
+								router.replace("/products");
+							}}
+							className="ps-btn ps-btn--gray"
+						>
 							Cancel
 						</button>
 
@@ -309,7 +301,21 @@ const connectStateToProps = (state) => {
 	return {
 		...getPublicProductAndGrade(state),
 		isLoading: getProductCreateLoading(state),
+		selectedProduct: getSelectedProduct(state),
 	};
 };
 
-export default connect(connectStateToProps)(CreateProductPage);
+export default connect(connectStateToProps)(AuthHoc(CreateProductPage));
+
+const Selector = (props) => {
+	const { options = [], value, onChange } = props;
+
+	return (
+		<Select value={value} placeholder="Select a option" allowClear onChange={onChange}>
+			<Option disabled value="">
+				Choose
+			</Option>
+			{options && options.length ? options.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
+		</Select>
+	);
+};

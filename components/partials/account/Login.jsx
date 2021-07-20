@@ -3,7 +3,7 @@ import Link from "next/link";
 import Router from "next/router";
 import { login } from "../../../store/auth/action";
 
-import { Form, Input, notification } from "antd";
+import { Col, Layout, Button, Form, Typography, Input, notification, Row } from "antd";
 import { connect } from "react-redux";
 
 class Login extends Component {
@@ -29,11 +29,79 @@ class Login extends Component {
 	}
 
 	handleLoginSubmit = (values) => {
+		console.log("values: ", values);
 		this.props.dispatch(login(values));
 		Router.push("/products");
 	};
 
 	render() {
+		return (
+			<React.Fragment>
+				<Layout style={{ height: "100vh", backgroundColor: "#fff" }}>
+					<Layout.Header style={{ backgroundColor: "#fff", borderBottom: "2px solid #f5f5f5" }}>
+						<a className="ps-logo" href="#">
+							<img style={{ width: 100, height: 50 }} src="/img/logo.png" alt="" />
+						</a>
+					</Layout.Header>
+					<Layout.Content>
+						<Row justify="center" align="middle" style={{ height: "100%" }}>
+							<Form onFinish={this.handleLoginSubmit}>
+								<Col align="middle" justify="center">
+									<Row gutter={[8, 8]} style={{ maxWidth: 400 }}>
+										<Col xs={24}>
+											<Col align="middle" justify="center">
+												<Typography.Title>Welcome</Typography.Title>
+												<Typography>Sign-in your account</Typography>
+											</Col>
+										</Col>
+										<Col xs={24}>
+											<Form.Item
+												name="email"
+												rules={[
+													{
+														required: true,
+														message: "Please input your email!",
+													},
+												]}
+											>
+												<Input className="form-control" type="text" placeholder="Username or email address" />
+											</Form.Item>
+										</Col>
+										<Col xs={24}>
+											<Form.Item
+												name="password"
+												rules={[
+													{
+														required: true,
+														message: "Please input your password!",
+													},
+												]}
+											>
+												<Input className="form-control" type="password" placeholder="Password..." />
+											</Form.Item>
+										</Col>
+										<Col xs={24} align="middle" justify="center">
+											<Button htmlType="submit" type="primary">
+												Sign In
+											</Button>
+										</Col>
+										<Col xs={24}>
+											<Row align="middle" justify="center">
+												<Typography style={{ marginRight: 5 }}>Dont't have an account? </Typography>
+												<Link href="/account/register">
+													<a>SignUp</a>
+												</Link>
+											</Row>
+										</Col>
+									</Row>
+								</Col>
+							</Form>
+						</Row>
+					</Layout.Content>
+				</Layout>
+			</React.Fragment>
+		);
+
 		return (
 			<div className="ps-my-account">
 				<div className="container">

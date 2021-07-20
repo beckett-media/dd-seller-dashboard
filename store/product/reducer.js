@@ -7,12 +7,13 @@ export const initState = {
 	pagination: { page: 1, perPage: 100 },
 	isProductCreateLoading: false,
 	gradesList: [],
+	isProductDeleteLoading: false,
+	selectedProduct: null,
 };
 
 function reducer(state = initState, action) {
 	switch (action.type) {
 		case actionTypes.TOOGLE_PRODUCT_CREATE_LOADER:
-			console.log("action.value: ", action.value);
 			return {
 				...state,
 				isProductCreateLoading: action.value,
@@ -30,6 +31,18 @@ function reducer(state = initState, action) {
 					...state.lists,
 					[action.page]: action.lists,
 				},
+			};
+
+		case actionTypes.HANDLE_PRODUCT_DELETE_LOADING:
+			return {
+				...state,
+				isListLoading: action.value,
+			};
+
+		case actionTypes.HANDLE_PRODUCT_EDIT:
+			return {
+				...state,
+				selectedProduct: action.product,
 			};
 
 		default:

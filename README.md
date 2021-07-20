@@ -1,12 +1,9 @@
-## MARTFURY ADMIN TEMPLATE - REACT VERSION v1.0.0
+## Due Dilly ADMIN TEMPLATE - REACT VERSION v1.0.0
 
 Author: nouthemes
 
 Homepage:
 [Nouthemes](https://themeforest.net/user/nouthemes/portfolio)
-
-More information, please visit
-[Martfury React](https://themeforest.net/item/martfury-multipurpose-marketplace-react-ecommerce-template/25783100)
 
 ### Installation
 
