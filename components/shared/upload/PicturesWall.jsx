@@ -53,7 +53,7 @@ class PicturesWall extends React.Component {
 		);
 		return (
 			<>
-				<Upload listType="picture-card" fileList={fileList} onPreview={this.handlePreview} onChange={this.handleChange} beforeUpload={this.beforeUpload}>
+				<Upload response={false} listType="picture-card" fileList={fileList} onPreview={this.handlePreview} onChange={this.handleChange} beforeUpload={this.beforeUpload}>
 					{fileList.length >= 8 ? null : uploadButton}
 				</Upload>
 				<Modal visible={previewVisible} title={previewTitle} footer={null} onCancel={this.handleCancel}>

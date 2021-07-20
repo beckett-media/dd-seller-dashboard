@@ -26,11 +26,11 @@ const WidgetUserWelcome = () => {
 			<div className="ps-block__left">
 				{loading ? null : userInfo?.profilePicture ? (
 					<Avatar size="large" src={photo} alt="">
-						{userInfo.name}
+						{userInfo?.name || ""}
 					</Avatar>
 				) : (
 					<Avatar size="large" alt="">
-						{((userInfo.name || "").charAt(0) || "").toUpperCase()}
+						{((userInfo?.name || "").charAt(0) || "").toUpperCase()}
 					</Avatar>
 				)}
 			</div>

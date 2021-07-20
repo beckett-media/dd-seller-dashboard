@@ -11,6 +11,7 @@ import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading } from "~/store/product/selectors";
 import { useRouter } from "next/router";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
+import AuthHoc from "~/repositories/AuthHoc";
 
 const { Option } = Select;
 
@@ -312,4 +313,4 @@ const connectStateToProps = (state) => {
 	};
 };
 
-export default connect(connectStateToProps)(CreateProductPage);
+export default connect(connectStateToProps)(AuthHoc(CreateProductPage));
