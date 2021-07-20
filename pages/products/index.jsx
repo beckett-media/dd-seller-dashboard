@@ -24,7 +24,7 @@ const ProductPage = (props) => {
 
 	return (
 		<ContainerDefault title="Products">
-			<HeaderDashboard title="Products" description="Martfury Product Listing " />
+			<HeaderDashboard title="Products" description="Due Dilly Product Listing " />
 			<section className="ps-items-listing">
 				<div className="ps-section__actions">
 					<Link href="/products/create-product">
