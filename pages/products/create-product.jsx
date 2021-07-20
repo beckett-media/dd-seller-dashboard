@@ -92,14 +92,16 @@ const CreateProductPage = (props) => {
 														message: "Please input your quantity",
 													},
 												]}
+												style={{ width: "100%" }}
 											>
-												<InputNumber style={{ width: "100%" }} className="form-control" type="number" placeholder="" />
+												<InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="" />
 											</Form.Item>
 										</div>
 										<div className="form-group">
 											<Form.Item
 												label="Price"
 												name="price"
+												style={{ width: "100%" }}
 												rules={[
 													{
 														required: true,
@@ -107,7 +109,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<InputNumber style={{ width: "100%" }} className="form-control" type="text" placeholder="" />
+												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="" />
 											</Form.Item>
 										</div>
 
