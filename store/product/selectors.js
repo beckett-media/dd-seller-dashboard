@@ -10,3 +10,7 @@ export const getCurrentProductList = (state) => {
 	const list = getData(state).lists[page];
 	return list || [];
 };
+
+export const getProductDeleteLoader = (state) => getData(state).isProductDeleteLoading;
+
+export const getSelectedProduct = (state) => getData(state).selectedProduct;

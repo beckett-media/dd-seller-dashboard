@@ -2,7 +2,7 @@ import actionTypes from "./actionTypes";
 import { all, call, put, takeLatest, select } from "redux-saga/effects";
 import { getPagination } from "./selectors";
 import ProductRespository from "~/repositories/ProductRespository";
-import { handleProductListLoading, handleProductLoading, setProductListings, getProductListings as getMainProductListings } from "./action";
+import { handleProductListLoading, handleProductLoading, setProductListings, getProductListings as getMainProductListings, handleProductDeleteLoading } from "./action";
 import Router from "next/router";
 import { notification } from "antd";
 const log = console.log;
@@ -43,12 +43,27 @@ function* addProduct({ product }) {
 	} catch (error) {
 		notification.error({ message: "Error", description: error });
 		yield put(handleProductLoading(false));
-		console.log("dsa");
 		log("error:addProduct ", error);
+	}
+}
+
+function* deleteProduct({ product }) {
+	try {
+		console.log("product: ", product);
+		yield put(handleProductDeleteLoading(true));
+		yield call(ProductRespository.deleteProduct, product._id);
+		yield put(getMainProductListings());
+		notification.success({ message: "Created", description: "The product has been successfully deleted" });
+		yield put(handleProductDeleteLoading(false));
+	} catch (error) {
+		notification.error({ message: "Error", description: error });
+		yield put(handleProductDeleteLoading(false));
+		log("error:deleteProduct ", error);
 	}
 }
 
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.GET_PRODUCT_LISTINGS_REQUEST, getProductListings)]);
 	yield all([takeLatest(actionTypes.ADD_NEW_PRODUCT_REQUEST, addProduct)]);
+	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_REQUEST, deleteProduct)]);
 }

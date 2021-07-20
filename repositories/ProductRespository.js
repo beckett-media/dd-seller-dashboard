@@ -24,6 +24,14 @@ class ProductRespository {
 			throw getError(error);
 		}
 	}
+	async deleteProduct(productId) {
+		try {
+			const request = await Repository.delete(`${baseUrl}${routes.list}/${productId}`);
+			return request.data;
+		} catch (error) {
+			throw getError(error);
+		}
+	}
 	async addImagesToProduct(productId, images) {
 		try {
 			const url = `${baseUrl}${routes.uploadImages}/${productId}`;

@@ -8,7 +8,7 @@ import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
-import { getProductCreateLoading } from "~/store/product/selectors";
+import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
 import AuthHoc from "~/repositories/AuthHoc";
@@ -16,30 +16,33 @@ import AuthHoc from "~/repositories/AuthHoc";
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
+	const { selectedProduct } = props;
 	const formRef = useRef();
 
 	const router = useRouter();
 
 	const dispatch = useDispatch();
 
+	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
-		if (Boolean(router?.query?.editValue)) {
-			const value = JSON.parse(router.query.editValue);
+	}, []);
 
+	useEffect(() => {
+		console.log("selectedProduct: ", selectedProduct);
+		if (Boolean(selectedProduct)) {
+			console.log("formRef.current: ", formRef.current);
 			formRef.current.setFieldsValue({
-				...value,
+				...selectedProduct,
 			});
 		}
-	}, []);
+	}, [publicGrades.length, publicProducts.length]);
 
 	const handleProductSubmit = (values) => {
 		if (!values.cardId) values.cardId = "";
 		dispatch(createNewProduct(values));
 	};
-
-	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
 
 	return (
 		<ContainerDefault title="Create new product">
@@ -142,7 +145,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<Select placeholder="Select a option" allowClear>
+												<Select defaultValue="productId" placeholder="Select a option" allowClear>
 													<Option disabled value="">
 														Choose
 													</Option>
@@ -162,7 +165,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<Select placeholder="Select a option" allowClear>
+												<Select defaultValue="gradeId" placeholder="Select a option" allowClear>
 													<Option disabled value="">
 														Choose
 													</Option>
@@ -223,7 +226,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<EditableTagGroup />
+												<EditableTagGroup editValues={(selectedProduct && selectedProduct["tags"]) || null} />
 											</Form.Item>
 										</div>
 									</div>
@@ -242,7 +245,7 @@ const CreateProductPage = (props) => {
 														},
 													]}
 												>
-													<EditableTagGroup />
+													<EditableTagGroup editValues={(selectedProduct && selectedProduct["playerNames"]) || null} />
 												</Form.Item>
 											</div>
 										</div>
@@ -281,6 +284,7 @@ const connectStateToProps = (state) => {
 	return {
 		...getPublicProductAndGrade(state),
 		isLoading: getProductCreateLoading(state),
+		selectedProduct: getSelectedProduct(state),
 	};
 };
 

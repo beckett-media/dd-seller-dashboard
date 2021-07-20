@@ -23,7 +23,7 @@ function* getUserDetails() {
 		yield put(loginSuccess(userInfo.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
-		notification.error({ message: "Failed", description: error });
+		// notification.error({ message: "Failed", description: error + "" });
 		yield put(toggleUserInfoLoading(false));
 		yield put(logOutSuccess());
 	}
@@ -34,7 +34,7 @@ function* stripeCodeVerification(action) {
 		yield call(UserService.stripeVerification, action.code);
 		notification.success({ message: "Verification Complete", description: "The stripe verifcation has been completed" });
 	} catch (error) {
-		notification.error({ message: "Verification Failed", description: error });
+		notification.error({ message: "Verification Failed", description: error + "" });
 	}
 }
 
@@ -44,7 +44,7 @@ function* updateUserName({ userName }) {
 		yield put(loginSuccess(userInfo.data.user));
 		notification.success({ message: "Updated", description: "User Name Updated" });
 	} catch (error) {
-		notification.error({ message: "Failed", description: error });
+		notification.error({ message: "Failed", description: error + "" });
 	}
 }
 
@@ -56,7 +56,7 @@ function* updateProfilePhoto({ image, callback }) {
 		if (callback) callback(image);
 		notification.success({ message: "Updated", description: "Profile Photo Updated" });
 	} catch (error) {
-		notification.error({ message: "Failed", description: error });
+		notification.error({ message: "Failed", description: error + "" });
 		if (callback) callback();
 	}
 }
