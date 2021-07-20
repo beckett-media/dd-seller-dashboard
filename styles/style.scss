@@ -36,3 +36,7 @@
 @import "elements/helpers";
 
 @import "components/stripe";
+
+.ant-btn-primary {
+	background: linear-gradient(0deg, rgba(87, 240, 216, 1) 0%, rgba(55, 196, 206, 1) 100%) !important;
+}
