@@ -19,11 +19,21 @@ const WidgetUserWelcome = () => {
 
 	const logout = () => dispatch(logOut());
 
-	const photo = userInfo?.profilePicture ? `${baseUrl}/${userInfo.profilePicture}` : "/img/user/admin.jpg";
+	const photo = userInfo?.profilePicture && `${baseUrl}/${userInfo.profilePicture}`;
 
 	return (
 		<div className="ps-block--user-wellcome">
-			<div className="ps-block__left">{loading ? null : <Avatar size="large" src={loading ? "/img/user/admin.jpg" : photo} alt="" />}</div>
+			<div className="ps-block__left">
+				{loading ? null : userInfo?.profilePicture ? (
+					<Avatar size="large" src={photo} alt="">
+						{userInfo.name}
+					</Avatar>
+				) : (
+					<Avatar size="large" alt="">
+						{((userInfo.name || "").charAt(0) || "").toUpperCase()}
+					</Avatar>
+				)}
+			</div>
 			<div className="ps-block__right">
 				<p>
 					Hello,<a href="#">{userInfo?.username || ""}</a>

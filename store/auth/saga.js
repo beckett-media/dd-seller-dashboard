@@ -30,6 +30,11 @@ function* signUpSaga(action) {
 		yield put(toggleUserInfoLoading(false));
 		Router.replace("/account/stripe");
 	} catch (err) {
+		yield put(toggleUserInfoLoading(false));
+		notification.error({
+			message: "Failed",
+			description: "Something Went wrong",
+		});
 		throw err;
 	}
 }
@@ -42,6 +47,11 @@ function* loginSaga(action) {
 		yield put(loginSuccess(payload.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
+		yield put(toggleUserInfoLoading(false));
+		notification.error({
+			message: "Failed",
+			description: "User not found",
+		});
 		throw error;
 	}
 }
