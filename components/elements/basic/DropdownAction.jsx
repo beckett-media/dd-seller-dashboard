@@ -15,7 +15,7 @@ const DropdownAction = (props) => {
 				Edit
 			</Menu.Item>
 			<Menu.Item key={0}>
-				<Popconfirm title="Are you sure to delete this task?" onConfirm={() => onClick("delete")} okText="Yes" cancelText="No">
+				<Popconfirm title="Are you sure to delete this product?" onConfirm={() => onClick("delete")} okText="Yes" cancelText="No">
 					<i className="icon-trash2 mr-2"></i>
 					Delete
 				</Popconfirm>
