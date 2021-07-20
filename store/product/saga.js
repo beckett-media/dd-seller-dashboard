@@ -19,27 +19,32 @@ function* getProductListings() {
 	}
 }
 
-function* addProduct({ product }) {
+function* addProduct({ product, isEdit }) {
 	try {
 		yield put(handleProductLoading(true));
 
 		const { images = [], ...productRest } = product;
 		if (!productRest.isPublic) productRest.isPublic = false;
 		if (!productRest.cardId) productRest.cardId = "";
-		const addedProduct = yield call(ProductRespository.createProduct, productRest);
 
-		if (images && images.length) {
-			const listingId = addedProduct?.data?.listing?.id || null;
+		if (isEdit) {
+			yield call(ProductRespository.editProduct, productRest);
+		} else {
+			const addedProduct = yield call(ProductRespository.createProduct, productRest);
 
-			if (Boolean(listingId)) {
-				yield call(ProductRespository.addImagesToProduct, listingId, images);
+			if (!isEdit && images && images.length) {
+				const listingId = addedProduct?.data?.listing?.id || null;
+
+				if (Boolean(listingId)) {
+					yield call(ProductRespository.addImagesToProduct, listingId, images);
+				}
 			}
 		}
 
 		yield put(handleProductLoading(false));
 		yield put(getMainProductListings());
 		Router.replace("/products");
-		notification.success({ message: "Created", description: "The product has been successfully created" });
+		notification.success({ message: "Created", description: `The product has been successfully ${isEdit ? "updated" : "created"} ` });
 	} catch (error) {
 		notification.error({ message: "Error", description: error });
 		yield put(handleProductLoading(false));

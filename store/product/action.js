@@ -8,8 +8,8 @@ export function setProductListings(page, lists) {
 	return { type: actionTypes.SET_PRODUCTS_LISTS, page, lists };
 }
 
-export function createNewProduct(product) {
-	return { type: actionTypes.ADD_NEW_PRODUCT_REQUEST, product };
+export function createNewProduct(product, isEdit) {
+	return { type: actionTypes.ADD_NEW_PRODUCT_REQUEST, product, isEdit };
 }
 
 export function handleProductLoading(value) {

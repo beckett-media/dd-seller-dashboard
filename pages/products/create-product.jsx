@@ -40,8 +40,9 @@ const CreateProductPage = (props) => {
 	}, [publicGrades.length, publicProducts.length]);
 
 	const handleProductSubmit = (values) => {
+		const isEdit = Boolean(values._id);
 		if (!values.cardId) values.cardId = "";
-		dispatch(createNewProduct(values));
+		dispatch(createNewProduct(values, isEdit));
 	};
 
 	return (
@@ -61,6 +62,12 @@ const CreateProductPage = (props) => {
 								<figure className="ps-block--form-box">
 									<figcaption>General</figcaption>
 									<div className="ps-block__content">
+										<div style={{ display: "none" }} className="form-group">
+											<Form.Item name="_id" rules={[{ required: false }]}>
+												<Input className="form-control" />
+											</Form.Item>
+										</div>
+
 										<div className="form-group">
 											<Form.Item
 												label="Product Name"

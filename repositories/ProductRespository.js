@@ -24,6 +24,16 @@ class ProductRespository {
 			throw getError(error);
 		}
 	}
+	async editProduct(product) {
+		try {
+			const productId = product._id;
+			if (productId) delete product._id;
+			const request = await Repository.put(`${baseUrl}${routes.list}/${productId}`, product);
+			return request.data;
+		} catch (error) {
+			throw getError(error);
+		}
+	}
 	async deleteProduct(productId) {
 		try {
 			const request = await Repository.delete(`${baseUrl}${routes.list}/${productId}`);
