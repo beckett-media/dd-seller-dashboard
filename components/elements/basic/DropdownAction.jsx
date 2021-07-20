@@ -33,7 +33,7 @@ const DropdownAction = (props) => {
 
 export default DropdownAction;
 
-export const TableActions = ({ item, editPath, deleteAction, editAction, loaderSelector }) => {
+export const TableActions = ({ editDisabled, item, editPath, deleteAction, editAction, loaderSelector }) => {
 	const loader = useSelector(loaderSelector);
 
 	const dispatch = useDispatch();
@@ -46,7 +46,7 @@ export const TableActions = ({ item, editPath, deleteAction, editAction, loaderS
 
 	return (
 		<React.Fragment>
-			<span style={{ cursor: "pointer" }} onClick={onEditConfirm}>
+			<span style={editDisabled ? { cursor: "disabled", pointerEvents: "none" } : { cursor: "pointer" }} onClick={onEditConfirm}>
 				<i className="icon-pencil mr-2"></i>
 			</span>
 

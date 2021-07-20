@@ -46,7 +46,7 @@ function* addProduct({ product, isEdit }) {
 		Router.replace("/products");
 		notification.success({ message: "Created", description: `The product has been successfully ${isEdit ? "updated" : "created"} ` });
 	} catch (error) {
-		notification.error({ message: "Error", description: error });
+		notification.error({ message: "Error", description: error + "" });
 		yield put(handleProductLoading(false));
 		log("error:addProduct ", error);
 	}
@@ -61,7 +61,7 @@ function* deleteProduct({ product }) {
 		notification.success({ message: "Created", description: "The product has been successfully deleted" });
 		yield put(handleProductDeleteLoading(false));
 	} catch (error) {
-		notification.error({ message: "Error", description: error });
+		notification.error({ message: "Error", description: error + "" });
 		yield put(handleProductDeleteLoading(false));
 		log("error:deleteProduct ", error);
 	}
