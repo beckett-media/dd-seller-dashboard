@@ -282,7 +282,7 @@ const CreateProductPage = (props) => {
 							</Form.Item>
 							<div>
 								{!isLoading ? (
-									<button disabled={isLoading} className="ps-btn" type="submit">
+									<button disabled={isLoading} className="ps-btn success" type="submit">
 										Submit
 									</button>
 								) : (
