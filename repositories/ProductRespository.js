@@ -1,4 +1,4 @@
-import Repository, { baseUrl } from "./Repository";
+import Repository, { baseUrl, getError } from "./Repository";
 
 const routes = {
 	create: "/listing/create",
@@ -8,25 +8,37 @@ const routes = {
 
 class ProductRespository {
 	async productList({ page = 1, perPage = 10 }, payload) {
-		const url = `${baseUrl}${routes.list}/${perPage}/${page}`;
-		const request = await Repository.get(url);
-		return request.data;
+		try {
+			const url = `${baseUrl}${routes.list}/${perPage}/${page}`;
+			const request = await Repository.get(url);
+			return request.data;
+		} catch (error) {
+			throw getError(error);
+		}
 	}
 	async createProduct(product) {
-		const request = await Repository.post(`${baseUrl}${routes.create}`, product);
-		return request.data;
+		try {
+			const request = await Repository.post(`${baseUrl}${routes.create}`, product);
+			return request.data;
+		} catch (error) {
+			throw getError(error);
+		}
 	}
 	async addImagesToProduct(productId, images) {
-		const url = `${baseUrl}${routes.uploadImages}/${productId}`;
-		const formData = new FormData();
+		try {
+			const url = `${baseUrl}${routes.uploadImages}/${productId}`;
+			const formData = new FormData();
 
-		for (const image of images) {
-			formData.append("images", image.originFileObj);
+			for (const image of images) {
+				formData.append("images", image.originFileObj);
+			}
+
+			const request = await Repository.post(url, formData);
+
+			return request.data;
+		} catch (error) {
+			throw getError(error);
 		}
-
-		const request = await Repository.post(url, formData);
-
-		return request.data;
 	}
 }
 

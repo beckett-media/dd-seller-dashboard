@@ -36,3 +36,14 @@ export const serializeQuery = (query) => {
 		.map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(query[key])}`)
 		.join("&");
 };
+
+export const getError = (error) => {
+	if (error.response) {
+		if (error?.response?.data?.message) {
+			return `${error.response.data.message}`;
+		}
+	} else if (error.request) {
+	} else {
+		return `${error}`;
+	}
+};

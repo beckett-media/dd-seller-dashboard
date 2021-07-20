@@ -1,4 +1,4 @@
-import Repository, { baseUrl } from "./Repository";
+import Repository, { baseUrl, getError } from "./Repository";
 
 const routes = {
 	products: "/public-products",
@@ -7,12 +7,16 @@ const routes = {
 
 class CommonRespository {
 	async gePublicGradesAndProducts() {
-		const productRequest = await Repository.get(`${baseUrl}${routes.products}`);
-		const gradeRequest = await Repository.get(`${baseUrl}${routes.grades}`);
-		return {
-			products: productRequest?.data?.data?.products || [],
-			grades: gradeRequest?.data?.data?.grades || [],
-		};
+		try {
+			const productRequest = await Repository.get(`${baseUrl}${routes.products}`);
+			const gradeRequest = await Repository.get(`${baseUrl}${routes.grades}`);
+			return {
+				products: productRequest?.data?.data?.products || [],
+				grades: gradeRequest?.data?.data?.grades || [],
+			};
+		} catch (error) {
+			throw getError(error);
+		}
 	}
 }
 

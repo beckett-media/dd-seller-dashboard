@@ -41,7 +41,7 @@ function* addProduct({ product }) {
 		Router.replace("/products");
 		notification.success({ message: "Created", description: "The product has been successfully created" });
 	} catch (error) {
-		notification.error({ message: "Error", description: "Something went wrong. Try again later" });
+		notification.error({ message: "Error", description: error });
 		yield put(handleProductLoading(false));
 		console.log("dsa");
 		log("error:addProduct ", error);

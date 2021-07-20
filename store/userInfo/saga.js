@@ -23,6 +23,7 @@ function* getUserDetails() {
 		yield put(loginSuccess(userInfo.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
+		notification.error({ message: "Failed", description: error });
 		yield put(toggleUserInfoLoading(false));
 		yield put(logOutSuccess());
 	}

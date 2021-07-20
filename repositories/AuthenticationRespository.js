@@ -1,4 +1,4 @@
-import Repository, { baseUrl } from "./Repository";
+import Repository, { baseUrl, getError } from "./Repository";
 import { getOsType } from "./utils";
 const randomstring = require("randomstring");
 
@@ -19,7 +19,7 @@ class AuthenticationRepository {
 			const refreshToken = request.headers["x-refresh-token"];
 			return { tokens: { xAuthToken, refreshToken }, payload: request.data };
 		} catch (error) {
-			throw error;
+			throw getError(error);
 		}
 	}
 	async login(payload) {
@@ -30,14 +30,14 @@ class AuthenticationRepository {
 			const refreshToken = request.headers["x-refresh-token"];
 			return { tokens: { xAuthToken, refreshToken }, payload: request.data };
 		} catch (error) {
-			throw error;
+			throw getError(error);
 		}
 	}
 	async logout() {
 		try {
 			const val = await Repository.post(`${baseUrl}${routes.logout}`, { deviceToken });
 		} catch (error) {
-			throw error;
+			throw getError(error);
 		}
 	}
 }
