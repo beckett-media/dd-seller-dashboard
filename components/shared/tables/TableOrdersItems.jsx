@@ -21,7 +21,7 @@ const TableOrdersItems = (props) => {
 			dataIndex: "listing.title",
 			rowKey: "title",
 			key: "title",
-			render: (text, record) => record.listing.title,
+			render: (text, record) => record?.listing?.title || "",
 		},
 		{
 			title: "Price",
@@ -29,7 +29,7 @@ const TableOrdersItems = (props) => {
 			dataIndex: "Price",
 			key: "Price",
 			width: "120px",
-			render: (text, record) => <strong>{record.listing.price}</strong>,
+			render: (text, record) => <strong>{record?.listing?.price || ""}</strong>,
 		},
 		{
 			title: "Date",
