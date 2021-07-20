@@ -31,7 +31,7 @@ const AvatarUpload = ({ profilePhoto }) => {
 
 	return (
 		<>
-			<Upload multiple={false} maxCount={1} onChange={onChange}>
+			<Upload accept="image/png,image/jpeg" multiple={false} maxCount={1} onChange={onChange}>
 				<div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
 					<Avatar {...(profilePhoto && isloadingComplete ? { src: typeof isloadingComplete === "string" ? isloadingComplete : url } : {})} size={200}>
 						{!isloadingComplete ? <Spin /> : "User"}
