@@ -2,6 +2,7 @@ import React from "react";
 import DropdownAction from "~/components/elements/basic/DropdownAction";
 import Router from "next/router";
 import { Table } from "antd";
+const dayjs = require("dayjs");
 
 /*
 <th>ID</th>
@@ -80,7 +81,7 @@ const TableProjectItems = ({ list = [] }) => {
 		},
 
 		{
-			title: "PlayerNames",
+			title: "Player Names",
 			rowKey: "PlayerNames",
 			dataIndex: "PlayerNames",
 			key: "PlayerNames",
@@ -98,7 +99,7 @@ const TableProjectItems = ({ list = [] }) => {
 			rowKey: "Date",
 			dataIndex: "Date",
 			key: "Date",
-			render: (text, item) => item.updatedAt,
+			render: (text, item) => dayjs(item.updatedAt).format("DD-MMM-YYYY"),
 		},
 	];
 	return (
