@@ -35,6 +35,7 @@ const CreateProductPage = (props) => {
 	}, []);
 
 	const handleProductSubmit = (values) => {
+		if (!values.cardId) values.cardId = "";
 		dispatch(createNewProduct(values));
 	};
 
@@ -132,21 +133,6 @@ const CreateProductPage = (props) => {
 
 										<div className="form-group">
 											<Form.Item
-												label="Product Card Id"
-												name="cardId"
-												rules={[
-													{
-														required: false,
-														message: "Please input your Card Id",
-													},
-												]}
-											>
-												<Input className="form-control" type="text" placeholder="" />
-											</Form.Item>
-										</div>
-
-										<div className="form-group">
-											<Form.Item
 												label="Product Id"
 												name="productId"
 												rules={[
@@ -182,21 +168,6 @@ const CreateProductPage = (props) => {
 													</Option>
 													{publicGrades && publicGrades.length ? publicGrades.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
 												</Select>
-											</Form.Item>
-										</div>
-
-										<div className="form-group">
-											<Form.Item
-												label="Product Serial Number"
-												name="serialNumber"
-												rules={[
-													{
-														required: true,
-														message: "Please input your Serial Number",
-													},
-												]}
-											>
-												<Input className="form-control" type="text" placeholder="" />
 											</Form.Item>
 										</div>
 
