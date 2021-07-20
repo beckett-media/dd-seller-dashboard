@@ -20,7 +20,7 @@ const SettingsPage = (props) => {
 
 	return (
 		<ContainerDefault title="Settings">
-			<HeaderDashboard title="Settings" description="Martfury Settings" />
+			<HeaderDashboard title="Settings" description="Due Dilly Settings" />
 			<section className="ps-dashboard ps-items-listing">
 				<div className="ps-section__left">
 					<section className="ps-card">

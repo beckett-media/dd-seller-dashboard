@@ -41,7 +41,7 @@ const CreateProductPage = (props) => {
 
 	return (
 		<ContainerDefault title="Create new product">
-			<HeaderDashboard title="Create Product" description="Martfury Create New Product " />
+			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
