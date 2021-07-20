@@ -83,32 +83,32 @@ const CreateProductPage = (props) => {
 										</div>
 
 										<div className="form-group">
-											<Row align="middle" justify="space-between">
-												<Form.Item
-													label="Price"
-													name="price"
-													rules={[
-														{
-															required: true,
-															message: "Please input your price",
-														},
-													]}
-												>
-													<InputNumber className="form-control" type="text" placeholder="" />
-												</Form.Item>
-												<Form.Item
-													label="Quantity"
-													name="quantity"
-													rules={[
-														{
-															required: true,
-															message: "Please input your quantity",
-														},
-													]}
-												>
-													<InputNumber className="form-control" type="number" placeholder="" />
-												</Form.Item>
-											</Row>
+											<Form.Item
+												label="Quantity"
+												name="quantity"
+												rules={[
+													{
+														required: true,
+														message: "Please input your quantity",
+													},
+												]}
+											>
+												<InputNumber style={{ width: "100%" }} className="form-control" type="number" placeholder="" />
+											</Form.Item>
+										</div>
+										<div className="form-group">
+											<Form.Item
+												label="Price"
+												name="price"
+												rules={[
+													{
+														required: true,
+														message: "Please input your price",
+													},
+												]}
+											>
+												<InputNumber style={{ width: "100%" }} className="form-control" type="text" placeholder="" />
+											</Form.Item>
 										</div>
 
 										<div className="form-group">
