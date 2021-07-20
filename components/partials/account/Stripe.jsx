@@ -18,7 +18,7 @@ const Stripe = () => {
 						<Divider />
 						<Text strong>In Order to complete the signup proccess</Text>
 						<Divider />
-						<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
+						<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=https://${window.location.hostname + "/" +stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
 							<span>Connect with</span>
 						</a>
 						<Divider />
