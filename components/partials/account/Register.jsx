@@ -86,7 +86,7 @@ class Register extends Component {
 											<Row align="middle" justify="center">
 												<Typography style={{ marginRight: 5 }}>Already have an account? </Typography>
 												<Link href="/account/login">
-													<a>SignIn</a>
+													<a>Sign In</a>
 												</Link>
 											</Row>
 										</Col>

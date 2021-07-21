@@ -94,7 +94,7 @@ const CreateProductPage = (props) => {
 												]}
 												style={{ width: "100%" }}
 											>
-												<InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="" />
+												<InputNumber defaultValue={1} min={1} style={{ width: "100%", height:50  }} className="form-control" type="number" placeholder="" />
 											</Form.Item>
 										</div>
 										<div className="form-group">
@@ -109,7 +109,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="" />
+												<InputNumber  min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%", height:50 }} className="form-control" type="text" placeholder="" />
 											</Form.Item>
 										</div>
 
@@ -124,27 +124,27 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<Input className="form-control" type="text" placeholder="" />
+												<Input className="form-control" type="text" placeholder="Eg. Good, Slighly worn etc." />
 											</Form.Item>
 										</div>
 										<div className="form-group">
 											<Form.Item
-												label="Product SerialNumber"
+												label="Serial Number"
 												name="serialNumber"
 												rules={[
 													{
 														required: true,
-														message: "Please input your Product SerialNumber",
+														message: "Please enter the Product Serial Number",
 													},
 												]}
 											>
-												<Input className="form-control" type="text" placeholder="" />
+												<Input className="form-control" type="text" placeholder="Product Serial Number" />
 											</Form.Item>
 										</div>
 
 										<div className="form-group">
 											<Form.Item
-												label="Product Id"
+												label="Packaging"
 												name="productId"
 												shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
 												rules={[
@@ -298,7 +298,7 @@ const Selector = (props) => {
 	const { options = [], value, onChange } = props;
 
 	return (
-		<Select value={value} placeholder="Select a option" allowClear onChange={onChange}>
+		<Select style={{height:50}} value={value} placeholder="Select a option" allowClear onChange={onChange}>
 			<Option disabled value="">
 				Choose
 			</Option>

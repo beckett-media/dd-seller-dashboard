@@ -89,7 +89,7 @@ class Login extends Component {
 											<Row align="middle" justify="center">
 												<Typography style={{ marginRight: 5 }}>Dont't have an account? </Typography>
 												<Link href="/account/register">
-													<a>SignUp</a>
+													<a>Sign Up</a>
 												</Link>
 											</Row>
 										</Col>
