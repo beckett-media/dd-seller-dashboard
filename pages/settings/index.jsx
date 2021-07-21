@@ -32,7 +32,7 @@ const SettingsPage = (props) => {
 						</div>
 					</section>
 				</div>
-				<div className="ps-section__right">
+				<div className="ps-section__right" style={{ display: "flex", justifyContent: "center" }}>
 					<AvatarUpload profilePhoto={profilePhoto} />
 				</div>
 			</section>

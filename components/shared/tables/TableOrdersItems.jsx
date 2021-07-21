@@ -64,7 +64,11 @@ const TableOrdersItems = (props) => {
 			},
 		},
 	];
-	return <Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />;
+	return (
+		<div className="table-responsive">
+			<Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
+		</div>
+	);
 
 	const orderItems = [
 		{
