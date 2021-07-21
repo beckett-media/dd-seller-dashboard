@@ -315,6 +315,7 @@ const Selector = (props) => {
 
 const ValueAsChip = (props) => {
 	const { value, id, formRef } = props;
+	const [state, setState] = React.useState("");
 
 	const inputVal = React.useRef();
 	const inputRef = React.useRef();
@@ -323,11 +324,18 @@ const ValueAsChip = (props) => {
 		event.preventDefault();
 		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
 		if (inputRef.current) inputRef.current.input.value = "";
+
+		const elem = document.getElementById("InputID");
+
+		if (elem) elem.value = "";
+
+		setState("");
 	};
 
 	const onInputChange = (e) => {
 		const value = e.target.value;
 		inputVal.current = value;
+		setState(value);
 	};
 
 	const onTagDelete = (index) => {
@@ -342,13 +350,14 @@ const ValueAsChip = (props) => {
 				<Row align="stretch" justify="start" style={{ marginBottom: 10, overflowX: "auto" }}>
 					{value && value.length
 						? value.map((i, index) => (
-								<Tag closable={true} key={i} onClose={() => onTagDelete(index)} style={{ marginTop: 10 }}>
+								<Tag closable={true} key={i + index} onClose={() => onTagDelete(index)} style={{ marginTop: 10, padding: "5px 10px" }}>
 									{i}
 								</Tag>
 						  ))
 						: null}
 				</Row>
 				<Input
+					value={state}
 					allowClear
 					ref={inputRef}
 					onPressEnter={onAdd}
