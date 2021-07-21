@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Table, Menu } from "antd";
 import DropdownAction from "~/components/elements/basic/DropdownAction";
+const dayjs = require("dayjs");
 
 const TableOrdersItems = (props) => {
 	const { orders = [] } = props;
@@ -14,7 +15,7 @@ const TableOrdersItems = (props) => {
 			rowKey: "id",
 			key: "invoiceId",
 			width: "120px",
-			render: (text, record) => <Link href="/account/invoice-detail">{record.id}</Link>,
+			render: (text, record) => record.id,
 		},
 		{
 			title: "Title",
@@ -29,7 +30,7 @@ const TableOrdersItems = (props) => {
 			dataIndex: "Price",
 			key: "Price",
 			width: "120px",
-			render: (text, record) => <strong>{record?.listing?.price || ""}</strong>,
+			render: (text, record) => <strong>{record?.listing?.price ? `$ ${record?.listing?.price}` : ""}</strong>,
 		},
 		{
 			title: "Date",
@@ -37,7 +38,7 @@ const TableOrdersItems = (props) => {
 			dataIndex: "dateCreate",
 			key: "dateCreate",
 			width: "120px",
-			render: (text, record) => record.createdAt,
+			render: (text, record) => dayjs(record.createdAt).format("DD-MMM-YYYY"),
 		},
 
 		{
@@ -63,7 +64,11 @@ const TableOrdersItems = (props) => {
 			},
 		},
 	];
-	return <Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />;
+	return (
+		<div className="table-responsive">
+			<Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
+		</div>
+	);
 
 	const orderItems = [
 		{

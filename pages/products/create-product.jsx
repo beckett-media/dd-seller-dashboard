@@ -6,7 +6,7 @@ import { toggleDrawerMenu } from "~/store/app/action";
 import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
-import { createNewProduct } from "~/store/product/action";
+import { createNewProduct, handleProductEdit } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
@@ -27,6 +27,10 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
+
+		return () => {
+			if (Boolean(selectedProduct)) dispatch(handleProductEdit(null));
+		};
 	}, []);
 
 	useEffect(() => {
@@ -46,7 +50,7 @@ const CreateProductPage = (props) => {
 
 	return (
 		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
-			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
+			<HeaderDashboard title={!Boolean(selectedProduct) ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
@@ -315,6 +319,7 @@ const Selector = (props) => {
 
 const ValueAsChip = (props) => {
 	const { value, id, formRef } = props;
+	const [state, setState] = React.useState("");
 
 	const inputVal = React.useRef();
 	const inputRef = React.useRef();
@@ -323,11 +328,18 @@ const ValueAsChip = (props) => {
 		event.preventDefault();
 		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
 		if (inputRef.current) inputRef.current.input.value = "";
+
+		const elem = document.getElementById("InputID");
+
+		if (elem) elem.value = "";
+
+		setState("");
 	};
 
 	const onInputChange = (e) => {
 		const value = e.target.value;
 		inputVal.current = value;
+		setState(value);
 	};
 
 	const onTagDelete = (index) => {
@@ -342,13 +354,14 @@ const ValueAsChip = (props) => {
 				<Row align="stretch" justify="start" style={{ marginBottom: 10, overflowX: "auto" }}>
 					{value && value.length
 						? value.map((i, index) => (
-								<Tag closable={true} key={i} onClose={() => onTagDelete(index)} style={{ marginTop: 10 }}>
+								<Tag closable={true} key={i + index} onClose={() => onTagDelete(index)} style={{ marginTop: 10, padding: "5px 10px" }}>
 									{i}
 								</Tag>
 						  ))
 						: null}
 				</Row>
 				<Input
+					value={state}
 					allowClear
 					ref={inputRef}
 					onPressEnter={onAdd}

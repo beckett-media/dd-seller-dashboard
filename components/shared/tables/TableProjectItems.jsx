@@ -52,7 +52,7 @@ const TableProjectItems = ({ list = [] }) => {
 			rowKey: "Price",
 			dataIndex: "Price",
 			key: "Price",
-			render: (text, item) => <strong>{item.price || "N/A"}</strong>,
+			render: (text, item) => (item.price ? <strong>${item.price || "N/A"}</strong> : ""),
 		},
 
 		{

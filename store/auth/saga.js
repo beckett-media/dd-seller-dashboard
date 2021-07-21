@@ -1,5 +1,5 @@
 import AuthService from "~/repositories/AuthenticationRespository";
-import { all, call, put, takeLatest } from "redux-saga/effects";
+import { all, call, put, cancel, takeLatest } from "redux-saga/effects";
 import { notification } from "antd";
 import actionTypes from "./actionTypes";
 import { loginSuccess, logOutSuccess } from "./action";
@@ -36,6 +36,8 @@ function* signUpSaga(action) {
 			description: err + "",
 		});
 		throw err;
+	} finally {
+		yield cancel();
 	}
 }
 
@@ -53,6 +55,8 @@ function* loginSaga(action) {
 			message: "Failed",
 			description: error + "",
 		});
+	} finally {
+		yield cancel();
 	}
 }
 

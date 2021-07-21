@@ -28,7 +28,7 @@ class Register extends Component {
 						</a>
 					</Layout.Header>
 					<Layout.Content>
-						<Row justify="center" align="middle" style={{ height: "100%" }}>
+						<Row justify="center" align="middle" style={{ height: "100%", padding: 10 }}>
 							<Form onFinish={this.onFinish} onFinishFailed={this.onFinishFailed}>
 								<Col align="middle" justify="center">
 									<Row gutter={[8, 8]} style={{ maxWidth: 400 }}>
