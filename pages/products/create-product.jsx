@@ -326,6 +326,9 @@ const ValueAsChip = (props) => {
 
 	const onAdd = (event) => {
 		event.preventDefault();
+
+		if (!Boolean(inputVal.current)) return;
+
 		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
 		if (inputRef.current) inputRef.current.input.value = "";
 
@@ -334,6 +337,7 @@ const ValueAsChip = (props) => {
 		if (elem) elem.value = "";
 
 		setState("");
+		inputVal.current = "";
 	};
 
 	const onInputChange = (e) => {
