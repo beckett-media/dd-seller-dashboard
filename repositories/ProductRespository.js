@@ -61,7 +61,6 @@ class ProductRespository {
 
 	async getSelectedProduct(productId) {
 		try {
-			console.log("productId: ", productId);
 			const request = await Repository.get(`${baseUrl}${routes.list}/${productId}`);
 			return request.data;
 		} catch (error) {

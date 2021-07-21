@@ -7,10 +7,10 @@ const StyleSheets = () => (
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="format-detection" content="telephone=no" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
-		{/*<link rel="shortcut icon" href="/static/img/favi.png" />
-        <link rel="icon" href="/static/img/favi.png" sizes="32x32" />
-        <link rel="icon" href="/static/img/favi.png" sizes="192x192" />
-        <link rel="apple-touch-icon-precomposed" href="/static/img/favi.png" />*/}
+		<link rel="shortcut icon" href="/img/favi.png" />
+		<link rel="icon" href="/img/favi.png" sizes="32x32" />
+		<link rel="icon" href="/img/favi.png" sizes="192x192" />
+		<link rel="apple-touch-icon-precomposed" href="/img/favi.png" />
 		<meta name="author" content="nouthemes" />
 		<meta name="keywords" content="dDue Dilly, react, ecommerce, Template" />
 		<meta name="description" content=" Due Dilly - Vendor" />
