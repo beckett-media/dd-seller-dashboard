@@ -3,7 +3,7 @@ import ContainerDefault from "~/components/layouts/ContainerDefault";
 import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
-import { Input, Form, Switch, Row, Select, InputNumber, Spin } from "antd";
+import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct } from "~/store/product/action";
@@ -45,7 +45,7 @@ const CreateProductPage = (props) => {
 	};
 
 	return (
-		<ContainerDefault title="Create new product">
+		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
 			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
 			<section className="ps-new-item">
 				<Form
@@ -83,32 +83,34 @@ const CreateProductPage = (props) => {
 										</div>
 
 										<div className="form-group">
-											<Row align="middle" justify="space-between">
-												<Form.Item
-													label="Price"
-													name="price"
-													rules={[
-														{
-															required: true,
-															message: "Please input your price",
-														},
-													]}
-												>
-													<InputNumber className="form-control" type="text" placeholder="" />
-												</Form.Item>
-												<Form.Item
-													label="Quantity"
-													name="quantity"
-													rules={[
-														{
-															required: true,
-															message: "Please input your quantity",
-														},
-													]}
-												>
-													<InputNumber className="form-control" type="number" placeholder="" />
-												</Form.Item>
-											</Row>
+											<Form.Item
+												label="Quantity"
+												name="quantity"
+												rules={[
+													{
+														required: true,
+														message: "Please input your quantity",
+													},
+												]}
+												style={{ width: "100%" }}
+											>
+												<InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="" />
+											</Form.Item>
+										</div>
+										<div className="form-group">
+											<Form.Item
+												label="Price"
+												name="price"
+												style={{ width: "100%" }}
+												rules={[
+													{
+														required: true,
+														message: "Please input your price",
+													},
+												]}
+											>
+												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="" />
+											</Form.Item>
 										</div>
 
 										<div className="form-group">
@@ -153,12 +155,6 @@ const CreateProductPage = (props) => {
 												]}
 											>
 												<Selector options={publicProducts} />
-												{/* <Select placeholder="Select a option" allowClear>
-													<Option disabled value="">
-														Choose
-													</Option>
-													{publicProducts && publicProducts.length ? publicProducts.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
-												</Select> */}
 											</Form.Item>
 										</div>
 
@@ -175,13 +171,24 @@ const CreateProductPage = (props) => {
 												]}
 											>
 												<Selector options={publicGrades} />
+											</Form.Item>
+										</div>
 
-												{/* <Select placeholder="Select a option" allowClear>
-													<Option disabled value="">
-														Choose
-													</Option>
-													{publicGrades && publicGrades.length ? publicGrades.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
-												</Select> */}
+										<div>
+											<Form.Item
+												label="Player Names"
+												shouldUpdate={() => {
+													return true;
+												}}
+												name="playerNames"
+												rules={[
+													{
+														required: true,
+														message: "Add Player Names",
+													},
+												]}
+											>
+												<ValueAsChip formRef={formRef} />
 											</Form.Item>
 										</div>
 
@@ -242,26 +249,6 @@ const CreateProductPage = (props) => {
 										</div>
 									</div>
 								</figure>
-								<figure className="ps-block--form-box">
-									<figcaption>player Names</figcaption>
-									<div className="ps-block__content">
-										<div className="ps-block__content">
-											<div className="form-group">
-												<Form.Item
-													name="playerNames"
-													rules={[
-														{
-															required: true,
-															message: "Add Player Names",
-														},
-													]}
-												>
-													<EditableTagGroup editValues={(selectedProduct && selectedProduct["playerNames"]) || null} />
-												</Form.Item>
-											</div>
-										</div>
-									</div>
-								</figure>
 							</div>
 						</div>
 					</div>
@@ -315,7 +302,66 @@ const Selector = (props) => {
 			<Option disabled value="">
 				Choose
 			</Option>
-			{options && options.length ? options.map(({ _id, name }) => <Option value={_id}>{name}</Option>) : null}
+			{options && options.length
+				? options.map(({ _id, name }) => (
+						<Option key={_id} value={_id}>
+							{name}
+						</Option>
+				  ))
+				: null}
 		</Select>
+	);
+};
+
+const ValueAsChip = (props) => {
+	const { value, id, formRef } = props;
+
+	const inputVal = React.useRef();
+	const inputRef = React.useRef();
+
+	const onAdd = (event) => {
+		event.preventDefault();
+		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
+		if (inputRef.current) inputRef.current.input.value = "";
+	};
+
+	const onInputChange = (e) => {
+		const value = e.target.value;
+		inputVal.current = value;
+	};
+
+	const onTagDelete = (index) => {
+		const clone = [...(value || [])];
+		clone.splice(index, 1);
+		if (formRef) formRef.current.setFieldsValue({ [id]: clone });
+	};
+
+	return (
+		<React.Fragment>
+			<div className="form-group">
+				<Row align="stretch" justify="start" style={{ marginBottom: 10, overflowX: "auto" }}>
+					{value && value.length
+						? value.map((i, index) => (
+								<Tag closable={true} key={i} onClose={() => onTagDelete(index)} style={{ marginTop: 10 }}>
+									{i}
+								</Tag>
+						  ))
+						: null}
+				</Row>
+				<Input
+					allowClear
+					ref={inputRef}
+					onPressEnter={onAdd}
+					onChange={onInputChange}
+					suffix={
+						<Button onClick={onAdd}>
+							<i class="fa fa-check"></i>
+						</Button>
+					}
+					type="text"
+					placeholder=""
+				/>
+			</div>
+		</React.Fragment>
 	);
 };

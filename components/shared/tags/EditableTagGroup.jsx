@@ -17,7 +17,9 @@ class EditableTagGroup extends React.Component {
 	handleClose = (removedTag) => {
 		const tags = this.state.tags.filter((tag) => tag !== removedTag);
 
-		this.setState({ tags });
+		this.setState({ tags }, () => {
+			this.props.onChange(tags);
+		});
 	};
 
 	showInput = () => {
