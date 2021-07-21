@@ -9,6 +9,7 @@ export const initState = {
 	gradesList: [],
 	isProductDeleteLoading: false,
 	selectedProduct: null,
+	isEditLoading: false,
 };
 
 function reducer(state = initState, action) {
@@ -43,6 +44,11 @@ function reducer(state = initState, action) {
 			return {
 				...state,
 				selectedProduct: action.product,
+			};
+		case actionTypes.HANDLE_EDIT_LOADING:
+			return {
+				...state,
+				isEditLoading: action.value,
 			};
 
 		default:

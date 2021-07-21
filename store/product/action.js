@@ -30,3 +30,11 @@ export function handleProductDeleteLoading(value) {
 export function handleProductEdit(product) {
 	return { type: actionTypes.HANDLE_PRODUCT_EDIT, product };
 }
+
+export function handleProductEditRequest(productId) {
+	return { type: actionTypes.HANDLE_PRODUCT_EDIT_REQUEST, productId };
+}
+
+export function handleEditLoading(value) {
+	return { type: actionTypes.HANDLE_EDIT_LOADING, value };
+}

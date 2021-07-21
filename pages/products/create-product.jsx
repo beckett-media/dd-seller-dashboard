@@ -16,7 +16,7 @@ import AuthHoc from "~/repositories/AuthHoc";
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
-	const { selectedProduct } = props;
+	const { selectedProduct, isEdit } = props;
 	const formRef = useRef();
 
 	const router = useRouter();
@@ -29,13 +29,14 @@ const CreateProductPage = (props) => {
 		dispatch(getPublicGradedAndProductsListings());
 
 		return () => {
-			if (Boolean(selectedProduct)) dispatch(handleProductEdit(null));
+			if (Boolean(selectedProduct) && isEdit) dispatch(handleProductEdit(null));
 		};
 	}, []);
 
 	useEffect(() => {
-		if (Boolean(selectedProduct)) {
+		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
+			console.log("obj: ", obj);
 
 			formRef.current.setFieldsValue(obj);
 		}
@@ -49,8 +50,8 @@ const CreateProductPage = (props) => {
 	};
 
 	return (
-		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
-			<HeaderDashboard title={!Boolean(selectedProduct) ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
+		<ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
+			<HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
