@@ -6,7 +6,7 @@ import { toggleDrawerMenu } from "~/store/app/action";
 import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
-import { createNewProduct } from "~/store/product/action";
+import { createNewProduct, handleProductEdit } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
@@ -27,6 +27,10 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
+
+		return () => {
+			if (Boolean(selectedProduct)) dispatch(handleProductEdit(null));
+		};
 	}, []);
 
 	useEffect(() => {
