@@ -46,7 +46,7 @@ const CreateProductPage = (props) => {
 
 	return (
 		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
-			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
+			<HeaderDashboard title={!Boolean(selectedProduct) ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}

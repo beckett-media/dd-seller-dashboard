@@ -1,5 +1,5 @@
 import React from "react";
-import { Dropdown, Menu, Popconfirm, Spin } from "antd";
+import { Dropdown, Tooltip, Menu, Popconfirm, Spin } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import Router from "next/router";
 
@@ -46,16 +46,18 @@ export const TableActions = ({ editDisabled, item, editPath, deleteAction, editA
 
 	return (
 		<React.Fragment>
-			<span style={editDisabled ? { cursor: "disabled", pointerEvents: "none" } : { cursor: "pointer" }} onClick={onEditConfirm}>
-				<i className="icon-pencil mr-2"></i>
-			</span>
+			<Tooltip title={editDisabled ? "Sold product cannot be edited" : "Edit Product"}>
+				<span style={editDisabled ? { cursor: "not-allowed" } : { cursor: "pointer" }} onClick={editDisabled ? null : onEditConfirm}>
+					<i className="icon-pencil mr-2"></i>
+				</span>
+			</Tooltip>
 
 			{loader ? (
 				<span style={{ marginLeft: 5, pointerEvents: "none" }}>
 					<Spin />
 				</span>
 			) : (
-				<Popconfirm placement="leftTop" title="Are you sure to delete this task?" onConfirm={onDeleteConfirm} okText="Yes" cancelText="No">
+				<Popconfirm placement="leftTop" title="Are you sure to delete this product?" onConfirm={onDeleteConfirm} okText="Yes" cancelText="No">
 					<span style={{ marginLeft: 5, cursor: "pointer" }}>
 						<i className="icon-trash2 mr-2"></i>
 					</span>

@@ -21,7 +21,8 @@ const WidgetUserWelcome = () => {
 
 	const photo = userInfo?.profilePicture && `${baseUrl}/${userInfo.profilePicture}`;
 
-	const name = userInfo?.username || userInfo?.fullName || "";
+	const name = userInfo?.fullName || userInfo?.username || "";
+	console.log("name: ", name);
 
 	return (
 		<div className="ps-block--user-wellcome">
