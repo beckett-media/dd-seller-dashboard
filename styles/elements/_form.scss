@@ -1,3 +1,6 @@
+.ant-input-affix-wrapper {
+  padding: 0 11px !important;
+}
 .form-control {
   outline: none;
   height: 50px;
@@ -22,6 +25,7 @@
   }
   input {
     height: 50px;
+    background-color: transparent;
   }
 }
 

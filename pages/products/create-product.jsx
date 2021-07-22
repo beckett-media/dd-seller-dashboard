@@ -6,7 +6,7 @@ import { toggleDrawerMenu } from "~/store/app/action";
 import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
-import { createNewProduct, handleProductEdit } from "~/store/product/action";
+import { createNewProduct } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
@@ -27,10 +27,6 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
-
-		return () => {
-			if (Boolean(selectedProduct)) dispatch(handleProductEdit(null));
-		};
 	}, []);
 
 	useEffect(() => {
@@ -50,18 +46,18 @@ const CreateProductPage = (props) => {
 
 	return (
 		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
-			<HeaderDashboard title={!Boolean(selectedProduct) ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
+			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
 					className="ps-form ps-form--new-product"
 					onFinish={handleProductSubmit}
 					layout="vertical"
-					initialValue={{ cardId: "", productId: "teamSetCard", gradeId: "Grade100", title: "sdf", description: "sdf", quantity: 1, price: 1, condition: "good", serialNumber: "2342343432", tags: ["sportsCard", "music"], isPublic: true, playerNames: ["Naem"] }}
+					initialValue={{quantity:1}}
 				>
 					<div className="ps-form__content">
 						<div className="row">
-							<div className="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+							<div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
 								<figure className="ps-block--form-box">
 									<figcaption>General</figcaption>
 									<div className="ps-block__content">
@@ -98,7 +94,7 @@ const CreateProductPage = (props) => {
 												]}
 												style={{ width: "100%" }}
 											>
-												<InputNumber defaultValue={1} min={1} style={{ width: "100%", height:50  }} className="form-control" type="number" placeholder="" />
+												<InputNumber min={1} style={{ width: "100%", height:50  }} className="form-control" type="number" placeholder="" />
 											</Form.Item>
 										</div>
 										<div className="form-group">
@@ -113,7 +109,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<InputNumber  min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%", height:50 }} className="form-control" type="text" placeholder="" />
+												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%", height:50 }} className="form-control" type="text" placeholder="" />
 											</Form.Item>
 										</div>
 
@@ -164,13 +160,13 @@ const CreateProductPage = (props) => {
 
 										<div className="form-group">
 											<Form.Item
-												label="Product Grade Id"
+												label="Grade"
 												name="gradeId"
 												shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
 												rules={[
 													{
 														required: true,
-														message: "Please input your Grade Id",
+														message: "Please choose a Grade",
 													},
 												]}
 											>
@@ -213,7 +209,7 @@ const CreateProductPage = (props) => {
 									</div>
 								</figure>
 							</div>
-							<div className="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+							<div className="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
 								<figure className="ps-block--form-box">
 									<figcaption>Product Images</figcaption>
 									<div className="ps-block__content">
@@ -319,7 +315,6 @@ const Selector = (props) => {
 
 const ValueAsChip = (props) => {
 	const { value, id, formRef } = props;
-	const [state, setState] = React.useState("");
 
 	const inputVal = React.useRef();
 	const inputRef = React.useRef();
@@ -328,18 +323,11 @@ const ValueAsChip = (props) => {
 		event.preventDefault();
 		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
 		if (inputRef.current) inputRef.current.input.value = "";
-
-		const elem = document.getElementById("InputID");
-
-		if (elem) elem.value = "";
-
-		setState("");
 	};
 
 	const onInputChange = (e) => {
 		const value = e.target.value;
 		inputVal.current = value;
-		setState(value);
 	};
 
 	const onTagDelete = (index) => {
@@ -354,14 +342,13 @@ const ValueAsChip = (props) => {
 				<Row align="stretch" justify="start" style={{ marginBottom: 10, overflowX: "auto" }}>
 					{value && value.length
 						? value.map((i, index) => (
-								<Tag closable={true} key={i + index} onClose={() => onTagDelete(index)} style={{ marginTop: 10, padding: "5px 10px" }}>
+								<Tag closable={true} key={i} onClose={() => onTagDelete(index)} style={{ marginTop: 10 }}>
 									{i}
 								</Tag>
 						  ))
 						: null}
 				</Row>
 				<Input
-					value={state}
 					allowClear
 					ref={inputRef}
 					onPressEnter={onAdd}

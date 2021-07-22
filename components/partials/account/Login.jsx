@@ -81,7 +81,7 @@ class Login extends Component {
 											</Form.Item>
 										</Col>
 										<Col xs={24} align="middle" justify="center">
-											<Button htmlType="submit" type="primary">
+											<Button className="full" htmlType="submit" type="primary">
 												Sign In
 											</Button>
 										</Col>
