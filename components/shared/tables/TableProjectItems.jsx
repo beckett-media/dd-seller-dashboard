@@ -11,18 +11,11 @@ const TableProjectItems = ({ list = [] }) => {
 
 	const tableColumn = [
 		{
-			title: "Id",
-			dataIndex: "id",
-			rowKey: "id",
-			key: "invoiceId",
-			render: (text, record) => record.id,
-		},
-		{
 			title: "Name",
 			dataIndex: "Name",
 			rowKey: "Name",
 			key: "Name",
-			render: (text, record) => record.title,
+			render: (text, record) =><> <small className="text-secondary" style={{opacity:0.5}}>{record.id}</small><p>{record.title}</p></>,
 		},
 		{
 			title: "Quantity",
