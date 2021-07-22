@@ -14,3 +14,5 @@ export const getCurrentProductList = (state) => {
 export const getProductDeleteLoader = (state) => getData(state).isProductDeleteLoading;
 
 export const getSelectedProduct = (state) => getData(state).selectedProduct;
+
+export const getEditLoader = (state) => getData(state).isEditLoading;

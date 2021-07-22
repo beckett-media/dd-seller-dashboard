@@ -95,7 +95,7 @@ const TableProjectItems = ({ list = [] }) => {
 			rowKey: "menu",
 			dataIndex: "menu",
 			key: "menu",
-			render: (text, item) => <TableActions editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath="/products/create-product" />,
+			render: (text, item) => <TableActions editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath={`/products/${item._id}`} />,
 		},
 	];
 	return (

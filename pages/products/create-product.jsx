@@ -16,7 +16,7 @@ import AuthHoc from "~/repositories/AuthHoc";
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
-	const { selectedProduct } = props;
+	const { selectedProduct, isEdit } = props;
 	const formRef = useRef();
 
 	const router = useRouter();
@@ -27,11 +27,16 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
+
+		return () => {
+			if (Boolean(selectedProduct) && isEdit) dispatch(handleProductEdit(null));
+		};
 	}, []);
 
 	useEffect(() => {
-		if (Boolean(selectedProduct)) {
+		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
+			console.log("obj: ", obj);
 
 			formRef.current.setFieldsValue(obj);
 		}
@@ -45,8 +50,8 @@ const CreateProductPage = (props) => {
 	};
 
 	return (
-		<ContainerDefault title={Boolean(selectedProduct) ? `Edit ${selectedProduct.title}` : "Create new product"}>
-			<HeaderDashboard title="Create Product" description="Due Dilly Create New Product " />
+		<ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
+			<HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
 				<Form
 					ref={formRef}
@@ -321,8 +326,18 @@ const ValueAsChip = (props) => {
 
 	const onAdd = (event) => {
 		event.preventDefault();
+
+		if (!Boolean(inputVal.current)) return;
+
 		if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
 		if (inputRef.current) inputRef.current.input.value = "";
+
+		const elem = document.getElementById("InputID");
+
+		if (elem) elem.value = "";
+
+		setState("");
+		inputVal.current = "";
 	};
 
 	const onInputChange = (e) => {
