@@ -1,5 +1,6 @@
 import axios from "axios";
-const baseDomain = "http://3.139.34.166"; // API for products
+const baseDomain = "https://staging105.botkraft.com"; // API for products
+
 const xAppToken = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBOYW1lIjoiRENHUyIsImlhdCI6MTYwNzg2NDcwMX0.F_3ZTAs_7MbboyzrNCkg0oOyV3yIacP81wee8LPTHJw`;
 
 export const appName = "dilly";
