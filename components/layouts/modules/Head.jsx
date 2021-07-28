@@ -14,7 +14,7 @@ const StyleSheets = () => (
     <meta name="author" content="nouthemes" />
     <meta name="keywords" content="dDue Dilly, react, ecommerce, Template" />
     <meta name="description" content=" Due Dilly - Vendor" />
-    <title>Due Dilly | </title>
+    <title>Due Dilly | Seller Dashboard</title>
     <link href="https://fonts.googleapis.com/css?family=Archivo:300,400,500,600,700&amp;amp;subset=latin-ext" rel="stylesheet" />
     <link rel="stylesheet" href="/fonts/Linearicons/Font/demo-files/demo.css" />
 
