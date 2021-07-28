@@ -37,6 +37,13 @@
 
 @import "components/stripe";
 
+@font-face {
+  font-family: "Pti-Improv";
+  src: url("/fonts/pti-improv.otf");
+  font-weight: normal;
+  font-style: normal;
+}
+
 .ps-btn {
   border-radius: 10px !important;
   font-weight: bold !important;
