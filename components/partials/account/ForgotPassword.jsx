@@ -22,7 +22,7 @@ class ForgotPassword extends Component {
 			const { dispatch } = this.props;
 			this.setState({ loading: true });
 			const data = { ...this.state.values, ...values };
-			console.log("data: ", data);
+
 			if (values.email) dispatch(forgotpasswordrequests("send-otp", data, (error) => (error ? this.setState({ loading: false }) : this.setState((prev) => ({ otp: true, loading: false, values: data })))));
 
 			if (values.otp) dispatch(forgotpasswordrequests("verify-otp", data, (error) => (error ? this.setState({ loading: false }) : this.setState((prev) => ({ forgotpassword: true, loading: false, values: data })))));
@@ -72,7 +72,7 @@ class ForgotPassword extends Component {
 										</Col>
 									)}
 									{email && otp && !forgotpassword && (
-										<Col xs={24}>
+										<Col xs={24} className="d-flex justify-content-center align-items-center otp">
 											<Form.Item
 												name="otp"
 												rules={[
@@ -82,7 +82,18 @@ class ForgotPassword extends Component {
 													},
 												]}
 											>
-												<MaskedInput isNumeric numInputs={6} separator={<span>&nbsp;&nbsp;</span>} />
+												<MaskedInput
+													isNumeric
+													inputStyle={{
+														border: "1px solid #DFE0E3",
+														// borderBottom:
+														// ,
+														width: 30,
+														height: 30,
+													}}
+													numInputs={6}
+													separator={<span>&nbsp;&nbsp;</span>}
+												/>
 											</Form.Item>
 										</Col>
 									)}
@@ -136,7 +147,7 @@ const LayoutWrapper = (props) => {
 					<>
 						<Col xs={24} align="middle" justify="center">
 							<Button className="full" htmlType="submit" type="primary">
-								Sign In
+								{forgotpassword ? "Set New Password" : otp ? "Verify OTP" : "Sign In"}
 							</Button>
 						</Col>
 						<Col xs={24}>
