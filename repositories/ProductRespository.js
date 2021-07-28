@@ -4,6 +4,7 @@ const routes = {
 	create: "/listing/create",
 	list: "/listing",
 	uploadImages: "/listing/update-lsiting-images",
+	deleteImage: "/listing/image",
 };
 
 class ProductRespository {
@@ -62,6 +63,15 @@ class ProductRespository {
 	async getSelectedProduct(productId) {
 		try {
 			const request = await Repository.get(`${baseUrl}${routes.list}/${productId}`);
+			return request.data;
+		} catch (error) {
+			throw getError(error);
+		}
+	}
+
+	async deleteImage(productId, imageId) {
+		try {
+			const request = await Repository.post(`${baseUrl}${routes.deleteImage}/${productId}`, { fileName: imageId });
 			return request.data;
 		} catch (error) {
 			throw getError(error);

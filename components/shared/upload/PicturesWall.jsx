@@ -1,5 +1,6 @@
 import React from "react";
 import { message, Upload, Modal } from "antd";
+import { baseUrl } from "~/repositories/Repository";
 export function getBase64(file) {
 	return new Promise((resolve, reject) => {
 		const reader = new FileReader();
@@ -31,12 +32,21 @@ class PicturesWall extends React.Component {
 		});
 	};
 
-	handleChange = ({ fileList }) =>
+	handleChange = ({ fileList }) => {
 		this.setState({ fileList }, () => {
 			if (this.props.onChange) this.props.onChange(fileList);
 		});
+	};
 
+	handleFileRemove = (file) => {
+		const currentImages = this.props.value || [];
+		if (currentImages.includes(file.uid)) {
+			this.props.handleProductImageDelete(file);
+		}
+	};
 	render() {
+		const currentImages = (this.props.value || []).map((i) => ({ uid: i, name: "image.png", status: "done", url: `${baseUrl}/${i}` }));
+
 		const { previewVisible, previewImage, fileList, previewTitle } = this.state;
 		const uploadButton = (
 			<div>
@@ -46,7 +56,7 @@ class PicturesWall extends React.Component {
 		);
 		return (
 			<>
-				<Upload accept="image/png,image/jpeg" response={false} listType="picture-card" fileList={fileList} onPreview={this.handlePreview} onChange={this.handleChange}>
+				<Upload onRemove={this.handleFileRemove} accept="image/png,image/jpeg" response={false} listType="picture-card" fileList={fileList.length ? fileList : currentImages} onPreview={this.handlePreview} onChange={this.handleChange}>
 					{fileList.length >= 8 ? null : uploadButton}
 				</Upload>
 				<Modal visible={previewVisible} title={previewTitle} footer={null} onCancel={this.handleCancel}>
@@ -63,5 +73,9 @@ export default PicturesWall;
  beforeUpload: file => {
      
     },
+
+	 
+			
+		  
 
 */

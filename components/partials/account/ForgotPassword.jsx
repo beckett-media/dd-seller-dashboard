@@ -147,7 +147,7 @@ const LayoutWrapper = (props) => {
 					<>
 						<Col xs={24} align="middle" justify="center">
 							<Button className="full" htmlType="submit" type="primary">
-								{forgotpassword ? "Set New Password" : otp ? "Verify OTP" : "Sign In"}
+								{forgotpassword ? "Set New Password" : otp ? "Verify OTP" : "Send Instructions"}
 							</Button>
 						</Col>
 						<Col xs={24}>

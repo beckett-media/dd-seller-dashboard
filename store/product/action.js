@@ -38,3 +38,6 @@ export function handleProductEditRequest(productId) {
 export function handleEditLoading(value) {
 	return { type: actionTypes.HANDLE_EDIT_LOADING, value };
 }
+export function handleProductImageDeleteRequest(value) {
+	return { type: actionTypes.HANDLE_DELETE_PRODUCT_IMAGE_REQUEST, value };
+}

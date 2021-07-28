@@ -6,7 +6,7 @@ import { toggleDrawerMenu } from "~/store/app/action";
 import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
-import { createNewProduct, handleProductEdit } from "~/store/product/action";
+import { createNewProduct, handleProductEdit, handleProductImageDeleteRequest } from "~/store/product/action";
 import { getPublicProductAndGrade } from "~/store/common/selectors";
 import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
 import { useRouter } from "next/router";
@@ -17,6 +17,7 @@ const { Option } = Select;
 
 const CreateProductPage = (props) => {
 	const { selectedProduct, isEdit } = props;
+
 	const formRef = useRef();
 
 	const router = useRouter();
@@ -36,7 +37,6 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-			console.log("obj: ", obj);
 
 			formRef.current.setFieldsValue(obj);
 		}
@@ -47,6 +47,10 @@ const CreateProductPage = (props) => {
 
 		if (!values.cardId) values.cardId = "";
 		dispatch(createNewProduct(values, isEdit));
+	};
+
+	const handleProductImageDelete = (value) => {
+		dispatch(handleProductImageDeleteRequest(value));
 	};
 
 	return (
@@ -230,7 +234,7 @@ const CreateProductPage = (props) => {
 														},
 													]}
 												>
-													<PicturesWall />
+													<PicturesWall handleProductImageDelete={handleProductImageDelete} />
 												</Form.Item>
 											</div>
 										</div>
@@ -269,8 +273,15 @@ const CreateProductPage = (props) => {
 						</button>
 
 						<Row align="middle" justify="center">
-							<Form.Item name="isPublic" label="Publish" style={{ marginRight: 20 }}>
-								<Switch disabled={isLoading} />
+							<Form.Item
+								shouldUpdate={() => {
+									return true;
+								}}
+								name="isPublic"
+								label="Publish"
+								style={{ marginRight: 20 }}
+							>
+								<SwitchWrapper disabled={isLoading} />
 							</Form.Item>
 							<div>
 								{!isLoading ? (
@@ -299,6 +310,10 @@ const connectStateToProps = (state) => {
 
 export default connect(connectStateToProps)(AuthHoc(CreateProductPage));
 
+const SwitchWrapper = (props) => {
+	const value = props.value;
+	return <Switch checked={value} {...props} />;
+};
 const Selector = (props) => {
 	const { options = [], value, onChange } = props;
 

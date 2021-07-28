@@ -24,20 +24,24 @@ function* addProduct({ product, isEdit }) {
 		yield put(handleProductLoading(true));
 
 		const { images = [], ...productRest } = product;
-		if (!productRest.isPublic) productRest.isPublic = false;
-		if (!productRest.cardId) productRest.cardId = "";
 
+		let item = { ...productRest };
 		if (isEdit) {
 			yield call(ProductRespository.editProduct, productRest);
 		} else {
+			if (!productRest.isPublic) productRest.isPublic = false;
+			if (!productRest.cardId) productRest.cardId = "";
 			const addedProduct = yield call(ProductRespository.createProduct, productRest);
+			item = addedProduct?.data;
+		}
 
-			if (!isEdit && images && images.length) {
-				const listingId = addedProduct?.data?.listing?.id || null;
+		if (images && images.length) {
+			const listingId = item?.listing?.id || item?._id || null;
 
-				if (Boolean(listingId)) {
-					yield call(ProductRespository.addImagesToProduct, listingId, images);
-				}
+			if (Boolean(listingId)) {
+				const newImages = images.filter((i) => i.originFileObj);
+
+				yield call(ProductRespository.addImagesToProduct, listingId, newImages);
 			}
 		}
 
@@ -81,9 +85,21 @@ function* getSelectedProduct({ productId }) {
 	}
 }
 
+function* deleteProductImage({ value: image }) {
+	try {
+		const selectedItem = yield select(getSelectedProductSelect);
+		if (!selectedItem) return;
+		yield call(ProductRespository.deleteImage, selectedItem._id, image.uid);
+		notification.success({ message: "Deleted", description: "The selected image has been deleted" });
+	} catch (error) {
+		notification.error({ message: "Error", description: error + "" });
+	}
+}
+
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.GET_PRODUCT_LISTINGS_REQUEST, getProductListings)]);
 	yield all([takeLatest(actionTypes.ADD_NEW_PRODUCT_REQUEST, addProduct)]);
 	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_REQUEST, deleteProduct)]);
 	yield all([takeLatest(actionTypes.HANDLE_PRODUCT_EDIT_REQUEST, getSelectedProduct)]);
+	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_IMAGE_REQUEST, deleteProductImage)]);
 }
