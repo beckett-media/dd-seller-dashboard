@@ -6,6 +6,7 @@ const dayjs = require("dayjs");
 
 const TableOrdersItems = (props) => {
 	const { orders = [] } = props;
+	console.log("orders: ", orders);
 
 	const tableData = orders;
 	const tableColumn = [
@@ -15,14 +16,22 @@ const TableOrdersItems = (props) => {
 			rowKey: "id",
 			key: "invoiceId",
 			width: "120px",
-			render: (text, record) => record.id,
+			render: (text, record) => record.orderId,
 		},
 		{
 			title: "Title",
 			dataIndex: "listing.title",
 			rowKey: "title",
 			key: "title",
-			render: (text, record) => record?.listing?.title || "",
+			render: (text, record) => {
+				let productTitle = "";
+
+				record.items.forEach(({ title, quantity }) => {
+					productTitle += `${title} x ${quantity} \n`;
+				});
+
+				return productTitle || "";
+			},
 		},
 		{
 			title: "Price",
@@ -30,7 +39,27 @@ const TableOrdersItems = (props) => {
 			dataIndex: "Price",
 			key: "Price",
 			width: "120px",
-			render: (text, record) => <strong>{record?.listing?.price ? `$ ${record?.listing?.price}` : ""}</strong>,
+			render: (text, record) => <strong>{record?.price ? `$ ${record?.price}` : ""}</strong>,
+		},
+		{
+			title: "Buyer Name",
+			rowKey: "dateBuyer",
+			dataIndex: "dateBuyer",
+			key: "dateBuyer",
+			// width: "120px",
+			render: (text, record) => {
+				return `${record?.buyer?.fullName || ""}`;
+			},
+		},
+		{
+			title: "Buyer Address",
+			rowKey: "dateAddress",
+			dataIndex: "dateAddress",
+			key: "dateAddress",
+			// width: "120px",
+			render: (text, record) => {
+				return `${record?.buyer?.email || ""}`;
+			},
 		},
 		{
 			title: "Date",
@@ -56,8 +85,8 @@ const TableOrdersItems = (props) => {
 					case "Cancel":
 						fullfillmentView = <span className="ps-fullfillment danger">Cancel</span>;
 						break;
-					default:
-						fullfillmentView = <span className="ps-fullfillment success">delivered</span>;
+					case "completed":
+						fullfillmentView = <span className="ps-fullfillment success">Completed</span>;
 						break;
 				}
 				return fullfillmentView;

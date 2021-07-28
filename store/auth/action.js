@@ -8,7 +8,6 @@ export function register(payload) {
 }
 
 export function loginSuccess(user) {
-	console.log("user: loginSuccess", user);
 	return { type: actionTypes.LOGIN_SUCCESS, user };
 }
 
@@ -22,4 +21,8 @@ export function logOut() {
 
 export function logOutSuccess() {
 	return { type: actionTypes.LOGOUT_SUCCESS };
+}
+
+export function forgotpasswordrequests(method, payload, callback) {
+	return { type: actionTypes.FORGOTPASSWORD_REQUEST, method, payload, callback };
 }

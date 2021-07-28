@@ -7,8 +7,9 @@ const log = console.log;
 
 function* getInvoices() {
 	try {
-		const { data: { data: { orders = [] } = {} } = {} } = yield call(InvoicesRepository.getInvoices);
-		yield put(getInvoicesSuccess(orders));
+		const { data: { data = {} } = {} } = yield call(InvoicesRepository.getInvoices);
+
+		yield put(getInvoicesSuccess(data));
 	} catch (error) {
 		notification.error({
 			message: "Failed",

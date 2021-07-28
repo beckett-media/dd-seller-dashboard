@@ -49,7 +49,6 @@ function* loginSaga(action) {
 		yield put(loginSuccess(payload.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {
-		console.log("error: ", error);
 		yield put(toggleUserInfoLoading(false));
 		notification.error({
 			message: "Failed",
@@ -71,8 +70,48 @@ function* logOutSaga() {
 	} catch (err) {}
 }
 
+function* forgotpasswordSaga({ method, payload, callback }) {
+	try {
+		switch (method) {
+			case "send-otp":
+				yield call(AuthService.sendotp, payload);
+				notification.success({
+					message: "Success",
+					description: "Please check your email for the OTP",
+				});
+				if (callback) callback();
+				break;
+			case "verify-otp":
+				yield call(AuthService.verifyOtp, payload);
+				notification.success({
+					message: "Success",
+					description: "OTP has been verified!",
+				});
+				if (callback) callback();
+				break;
+			case "newpassword":
+				yield call(AuthService.newpassword, payload);
+				notification.success({
+					message: "Success",
+					description: "Your password has been reset!",
+				});
+				if (callback) callback();
+				break;
+		}
+	} catch (error) {
+		notification.error({
+			message: "Failed",
+			description: error + "",
+		});
+		if (callback) callback(true);
+	} finally {
+		yield cancel();
+	}
+}
+
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.SIGNUP_REQUEST, signUpSaga)]);
 	yield all([takeLatest(actionTypes.LOGIN_REQUEST, loginSaga)]);
 	yield all([takeLatest(actionTypes.LOGOUT, logOutSaga)]);
+	yield all([takeLatest(actionTypes.FORGOTPASSWORD_REQUEST, forgotpasswordSaga)]);
 }
