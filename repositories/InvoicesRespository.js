@@ -1,14 +1,17 @@
 import Repository, { baseUrl, getError } from "./Repository";
 
 const routes = {
-	get: "/order/pending",
+	get: "/listing/seller",
 };
 
 class InvoicesRepository {
 	async getInvoices() {
 		try {
-			const url = `${baseUrl}${routes.get}`;
+			const perpage = 100;
+			const page = 1;
+			const url = `${baseUrl}${routes.get}/${perpage}/${page}`;
 			const response = await Repository.get(url);
+
 			return response;
 		} catch (error) {
 			throw getError(error);
