@@ -2,11 +2,19 @@ import React from "react";
 import Link from "next/link";
 import { Table, Menu } from "antd";
 import DropdownAction from "~/components/elements/basic/DropdownAction";
+import { CodeSandboxOutlined } from "@ant-design/icons";
 const dayjs = require("dayjs");
 
 const TableOrdersItems = (props) => {
   const { orders = [] } = props;
-  console.log("orders: ", orders);
+
+  let locale = {
+    emptyText: (
+      <div>
+        <CodeSandboxOutlined style={{ fontSize: 50, marginBottom: 20 }} /> <p>NOTHING TO SHOW HERE</p>
+      </div>
+    ),
+  };
 
   const tableData = orders;
   const tableColumn = [
@@ -95,7 +103,7 @@ const TableOrdersItems = (props) => {
   ];
   return (
     <div className="table-responsive">
-      <Table columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
+      <Table locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
     </div>
   );
 

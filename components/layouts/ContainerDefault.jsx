@@ -2,13 +2,13 @@ import React from "react";
 import Head from "next/head";
 import FooterCopyright from "~/components/shared/footers/FooterCopyright";
 import MenuSidebar from "~/components/shared/menus/MenuSidebar";
-import WidgetEarningSidebar from "~/components/shared/widgets/WidgetEarningSidebar";
 import WidgetUserWelcome from "~/components/shared/widgets/WidgetUserWelcome";
 import { Header } from "antd/lib/layout/layout";
 import LogoWhite from "../../public/img/logo_white.png";
 import { Dropdown, Menu, Row } from "antd";
 import { PoweroffOutlined, CodeSandboxOutlined, ProfileOutlined, UserOutlined } from "@ant-design/icons";
-import HeaderMobile from "../shared/headers/HeaderMobile";
+import CircleBg from "../../public/img/circle_bg.png";
+import PixelBg from "../../public/img/pixel_bg.png";
 
 const menuItems = [
   // {
@@ -103,7 +103,15 @@ const ContainerDefault = ({ children, title }) => {
             </div>
           </div>
         </div>
-        <div className="ps-main__wrapper">{children}</div>
+        <div className="ps-main__wrapper">
+          <div style={{ maxWidth: 80, position: "absolute", top: 50, right: 20, zIndex: 1 }}>
+            <img style={{ width: "100%" }} src={PixelBg} />
+          </div>
+          <div style={{ maxWidth: 800, position: "absolute", bottom: -450, right: -100, zIndex: 1 }}>
+            <img style={{ width: "100%" }} src={CircleBg} />
+          </div>
+          <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
+        </div>
       </main>
     </div>
   );
