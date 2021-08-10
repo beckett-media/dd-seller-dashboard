@@ -14,27 +14,27 @@ import Authenticated from "~/repositories/AuthHoc";
 
 const { Option } = Select;
 const ProductPage = (props) => {
-	const dispatch = useDispatch();
-	useEffect(() => {
-		dispatch(toggleDrawerMenu(false));
-		dispatch(getProductListings());
-	}, []);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(toggleDrawerMenu(false));
+    dispatch(getProductListings());
+  }, []);
 
-	const { list } = props;
+  const { list } = props;
 
-	return (
-		<ContainerDefault title="Products">
-			<HeaderDashboard title="Products" description="Due Dilly Product Listing " />
-			<section className="ps-items-listing">
-				<div className="ps-section__actions">
-					<Link href="/products/create-product">
-						<a className="ps-btn success">
-							<i className="icon icon-plus mr-2" />
-							New Product
-						</a>
-					</Link>
-				</div>
-				{/* <div className="ps-section__header">
+  return (
+    <ContainerDefault title="Products">
+      <HeaderDashboard title="Products" description="Due Dilly Product Listing " />
+      <div className="ps-section__actions text-right my-5">
+        <Link href="/products/create-product">
+          <a className="ps-btn success">
+            <i className="icon icon-plus mr-2" />
+            Post New Product
+          </a>
+        </Link>
+      </div>
+      <section className="ps-items-listing">
+        {/* <div className="ps-section__header">
 					<div className="ps-section__filter">
 						<form className="ps-form--filter" action="index.html" method="get">
 							<div className="ps-form__left">
@@ -74,22 +74,22 @@ const ProductPage = (props) => {
 						</form>
 					</div>
 				</div> */}
-				<div className="ps-section__content">
-					<TableProjectItems list={list || []} />
-				</div>
-				{/* <div className="ps-section__footer">
+        <div className="ps-section__content">
+          <TableProjectItems list={list || []} />
+        </div>
+        {/* <div className="ps-section__footer">
 					<p>Show 10 in 30 items.</p>
 					<Pagination />
 				</div> */}
-			</section>
-		</ContainerDefault>
-	);
+      </section>
+    </ContainerDefault>
+  );
 };
 
 const connectStateToProps = (state) => {
-	return {
-		list: getCurrentProductList(state),
-	};
+  return {
+    list: getCurrentProductList(state),
+  };
 };
 
 export default connect(connectStateToProps)(Authenticated(ProductPage));

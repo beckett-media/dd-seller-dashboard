@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { logOut } from "~/store/auth/action";
 import { Button } from "antd";
+import { CodeSandboxOutlined, PoweroffOutlined, ProfileOutlined, UserOutlined } from "@ant-design/icons";
 
 const MenuSidebar = () => {
   const router = useRouter();
@@ -18,27 +19,17 @@ const MenuSidebar = () => {
     {
       text: "Products",
       url: "/products",
-      icon: "icon-database",
+      icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
     },
     {
       text: "Orders",
       url: "/orders",
-      icon: "icon-bag2",
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
-    // {
-    // 	text: "Customers",
-    // 	url: "/customers",
-    // 	icon: "icon-users2",
-    // },
-    // {
-    // 	text: "Categories",
-    // 	url: "/categories",
-    // 	icon: "icon-users2",
-    // },
     {
-      text: "Settings",
-      url: "/settings",
-      icon: "icon-cog",
+      text: "Profile",
+      url: "/profile",
+      icon: <UserOutlined style={{ fontSize: 20 }} />,
     },
     {
       text: "Logout",
@@ -47,7 +38,7 @@ const MenuSidebar = () => {
         e.preventDefault();
         dispatch(logOut());
       },
-      icon: "icon-cog",
+      icon: <PoweroffOutlined style={{ fontSize: 20 }} />,
     },
   ];
 
@@ -58,13 +49,13 @@ const MenuSidebar = () => {
           {item.url ? (
             <Link href={item.url}>
               <a>
-                <i className={item.icon}></i>
+                <i>{item.icon}</i>
                 {item.text}
               </a>
             </Link>
           ) : (
             <a onClick={item.action}>
-              <i className={item.icon}></i>
+              <i>{item.icon}</i>
               {item.text}
             </a>
           )}

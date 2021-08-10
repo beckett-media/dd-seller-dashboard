@@ -3,7 +3,7 @@ import ContainerDefault from "~/components/layouts/ContainerDefault";
 import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
-import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button } from "antd";
+import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button, Col } from "antd";
 import EditableTagGroup from "~/components/shared/tags/EditableTagGroup";
 import PicturesWall from "~/components/shared/upload/PicturesWall";
 import { createNewProduct, handleProductEdit, handleProductImageDeleteRequest } from "~/store/product/action";
@@ -91,36 +91,190 @@ const CreateProductPage = (props) => {
                       </Form.Item>
                     </div>
 
-                    <div className="form-group">
-                      <Form.Item
-                        label="Quantity"
-                        name="quantity"
-                        rules={[
-                          {
-                            required: true,
-                            message: "Please input your quantity",
-                          },
-                        ]}
-                        style={{ width: "100%" }}
-                      >
-                        <InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="Quantity available" />
-                      </Form.Item>
-                    </div>
-                    <div className="form-group">
-                      <Form.Item
-                        label="Price"
-                        name="price"
-                        style={{ width: "100%" }}
-                        rules={[
-                          {
-                            required: true,
-                            message: "Please input your price",
-                          },
-                        ]}
-                      >
-                        <InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="Price of Card" />
-                      </Form.Item>
-                    </div>
+                    <Row gutter={[8, 8]}>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Listing Type"
+                            name="productId"
+                            shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please choose Listing Type",
+                              },
+                            ]}
+                          >
+                            <Selector options={publicProducts} />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Card Year"
+                            name="year"
+                            style={{ width: "100%" }}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter the card year",
+                              },
+                            ]}
+                          >
+                            <InputNumber min={1900} style={{ width: "100%" }} className="form-control" type="text" placeholder="Eg. 1986" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={[8, 8]}>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Card Type"
+                            name="cardType"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter Card Type",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <Input style={{ width: "100%" }} className="form-control" placeholder="Card Type" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Card Brand"
+                            name="brand"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter Card Brand",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <Input style={{ width: "100%" }} className="form-control" placeholder="Card Brand" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={[8, 8]}>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Set Name"
+                            name="modelNo"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter Set Name",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <Input style={{ width: "100%" }} className="form-control" placeholder="Set Name" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Sport"
+                            name="sport"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter Sport Name",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <Input style={{ width: "100%" }} className="form-control" placeholder="Eg. Basketball" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={[8, 8]}>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Print Run"
+                            name="cardNumber"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter Print Run",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <Input style={{ width: "100%" }} className="form-control" placeholder="Print Run" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Grading"
+                            name="gradeId"
+                            shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please choose Grading",
+                              },
+                            ]}
+                          >
+                            <Selector options={publicGrades} />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
+
+                    <Row gutter={[8, 8]}>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Quantity"
+                            name="quantity"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please input your quantity",
+                              },
+                            ]}
+                            style={{ width: "100%" }}
+                          >
+                            <InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="Quantity available" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Price"
+                            name="price"
+                            style={{ width: "100%" }}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please input your price",
+                              },
+                            ]}
+                          >
+                            <InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="Price of Card" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
 
                     <div className="form-group">
                       <Form.Item
@@ -151,38 +305,6 @@ const CreateProductPage = (props) => {
                       </Form.Item>
                     </div>
 
-                    <div className="form-group">
-                      <Form.Item
-                        label="Packaging"
-                        name="productId"
-                        shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
-                        rules={[
-                          {
-                            required: true,
-                            message: "Please choose Packaging",
-                          },
-                        ]}
-                      >
-                        <Selector options={publicProducts} />
-                      </Form.Item>
-                    </div>
-
-                    <div className="form-group">
-                      <Form.Item
-                        label="Grading"
-                        name="gradeId"
-                        shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
-                        rules={[
-                          {
-                            required: true,
-                            message: "Please choose Grading",
-                          },
-                        ]}
-                      >
-                        <Selector options={publicGrades} />
-                      </Form.Item>
-                    </div>
-
                     <div>
                       <Form.Item
                         label="Player Names"
@@ -197,7 +319,7 @@ const CreateProductPage = (props) => {
                           },
                         ]}
                       >
-                        <ValueAsChip formRef={formRef} />
+                        <Select className="chip-select" mode="tags" size={"middle"} placeholder="Please select" defaultValue={[]} style={{ width: "100%" }}></Select>
                       </Form.Item>
                     </div>
 
@@ -252,7 +374,7 @@ const CreateProductPage = (props) => {
                           },
                         ]}
                       >
-                        <EditableTagGroup editValues={(selectedProduct && selectedProduct["tags"]) || null} />
+                        <Select className="chip-select" mode="tags" size={"middle"} placeholder="Enter Tags" defaultValue={[]} style={{ width: "100%" }}></Select>
                       </Form.Item>
                     </div>
                   </div>

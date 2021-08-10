@@ -15,6 +15,7 @@
 		"@ant-design/icons": "^4.6.2",
 		"@zeit/next-sass": "^1.0.1",
 		"antd": "^4.8.5",
+		"antd-input-tag": "^1.0.14",
 		"apexcharts": "^3.22.2",
 		"axios": "^0.21.1",
 		"dayjs": "^1.10.6",

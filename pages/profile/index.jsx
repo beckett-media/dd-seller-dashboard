@@ -19,8 +19,8 @@ const SettingsPage = (props) => {
   const profilePhoto = userInfo?.profilePicture;
 
   return (
-    <ContainerDefault title="Settings">
-      <HeaderDashboard title="Settings" description="Due Dilly Settings" />
+    <ContainerDefault title="Profile">
+      <HeaderDashboard title="Profile" description="Your Due Dilly Profile" />
       <section className="ps-dashboard ps-items-listing">
         <div className="ps-section__left">
           <section className="ps-card">

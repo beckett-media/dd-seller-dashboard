@@ -51,11 +51,17 @@
 
 .ant-btn-primary,
 .ps-btn.success {
-  background: linear-gradient(0deg, rgba(87, 240, 216, 1) 0%, rgba(55, 196, 206, 1) 100%) !important;
+  background: $color-1st !important;
   border: none !important;
-  box-shadow: 2px 2px 10px 1px rgba(0, 0, 0, 0.2) !important;
   font-weight: bold !important;
-  border-radius: 10px !important;
+  border-radius: 0 !important;
+  color: #fff;
+}
+
+.ant-btn-primary,
+.ps-btn.success:hover {
+  background: #27a4ad;
+  color: #fff;
 }
 
 .ant-btn-primary.full {
@@ -94,7 +100,7 @@
 .auth-container {
   width: 500px;
   border: 1px #f5f5f5 solid;
-  border-top: 10px #37c4ce solid;
+  border-top: 10px $color-1st solid;
   padding: 15px;
   height: 100vh;
   box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
@@ -102,10 +108,45 @@
 
 a:link,
 a:visited {
-  color: #37c4ce;
+  color: $color-1st;
 }
 
 a:link:hover,
 a:visited:hover {
   color: #27a4ad;
+}
+
+.ant-dropdown-menu {
+  padding: 20px;
+  .ant-dropdown-menu-item {
+    padding: 10px 20px;
+  }
+  &.dark-menu {
+    background-color: $color-bg-header !important;
+  }
+  li {
+    a {
+      color: #fff !important;
+    }
+  }
+}
+
+.ant-select-selector {
+  height: 50px !important;
+  .ant-select-selection-placeholder {
+    line-height: 50px !important;
+  }
+  .ant-select-selection-search-input {
+    height: 50px !important;
+  }
+  .ant-select-selection-item {
+    line-height: 50px !important;
+  }
+}
+
+.chip-select {
+  .ant-select-selection-item {
+    line-height: 40px !important;
+    height: 40px !important;
+  }
 }
