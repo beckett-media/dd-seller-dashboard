@@ -62,3 +62,50 @@
   width: 100%;
   height: 50px !important;
 }
+
+.main-title {
+  position: relative;
+  h1.ant-typography {
+    position: relative;
+    z-index: 1;
+    font-size: 32px;
+  }
+
+  h1.ant-typography.text-shadow {
+    -webkit-text-stroke: 0.5px #ccc;
+    color: #fff;
+    position: absolute;
+    top: -45px;
+    left: 5px;
+    z-index: 0;
+  }
+
+  h1.ant-typography:not(.text-shadow)::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 10px;
+    background-color: #222;
+    left: 0;
+    bottom: -20px;
+  }
+}
+
+.auth-container {
+  width: 500px;
+  border: 1px #f5f5f5 solid;
+  border-top: 10px #37c4ce solid;
+  padding: 15px;
+  height: 100vh;
+  box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+a:link,
+a:visited {
+  color: #37c4ce;
+}
+
+a:link:hover,
+a:visited:hover {
+  color: #27a4ad;
+}

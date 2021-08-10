@@ -2,8 +2,10 @@ import React, { Component } from "react";
 import Link from "next/link";
 
 import { register } from "../../../store/auth/action";
-import { Col, Layout, Button, Form, Typography, Input, notification, Row } from "antd";
+import { Col, Layout, Button, Form, Typography, Input, Row } from "antd";
 import { connect } from "react-redux";
+import Title from "~/components/elements/basic/Title";
+import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
 
 class Register extends Component {
   constructor(props) {
@@ -22,23 +24,24 @@ class Register extends Component {
     return (
       <React.Fragment>
         <Layout style={{ height: "100vh", backgroundColor: "#fff" }}>
-          <Layout.Header style={{ backgroundColor: "#fff", borderBottom: "2px solid #f5f5f5", textAlign: "center" }}>
-            <a className="ps-logo" href="#">
-              <img style={{ width: 150 }} src="/img/logo.png" alt="" />
-            </a>
-          </Layout.Header>
           <Layout.Content>
             <Row justify="center" align="middle" style={{ height: "100%", padding: 10 }}>
               <Form onFinish={this.onFinish} onFinishFailed={this.onFinishFailed}>
                 <Col align="middle" justify="center">
-                  <Row gutter={[8, 8]} style={{ maxWidth: 400 }}>
-                    <Col xs={24}>
-                      <Col align="middle" justify="center" className="mb-5">
-                        <Typography.Title>Create Account</Typography.Title>
-                        <Typography className="text-secondary">New user? Create an account</Typography>
-                      </Col>
+                  <Row gutter={[8, 8]} className="auth-container">
+                    <Col xs={24} className="text-left my-5">
+                      <a className="ps-logo" href="#">
+                        <img style={{ width: 150 }} src="/img/logo.png" alt="" />
+                      </a>
                     </Col>
                     <Col xs={24}>
+                      <Col align="middle" justify="center" className="mb-5">
+                        <Title title="Create Account" subtitle="Create a Due Dilly Account" />
+                      </Col>
+                    </Col>
+                    <Col xs={24} className="text-left">
+                      <label>Full Name</label>
+
                       <Form.Item
                         name="fullName"
                         rules={[
@@ -51,7 +54,9 @@ class Register extends Component {
                         <Input className="form-control" type="string" placeholder="Full Name" />
                       </Form.Item>
                     </Col>
-                    <Col xs={24}>
+                    <Col xs={24} className="text-left">
+                      <label>Email</label>
+
                       <Form.Item
                         name="email"
                         rules={[
@@ -61,10 +66,12 @@ class Register extends Component {
                           },
                         ]}
                       >
-                        <Input className="form-control" type="text" placeholder="Username or email address" />
+                        <Input className="form-control" type="text" placeholder="Eg. johndoe@gmail.com" />
                       </Form.Item>
                     </Col>
-                    <Col xs={24}>
+                    <Col xs={24} className="text-left">
+                      <label>Password</label>
+
                       <Form.Item
                         name="password"
                         rules={[
@@ -74,7 +81,7 @@ class Register extends Component {
                           },
                         ]}
                       >
-                        <Input className="form-control" type="password" placeholder="Password..." />
+                        <Input.Password iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)} className="form-control" type="password" placeholder="Please enter a secure password" />
                       </Form.Item>
                     </Col>
                     <Col xs={24} align="middle" justify="center">

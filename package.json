@@ -12,6 +12,7 @@
 		"export": "next export"
 	},
 	"dependencies": {
+		"@ant-design/icons": "^4.6.2",
 		"@zeit/next-sass": "^1.0.1",
 		"antd": "^4.8.5",
 		"apexcharts": "^3.22.2",

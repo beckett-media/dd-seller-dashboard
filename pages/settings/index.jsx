@@ -9,41 +9,38 @@ import { getUserInfo } from "~/store/auth/selectors";
 import Authenticated from "~/repositories/AuthHoc";
 
 const SettingsPage = (props) => {
-	const dispatch = useDispatch();
-	useEffect(() => {
-		dispatch(toggleDrawerMenu(false));
-	}, []);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(toggleDrawerMenu(false));
+  }, []);
 
-	const { userInfo = {} } = props;
+  const { userInfo = {} } = props;
 
-	const profilePhoto = userInfo?.profilePicture;
+  const profilePhoto = userInfo?.profilePicture;
 
-	return (
-		<ContainerDefault title="Settings">
-			<HeaderDashboard title="Settings" description="Due Dilly Settings" />
-			<section className="ps-dashboard ps-items-listing">
-				<div className="ps-section__left">
-					<section className="ps-card">
-						<div className="ps-card__header">
-							<h4>Account Settings</h4>
-						</div>
-						<div className="ps-card__content">
-							<FormAccountSettings userInfo={userInfo} />
-						</div>
-					</section>
-				</div>
-				<div className="ps-section__right" style={{ display: "flex", justifyContent: "center" }}>
-					<AvatarUpload profilePhoto={profilePhoto} />
-				</div>
-			</section>
-		</ContainerDefault>
-	);
+  return (
+    <ContainerDefault title="Settings">
+      <HeaderDashboard title="Settings" description="Due Dilly Settings" />
+      <section className="ps-dashboard ps-items-listing">
+        <div className="ps-section__left">
+          <section className="ps-card">
+            <div className="ps-card__content">
+              <FormAccountSettings userInfo={userInfo} />
+            </div>
+          </section>
+        </div>
+        <div className="ps-section__right" style={{ display: "flex", justifyContent: "center" }}>
+          <AvatarUpload profilePhoto={profilePhoto} />
+        </div>
+      </section>
+    </ContainerDefault>
+  );
 };
 
 const connectStateToProps = (state) => {
-	return {
-		userInfo: getUserInfo(state),
-	};
+  return {
+    userInfo: getUserInfo(state),
+  };
 };
 
 export default connect(connectStateToProps)(Authenticated(SettingsPage));
