@@ -61,6 +61,7 @@ const CreateProductPage = (props) => {
           ref={formRef}
           className="ps-form ps-form--new-product"
           onFinish={handleProductSubmit}
+          scrollToFirstError={true}
           layout="vertical"
           initialValue={{ cardId: "", productId: "teamSetCard", gradeId: "Grade100", title: "sdf", description: "sdf", quantity: 1, price: 1, condition: "good", serialNumber: "2342343432", tags: ["sportsCard", "music"], isPublic: true, playerNames: ["Naem"] }}
         >

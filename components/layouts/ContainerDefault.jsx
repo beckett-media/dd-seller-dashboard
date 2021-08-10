@@ -73,7 +73,7 @@ const ContainerDefault = ({ children, title }) => {
       <Head>
         <title>{titleView}</title>
       </Head>
-      <Header style={{ position: "fixed", zIndex: 1, width: "100%" }}>
+      <Header style={{ position: "fixed", zIndex: 10000, width: "100%" }}>
         <Row justify="space-between" align="middle">
           <div className="logo">
             <img style={{ maxWidth: 150 }} src={LogoWhite} />
