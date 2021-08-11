@@ -8,7 +8,6 @@ import Router from "next/router";
 const Wrapper = (WrappedComponent) => {
 	return (props) => {
 		const [isAuthenticated, loading] = checkUserAuthentication();
-
 		if (loading) return <div>...loading</div>;
 		if (isAuthenticated && !loading) return <WrappedComponent {...props} />;
 		else return <GoToLogin />;

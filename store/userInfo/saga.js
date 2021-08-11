@@ -4,6 +4,7 @@ import UserService from "~/repositories/UserRespository";
 import { loginSuccess, logOutSuccess } from "../auth/action";
 import { toggleUserInfoLoading } from "./action";
 import { notification } from "antd";
+import Router from "next/router";
 
 const showNotification = (type = "error", payload) => {
 	/*
@@ -18,7 +19,7 @@ const showNotification = (type = "error", payload) => {
 
 function* getUserDetails() {
 	try {
-		put(toggleUserInfoLoading(true));
+		yield put(toggleUserInfoLoading(true));
 		const userInfo = yield call(UserService.getUserInfo);
 		yield put(loginSuccess(userInfo.user));
 		yield put(toggleUserInfoLoading(false));
@@ -33,6 +34,7 @@ function* stripeCodeVerification(action) {
 	try {
 		yield call(UserService.stripeVerification, action.code);
 		notification.success({ message: "Verification Complete", description: "The stripe verifcation has been completed" });
+		Router.replace("/products/create-product");
 	} catch (error) {
 		notification.error({ message: "Verification Failed", description: error + "" });
 	}
@@ -51,7 +53,6 @@ function* updateUserName({ userName }) {
 function* updateProfilePhoto({ image, callback }) {
 	try {
 		const userInfo = yield call(UserService.updateProfilePhoto, image);
-
 		yield put(loginSuccess({ ...userInfo.data.user, number: Math.random() }));
 		if (callback) callback(image);
 		notification.success({ message: "Updated", description: "Profile Photo Updated" });

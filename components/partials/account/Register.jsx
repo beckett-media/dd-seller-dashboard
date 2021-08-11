@@ -15,7 +15,7 @@ class Register extends Component {
 
   onFinish = (values) => {
     this.props.dispatch(register(values));
-    //  Router.push("/account/stripe");
+    // 
   };
 
   onFinishFailed = (errorInfo) => {};

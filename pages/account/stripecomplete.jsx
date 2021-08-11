@@ -14,7 +14,6 @@ const StripeComplete = () => {
 	useEffect(() => {
 		if (code) {
 			dispatch(verifyStripeToken(code));
-			router.replace("/products");
 		}
 	}, [code]);
 
