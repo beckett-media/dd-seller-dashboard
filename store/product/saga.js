@@ -96,19 +96,22 @@ function* deleteProductImage({ value: image }) {
 	}
 }
 
-function* handleCardDardData({ cardId }) {
+function* handleCardDardData({ cardId, cb }) {
 	try {
 		const cardData = yield call(ProductRespository.getCardData, cardId);
 
 		if (cardData.success) {
 			const { card } = cardData.data;
+
 			const payload = {
 				cardType: card.cardType,
 				brand: card.brand,
 				cardNumber: card.cardNumber,
 				playerNames: card.playerNames,
-				images: card.thumbnail,
+				images: [card.thumbnail],
+				year: card.year,
 			};
+			if (cb) cb(payload);
 		}
 	} catch (error) {}
 }

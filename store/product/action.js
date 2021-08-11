@@ -42,6 +42,6 @@ export function handleProductImageDeleteRequest(value) {
 	return { type: actionTypes.HANDLE_DELETE_PRODUCT_IMAGE_REQUEST, value };
 }
 
-export function handleProductCardDataRequest(cardId) {
-	return { type: actionTypes.HANDLE_CARD_DATA_REQUEST, cardId };
+export function handleProductCardDataRequest(cardId, cb) {
+	return { type: actionTypes.HANDLE_CARD_DATA_REQUEST, cardId, cb };
 }

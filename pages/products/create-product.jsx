@@ -25,11 +25,16 @@ const CreateProductPage = (props) => {
 	const dispatch = useDispatch();
 
 	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
+
+	const cardDataCallback = (payload) => {
+		if (formRef.current) formRef.current.setFieldsValue(payload);
+	};
+
 	useEffect(() => {
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
 
-		if (query.cardId) dispatch(handleProductCardDataRequest(query.cardId));
+		if (query.cardId) dispatch(handleProductCardDataRequest(query.cardId, cardDataCallback));
 
 		return () => {
 			if (Boolean(selectedProduct) && isEdit) dispatch(handleProductEdit(null));
