@@ -21,6 +21,7 @@ function* getUserDetails() {
 	try {
 		yield put(toggleUserInfoLoading(true));
 		const userInfo = yield call(UserService.getUserInfo);
+
 		yield put(loginSuccess(userInfo.user));
 		yield put(toggleUserInfoLoading(false));
 	} catch (error) {

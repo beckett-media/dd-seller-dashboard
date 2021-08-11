@@ -96,10 +96,28 @@ function* deleteProductImage({ value: image }) {
 	}
 }
 
+function* handleCardDardData({ cardId }) {
+	try {
+		const cardData = yield call(ProductRespository.getCardData, cardId);
+
+		if (cardData.success) {
+			const { card } = cardData.data;
+			const payload = {
+				cardType: card.cardType,
+				brand: card.brand,
+				cardNumber: card.cardNumber,
+				playerNames: card.playerNames,
+				images: card.thumbnail,
+			};
+		}
+	} catch (error) {}
+}
+
 export default function* rootSaga() {
 	yield all([takeLatest(actionTypes.GET_PRODUCT_LISTINGS_REQUEST, getProductListings)]);
 	yield all([takeLatest(actionTypes.ADD_NEW_PRODUCT_REQUEST, addProduct)]);
 	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_REQUEST, deleteProduct)]);
 	yield all([takeLatest(actionTypes.HANDLE_PRODUCT_EDIT_REQUEST, getSelectedProduct)]);
 	yield all([takeLatest(actionTypes.HANDLE_DELETE_PRODUCT_IMAGE_REQUEST, deleteProductImage)]);
+	yield all([takeLatest(actionTypes.HANDLE_CARD_DATA_REQUEST, handleCardDardData)]);
 }

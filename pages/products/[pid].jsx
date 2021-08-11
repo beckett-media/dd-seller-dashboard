@@ -8,14 +8,13 @@ import { Spin, Row } from "antd";
 
 const ProductEdit = () => {
 	const { query = {} } = useRouter();
+
 	const dispatch = useDispatch();
 	const isEditLoading = useSelector(getEditLoader);
 
 	React.useEffect(() => {
 		if (query.pid && !isEditLoading) dispatch(handleProductEditRequest(query.pid));
 	}, [query.pid]);
-
-	console.log("isEditLoading: ", isEditLoading);
 
 	return isEditLoading ? (
 		<Row align="middle" justify="center" style={{ height: "100vh" }}>
