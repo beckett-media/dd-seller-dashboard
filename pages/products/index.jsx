@@ -15,6 +15,7 @@ import Authenticated from "~/repositories/AuthHoc";
 import { getUserStripeId } from "~/store/auth/selectors";
 import Router from "next/router";
 import { Typography, Divider } from "antd";
+import { useRouter } from "next/router";
 
 const { Text } = Typography;
 
@@ -22,6 +23,7 @@ const { Option } = Select;
 const ProductPage = (props) => {
 	const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
 	const dispatch = useDispatch();
+	const router = useRouter();
 
 	const toggleModalValue = () => {
 		setisStripeModalVisible((prev) => !prev);
@@ -36,8 +38,9 @@ const ProductPage = (props) => {
 
 	const newProduct = (event) => {
 		event.preventDefault();
-		if (!stripeId) toggleModalValue();
-		else Router.push("/products/create-product");
+		// if (!stripeId) toggleModalValue();
+		// else
+		router.push("/products/create-product");
 	};
 
 	return (

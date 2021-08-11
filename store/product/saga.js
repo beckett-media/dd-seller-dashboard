@@ -31,6 +31,7 @@ function* addProduct({ product, isEdit }) {
 		} else {
 			if (!productRest.isPublic) productRest.isPublic = false;
 			if (!productRest.cardId) productRest.cardId = "";
+			if (productRest.year) productRest.year = productRest.year + "";
 			const addedProduct = yield call(ProductRespository.createProduct, productRest);
 			item = addedProduct?.data;
 		}
@@ -72,16 +73,17 @@ function* deleteProduct({ product }) {
 
 function* getSelectedProduct({ productId }) {
 	try {
-		put(handleEditLoading(true));
-		const selectedItem = yield select(getSelectedProductSelect);
-		if (selectedItem) return put(handleEditLoading(false));
+		// const selectedItem = yield select(getSelectedProductSelect);
+		// if (selectedItem) return;
+		yield put(handleEditLoading(true));
 		const { data } = yield call(ProductRespository.getSelectedProduct, productId);
 		const item = data.cardDetail[0];
 		yield put(handleProductEdit(item));
+
 		yield put(handleEditLoading(false));
 	} catch (error) {
-		notification.error({ message: "Error", description: error + "" });
 		yield put(handleEditLoading(false));
+		notification.error({ message: "Error", description: error + "" });
 	}
 }
 

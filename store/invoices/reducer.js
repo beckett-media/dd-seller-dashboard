@@ -1,18 +1,17 @@
-import actionTypes from './actionTypes';
+import actionTypes from "./actionTypes";
 const initState = {
-    orders: [],
+	orders: [],
 };
 
 export default function reducer(state = initState, action) {
-    switch (action.type) {
-        case actionTypes.GET_INVOICES_SUCCESS:
-            console.log('action: ', action);
-            return {
-                ...state,
-                orders: action.orders,
-            };
+	switch (action.type) {
+		case actionTypes.GET_INVOICES_SUCCESS:
+			return {
+				...state,
+				orders: action.orders,
+			};
 
-        default:
-            return state;
-    }
+		default:
+			return state;
+	}
 }

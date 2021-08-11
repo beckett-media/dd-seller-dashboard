@@ -27,7 +27,9 @@ const CreateProductPage = (props) => {
 	const { publicGrades = [], publicProducts = [], isLoading = false } = props;
 
 	const cardDataCallback = (payload) => {
-		if (formRef.current) formRef.current.setFieldsValue(payload);
+		if (formRef.current && query.cardId) {
+			formRef.current.setFieldsValue({ ...payload, card: query.cardId });
+		}
 	};
 
 	useEffect(() => {
@@ -43,11 +45,12 @@ const CreateProductPage = (props) => {
 
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
-			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-
-			formRef.current.setFieldsValue(obj);
+			const obj = { brand: "", cardNumber: "", cardType: "", modelNo: "", sport: "", year: "", ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
+			if (formRef.current) {
+				formRef.current.setFieldsValue(obj);
+			}
 		}
-	}, [publicGrades.length, publicProducts.length]);
+	}, [publicGrades.length, isEdit, publicProducts.length]);
 
 	const handleProductSubmit = (values) => {
 		const isEdit = Boolean(values._id);
@@ -64,14 +67,7 @@ const CreateProductPage = (props) => {
 		<ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
 			<HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
-				<Form
-					ref={formRef}
-					className="ps-form ps-form--new-product"
-					onFinish={handleProductSubmit}
-					scrollToFirstError={true}
-					layout="vertical"
-					initialValue={{ cardId: "", productId: "teamSetCard", gradeId: "Grade100", title: "sdf", description: "sdf", quantity: 1, price: 1, condition: "good", serialNumber: "2342343432", tags: ["sportsCard", "music"], isPublic: true, playerNames: ["Naem"] }}
-				>
+				<Form ref={formRef} className="ps-form ps-form--new-product" onFinish={handleProductSubmit} scrollToFirstError={true} layout="vertical">
 					<div className="ps-form__content">
 						<div className="row">
 							<div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
@@ -80,6 +76,11 @@ const CreateProductPage = (props) => {
 									<div className="ps-block__content">
 										<div style={{ display: "none" }} className="form-group">
 											<Form.Item name="_id" rules={[{ required: false }]}>
+												<Input className="form-control" />
+											</Form.Item>
+										</div>
+										<div style={{ display: "none" }} className="form-group">
+											<Form.Item name="card" rules={[{ required: false }]}>
 												<Input className="form-control" />
 											</Form.Item>
 										</div>
@@ -103,6 +104,7 @@ const CreateProductPage = (props) => {
 											<Col md={12}>
 												<div className="form-group">
 													<Form.Item
+														sh
 														label="Listing Type"
 														name="productId"
 														shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
@@ -142,6 +144,7 @@ const CreateProductPage = (props) => {
 													<Form.Item
 														label="Card Type"
 														name="cardType"
+														shouldUpdate
 														rules={[
 															{
 																required: true,
@@ -159,6 +162,7 @@ const CreateProductPage = (props) => {
 													<Form.Item
 														label="Card Brand"
 														name="brand"
+														shouldUpdate
 														rules={[
 															{
 																required: true,
@@ -179,6 +183,7 @@ const CreateProductPage = (props) => {
 													<Form.Item
 														label="Set Name"
 														name="modelNo"
+														shouldUpdate
 														rules={[
 															{
 																required: true,
@@ -390,6 +395,7 @@ const CreateProductPage = (props) => {
 							</div>
 						</div>
 					</div>
+
 					<div className="ps-form__bottom">
 						<button
 							onClick={(event) => {

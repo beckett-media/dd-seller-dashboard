@@ -11,110 +11,109 @@ import CircleBg from "../../public/img/circle_bg.png";
 import PixelBg from "../../public/img/pixel_bg.png";
 
 const menuItems = [
-  // {
-  //     text: 'Dashboard',
-  //     url: '/',
-  //     icon: 'icon-home',
-  // },
-  {
-    text: "Products",
-    url: "/products",
-    icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
-  },
-  {
-    text: "Orders",
-    url: "/orders",
-    icon: <ProfileOutlined style={{ fontSize: 20 }} />,
-  },
-  {
-    text: "Profile",
-    url: "/profile",
-    icon: <UserOutlined style={{ fontSize: 20 }} />,
-  },
-  {
-    text: "Logout",
-    action: (e) => {
-      console.log("E", e);
-      e.preventDefault();
-      dispatch(logOut());
-    },
-    icon: <PoweroffOutlined style={{ fontSize: 20 }} />,
-  },
+	// {
+	//     text: 'Dashboard',
+	//     url: '/',
+	//     icon: 'icon-home',
+	// },
+	{
+		text: "Products",
+		url: "/products",
+		icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
+	},
+	{
+		text: "Orders",
+		url: "/orders",
+		icon: <ProfileOutlined style={{ fontSize: 20 }} />,
+	},
+	{
+		text: "Profile",
+		url: "/profile",
+		icon: <UserOutlined style={{ fontSize: 20 }} />,
+	},
+	{
+		text: "Logout",
+		action: (e) => {
+			e.preventDefault();
+			dispatch(logOut());
+		},
+		icon: <PoweroffOutlined style={{ fontSize: 20 }} />,
+	},
 ];
 
 const menu = (
-  <Menu className="dark-menu">
-    <div style={{ padding: "10px 20px" }}>
-      <WidgetUserWelcome dark={true} />
-    </div>
-    <hr color="#fff" style={{ opacity: 0.5 }} />
+	<Menu className="dark-menu">
+		<div style={{ padding: "10px 20px" }}>
+			<WidgetUserWelcome dark={true} />
+		</div>
+		<hr color="#fff" style={{ opacity: 0.5 }} />
 
-    {menuItems.map(({ text, url, icon, action }) => (
-      <Menu.Item>
-        <a href={url}>
-          <i style={{ marginRight: 20 }}>{icon}</i>
-          {text}
-        </a>
-      </Menu.Item>
-    ))}
-  </Menu>
+		{menuItems.map(({ text, url, icon, action }) => (
+			<Menu.Item>
+				<a href={url}>
+					<i style={{ marginRight: 20 }}>{icon}</i>
+					{text}
+				</a>
+			</Menu.Item>
+		))}
+	</Menu>
 );
 
 const ContainerDefault = ({ children, title }) => {
-  let titleView;
-  if (title !== undefined) {
-    titleView = process.env.title + " | " + title;
-  } else {
-    titleView = process.env.title + " | " + process.env.titleDescription;
-  }
+	let titleView;
+	if (title !== undefined) {
+		titleView = process.env.title + " | " + title;
+	} else {
+		titleView = process.env.title + " | " + process.env.titleDescription;
+	}
 
-  return (
-    <div className="martfury-admin">
-      <Head>
-        <title>{titleView}</title>
-      </Head>
-      <Header style={{ position: "fixed", zIndex: 10000, width: "100%" }}>
-        <Row justify="space-between" align="middle">
-          <div className="logo">
-            <img style={{ maxWidth: 150 }} src={LogoWhite} />
-          </div>
-          <div style={{ display: "inherit" }}>
-            <Dropdown overlay={menu} placement="bottomLeft">
-              <i style={{ border: "2px #fff solid", display: "inline-block", width: 40, height: 40, borderRadius: 50, textAlign: "center" }}>
-                <UserOutlined style={{ color: "#fff", fontSize: 30, display: "block", marginTop: 5 }} />
-              </i>
-            </Dropdown>
-          </div>
-        </Row>
-      </Header>
-      <main className="ps-main">
-        <div className="ps-main__sidebar">
-          <div className="ps-sidebar">
-            <div className="ps-sidebar__top">
-              <WidgetUserWelcome />
-            </div>
-            <div className="ps-sidebar__content">
-              <div className="ps-sidebar__center">
-                <MenuSidebar />
-              </div>
-            </div>
-            <div className="ps-sidebar__footer">
-              <FooterCopyright />
-            </div>
-          </div>
-        </div>
-        <div className="ps-main__wrapper">
-          <div style={{ maxWidth: 80, position: "absolute", top: 50, right: 20, zIndex: 1 }}>
-            <img style={{ width: "100%" }} src={PixelBg} />
-          </div>
-          <div style={{ maxWidth: 800, position: "absolute", bottom: -450, right: -100, zIndex: 1 }}>
-            <img style={{ width: "100%" }} src={CircleBg} />
-          </div>
-          <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
-        </div>
-      </main>
-    </div>
-  );
+	return (
+		<div className="martfury-admin">
+			<Head>
+				<title>{titleView}</title>
+			</Head>
+			<Header style={{ position: "fixed", zIndex: 10000, width: "100%" }}>
+				<Row justify="space-between" align="middle">
+					<div className="logo">
+						<img style={{ maxWidth: 150 }} src={LogoWhite} />
+					</div>
+					<div style={{ display: "inherit" }}>
+						<Dropdown overlay={menu} placement="bottomLeft">
+							<i style={{ border: "2px #fff solid", display: "inline-block", width: 40, height: 40, borderRadius: 50, textAlign: "center" }}>
+								<UserOutlined style={{ color: "#fff", fontSize: 30, display: "block", marginTop: 5 }} />
+							</i>
+						</Dropdown>
+					</div>
+				</Row>
+			</Header>
+			<main className="ps-main">
+				<div className="ps-main__sidebar">
+					<div className="ps-sidebar">
+						<div className="ps-sidebar__top">
+							<WidgetUserWelcome />
+						</div>
+						<div className="ps-sidebar__content">
+							<div className="ps-sidebar__center">
+								<MenuSidebar />
+							</div>
+						</div>
+						<div className="ps-sidebar__footer">
+							<FooterCopyright />
+						</div>
+					</div>
+				</div>
+				<div className="ps-main__wrapper">
+					<div style={{ maxWidth: 80, position: "absolute", top: 50, right: 20, zIndex: 1 }}>
+						<img style={{ width: "100%" }} src={PixelBg} />
+					</div>
+					<div style={{ maxWidth: 800, position: "absolute", bottom: -450, right: -100, zIndex: 1 }}>
+						<img style={{ width: "100%" }} src={CircleBg} />
+					</div>
+					<div style={{ position: "relative", zIndex: 2 }}>{children}</div>
+				</div>
+			</main>
+		</div>
+	);
 };
 
 export default ContainerDefault;

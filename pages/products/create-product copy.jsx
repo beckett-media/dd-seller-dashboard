@@ -36,7 +36,6 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-			console.log("obj: ", obj);
 
 			formRef.current.setFieldsValue(obj);
 		}
@@ -53,13 +52,7 @@ const CreateProductPage = (props) => {
 		<ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
 			<HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
 			<section className="ps-new-item">
-				<Form
-					ref={formRef}
-					className="ps-form ps-form--new-product"
-					onFinish={handleProductSubmit}
-					layout="vertical"
-					initialValue={{quantity:1}}
-				>
+				<Form ref={formRef} className="ps-form ps-form--new-product" onFinish={handleProductSubmit} layout="vertical" initialValue={{ quantity: 1 }}>
 					<div className="ps-form__content">
 						<div className="row">
 							<div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
@@ -99,7 +92,7 @@ const CreateProductPage = (props) => {
 												]}
 												style={{ width: "100%" }}
 											>
-												<InputNumber min={1} style={{ width: "100%", height:50  }} className="form-control" type="number" placeholder="" />
+												<InputNumber min={1} style={{ width: "100%", height: 50 }} className="form-control" type="number" placeholder="" />
 											</Form.Item>
 										</div>
 										<div className="form-group">
@@ -114,7 +107,7 @@ const CreateProductPage = (props) => {
 													},
 												]}
 											>
-												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%", height:50 }} className="form-control" type="text" placeholder="" />
+												<InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%", height: 50 }} className="form-control" type="text" placeholder="" />
 											</Form.Item>
 										</div>
 
@@ -303,7 +296,7 @@ const Selector = (props) => {
 	const { options = [], value, onChange } = props;
 
 	return (
-		<Select style={{height:50}} value={value} placeholder="Select a option" allowClear onChange={onChange}>
+		<Select style={{ height: 50 }} value={value} placeholder="Select a option" allowClear onChange={onChange}>
 			<Option disabled value="">
 				Choose
 			</Option>
@@ -343,7 +336,6 @@ const ValueAsChip = (props) => {
 	const onInputChange = (e) => {
 		const value = e.target.value;
 		inputVal.current = value;
-		
 	};
 
 	const onTagDelete = (index) => {

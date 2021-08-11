@@ -16,6 +16,8 @@ const ProductEdit = () => {
 		if (query.pid && !isEditLoading) dispatch(handleProductEditRequest(query.pid));
 	}, [query.pid]);
 
+	return <CreateProduct isEdit />;
+
 	return isEditLoading ? (
 		<Row align="middle" justify="center" style={{ height: "100vh" }}>
 			<Spin size="large" />
