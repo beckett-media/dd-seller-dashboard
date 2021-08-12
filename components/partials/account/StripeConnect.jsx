@@ -19,7 +19,7 @@ const StripeConnect = (props) => {
 					Cancel
 				</Button>,
 				<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-					<span>Connect with</span>
+					<span>Link Now</span>
 				</a>,
 			]}
 		>
@@ -31,17 +31,14 @@ const StripeConnect = (props) => {
 				<>
 					<Row className="stripediv" justify="center" align="middle">
 						<Col style={{ textAlign: "center" }}>
-							<Spin size="large" />
-							<Divider />
-							{/* <Text strong>In Order to complete the signup proccess</Text> */}
-							<Text strong>In Order to create a new product complete stripe connect process</Text>
+							<Row justify="center" align="middle" gutter={[8, 8]}>
+								<Col>
+									<Spin size="large" />
+								</Col>
+							</Row>
 
-							{/* <a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-                        <span>Connect with</span>
-                    </a> */}
-							<Divider />
-							{/* <Text strong>You will redirected back to app after the process is completed</Text> */}
-							<Text strong>You will redirected back to app after the process is completed</Text>
+							{/* <Text strong>In Order to complete the signup proccess</Text> */}
+							<Text strong>Before listing a product you need to link your bank account in order for us to payout your sales proceeds.</Text>
 						</Col>
 					</Row>
 				</>

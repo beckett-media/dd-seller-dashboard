@@ -48,7 +48,7 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { brand: "", cardNumber: "", cardType: "", modelNo: "", sport: "", year: "", ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-
+			console.log("obj: ", obj);
 			if (formRef.current) {
 				formRef.current.setFieldsValue(obj);
 			}
@@ -65,7 +65,6 @@ const CreateProductPage = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		formRef.current.setFieldsValue({ isPublic: false });
-
 		if (checkRef.current) checkRef.current(() => formRef.current.submit());
 		else formRef.current.submit();
 	};
@@ -73,7 +72,6 @@ const CreateProductPage = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		formRef.current.setFieldsValue({ isPublic: true });
-
 		if (checkRef.current) checkRef.current(() => formRef.current.submit());
 		else formRef.current.submit();
 	};
@@ -91,7 +89,6 @@ const CreateProductPage = (props) => {
 						<div className="row">
 							<div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
 								<figure className="ps-block--form-box">
-									<figcaption>General</figcaption>
 									<div className="ps-block__content">
 										<div style={{ display: "none" }} className="form-group">
 											<Form.Item name="_id" rules={[{ required: false }]}>
@@ -99,7 +96,7 @@ const CreateProductPage = (props) => {
 											</Form.Item>
 										</div>
 										<div style={{ display: "none" }} className="form-group">
-											<Form.Item name="cardId" rules={[{ required: false }]}>
+											<Form.Item name="card" rules={[{ required: false }]}>
 												<Input className="form-control" />
 											</Form.Item>
 										</div>
@@ -433,7 +430,7 @@ const CreateProductPage = (props) => {
 
 						<Row align="middle" justify="center">
 							{!isLoading && (
-								<button disabled={isLoading} className="ps-btn ps-btn--gray" onClick={onSaveAsDraft}>
+								<button disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
 									{selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
 								</button>
 							)}

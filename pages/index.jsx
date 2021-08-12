@@ -18,6 +18,7 @@ const Index = () => {
 		dispatch(toggleDrawerMenu(false));
 	}, []);
 
+	return <></>;
 	return (
 		<ContainerDashboard title="Dashboard">
 			<section className="ps-dashboard" id="homepage">

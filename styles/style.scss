@@ -45,14 +45,13 @@
 }
 
 .ps-btn {
-  border-radius: 10px !important;
   font-weight: bold !important;
 }
 
 .ant-btn-primary,
 .ps-btn.success {
   background: $color-1st !important;
-  border: none !important;
+  border: 2px solid $color-1st;
   font-weight: bold !important;
   border-radius: 0 !important;
   color: #fff;
@@ -149,4 +148,8 @@ a:visited:hover {
     line-height: 40px !important;
     height: 40px !important;
   }
+}
+
+.ps-btn--outline {
+  padding: 10px 35px !important;
 }
