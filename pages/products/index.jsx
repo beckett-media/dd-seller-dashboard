@@ -38,9 +38,8 @@ const ProductPage = (props) => {
 
 	const newProduct = (event) => {
 		event.preventDefault();
-		// if (!stripeId) toggleModalValue();
-		// else
-		router.push("/products/create-product");
+		if (!stripeId) toggleModalValue();
+		else router.push("/products/create-product");
 	};
 
 	return (
