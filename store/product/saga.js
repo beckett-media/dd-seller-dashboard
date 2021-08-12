@@ -104,13 +104,14 @@ function* handleCardDardData({ cardId, cb }) {
 
 		if (cardData.success) {
 			const { card } = cardData.data;
+			console.log("card: ", card);
 
 			const payload = {
 				cardType: card.cardType,
 				brand: card.brand,
 				cardNumber: card.cardNumber,
 				playerNames: card.playerNames,
-				images: [card.thumbnail],
+				images: [card.back, card.front],
 				year: card.year,
 			};
 			if (cb) cb(payload);

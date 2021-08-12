@@ -6,11 +6,12 @@ import WidgetUserWelcome from "~/components/shared/widgets/WidgetUserWelcome";
 import { Header } from "antd/lib/layout/layout";
 import LogoWhite from "../../public/img/logo_white.png";
 import { Dropdown, Menu, Row } from "antd";
-import { PoweroffOutlined, CodeSandboxOutlined, ProfileOutlined, UserOutlined } from "@ant-design/icons";
+import { PoweroffOutlined, CodeSandboxOutlined, ProfileOutlined, UserOutlined, ShoppingOutlined } from "@ant-design/icons";
 import CircleBg from "../../public/img/circle_bg.png";
 import PixelBg from "../../public/img/pixel_bg.png";
 import { useDispatch } from "react-redux";
 import { logOut } from "~/store/auth/action";
+import { marketplaceURL } from "~/repositories/Repository";
 
 const ContainerDefault = ({ children, title }) => {
   let titleView;
@@ -41,6 +42,11 @@ const ContainerDefault = ({ children, title }) => {
       text: "Profile",
       url: "/profile",
       icon: <UserOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Switch to Buying",
+      url: marketplaceURL,
+      icon: <ShoppingOutlined style={{ fontSize: 20 }} />,
     },
     {
       text: "Logout",

@@ -54,9 +54,20 @@ const CreateProductPage = (props) => {
 
   const handleProductSubmit = (values) => {
     const isEdit = Boolean(values._id);
-
     if (!values.cardId) values.cardId = "";
     dispatch(createNewProduct(values, isEdit));
+  };
+
+  const onSaveAsDraft = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    formRef.current.setFieldsValue({ isPublic: false });
+    formRef.current.submit();
+  };
+  const onSavePublic = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    formRef.current.setFieldsValue({ isPublic: true });
   };
 
   const handleProductImageDelete = (value) => {
@@ -80,6 +91,11 @@ const CreateProductPage = (props) => {
                     </div>
                     <div style={{ display: "none" }} className="form-group">
                       <Form.Item name="card" rules={[{ required: false }]}>
+                        <Input className="form-control" />
+                      </Form.Item>
+                    </div>
+                    <div style={{ display: "none" }} className="form-group">
+                      <Form.Item name="isPublic" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
                     </div>
@@ -407,20 +423,16 @@ const CreateProductPage = (props) => {
             </button>
 
             <Row align="middle" justify="center">
-              <Form.Item
-                shouldUpdate={() => {
-                  return true;
-                }}
-                name="isPublic"
-                label="Publish"
-                style={{ marginRight: 20 }}
-              >
-                <SwitchWrapper disabled={isLoading} />
-              </Form.Item>
+              {!isLoading && (
+                <button disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
+                  {selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
+                </button>
+              )}
+
               <div>
                 {!isLoading ? (
-                  <button disabled={isLoading} className="ps-btn success" type="submit">
-                    Save
+                  <button disabled={isLoading} className="ps-btn success" onClick={onSavePublic}>
+                    {selectedProduct?.isPublic ? "Save" : "Publish"}
                   </button>
                 ) : (
                   <Spin />
@@ -532,3 +544,16 @@ const ValueAsChip = (props) => {
     </React.Fragment>
   );
 };
+/*
+<Form.Item
+								shouldUpdate={() => {
+									return true;
+								}}
+								name="isPublic"
+								label="Publish"
+								style={{ marginRight: 20 }}
+							>
+								<SwitchWrapper disabled={isLoading} />
+							</Form.Item> 
+
+*/
