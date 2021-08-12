@@ -6,7 +6,6 @@ import { marketplaceURL, marketplaceDomain } from "~/repositories/Repository";
 const CrossOriginLogin = () => {
   const dispatch = useDispatch();
   useEffect(() => {
-    document.domain = marketplaceDomain;
     window.addEventListener(
       "message",
       (event) => {
