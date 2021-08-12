@@ -46,6 +46,7 @@ const CreateProductPage = (props) => {
   useEffect(() => {
     if (Boolean(selectedProduct) && isEdit) {
       const obj = { brand: "", cardNumber: "", cardType: "", modelNo: "", sport: "", year: "", ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
+      console.log("obj: ", obj);
       if (formRef.current) {
         formRef.current.setFieldsValue(obj);
       }
@@ -68,6 +69,7 @@ const CreateProductPage = (props) => {
     event.preventDefault();
     event.stopPropagation();
     formRef.current.setFieldsValue({ isPublic: true });
+    formRef.current.submit();
   };
 
   const handleProductImageDelete = (value) => {
@@ -122,7 +124,7 @@ const CreateProductPage = (props) => {
                             sh
                             label="Listing Type"
                             name="productId"
-                            shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
+                            shouldUpdate={(prevValues, curValues) => prevValues.productId !== curValues.productId}
                             rules={[
                               {
                                 required: true,
