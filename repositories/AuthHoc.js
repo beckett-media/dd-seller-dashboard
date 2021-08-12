@@ -19,7 +19,6 @@ export default Wrapper;
 const checkUserAuthentication = () => {
 	const dispatch = useDispatch();
 	React.useEffect(() => {
-		console.log("checkUserAuthentication");
 		dispatch(getUserDetails());
 	}, []);
 	const isAuthenticated = useSelector(isUserAuthenticated);

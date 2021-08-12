@@ -8,8 +8,8 @@ export function toggleUserInfoLoading(value) {
 	return { type: actionTypes.TOGGLE_USER_INFO_LOADING, value };
 }
 
-export function verifyStripeToken(code) {
-	return { type: actionTypes.STRIPE_CODE_VERIFICTION_REQUEST, code };
+export function verifyStripeToken(code, redirectPath) {
+	return { type: actionTypes.STRIPE_CODE_VERIFICTION_REQUEST, code, redirectPath };
 }
 
 export function updateUserName(userName) {
