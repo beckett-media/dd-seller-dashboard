@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { handleProductEditRequest } from "~/store/product/action";
 import { getEditLoader } from "~/store/product/selectors";
 import { Spin, Row } from "antd";
+import Authenticated from "~/repositories/AuthHoc";
 
 const ProductEdit = () => {
 	const { query = {} } = useRouter();
@@ -16,7 +17,11 @@ const ProductEdit = () => {
 		if (query.pid && !isEditLoading) dispatch(handleProductEditRequest(query.pid));
 	}, [query.pid]);
 
-	return <CreateProduct isEdit />;
+	return (
+		<>
+			<CreateProduct isEdit />
+		</>
+	);
 
 	return isEditLoading ? (
 		<Row align="middle" justify="center" style={{ height: "100vh" }}>
@@ -27,7 +32,7 @@ const ProductEdit = () => {
 	);
 };
 
-export default ProductEdit;
+export default Authenticated(ProductEdit);
 
 /*
 

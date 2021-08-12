@@ -12,11 +12,13 @@ import { getProductCreateLoading, getSelectedProduct } from "~/store/product/sel
 import { useRouter } from "next/router";
 import { getPublicGradedAndProductsListings } from "~/store/common/action";
 import AuthHoc from "~/repositories/AuthHoc";
+import { StripeConnectWrapper } from "~/components/partials/account/StripeConnect";
 
 const { Option } = Select;
 
 const CreateProductPage = (props) => {
 	const { selectedProduct, isEdit } = props;
+	const checkRef = useRef();
 
 	const { query = {}, ...router } = useRouter();
 
@@ -28,7 +30,7 @@ const CreateProductPage = (props) => {
 
 	const cardDataCallback = (payload) => {
 		if (formRef.current && query.cardId) {
-			formRef.current.setFieldsValue({ ...payload, card: query.cardId });
+			formRef.current.setFieldsValue({ ...payload, cardId: query.cardId });
 		}
 	};
 
@@ -46,7 +48,7 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { brand: "", cardNumber: "", cardType: "", modelNo: "", sport: "", year: "", ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-			console.log("obj: ", obj);
+
 			if (formRef.current) {
 				formRef.current.setFieldsValue(obj);
 			}
@@ -63,13 +65,17 @@ const CreateProductPage = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		formRef.current.setFieldsValue({ isPublic: false });
-		formRef.current.submit();
+
+		if (checkRef.current) checkRef.current(() => formRef.current.submit());
+		else formRef.current.submit();
 	};
 	const onSavePublic = (event) => {
 		event.preventDefault();
 		event.stopPropagation();
 		formRef.current.setFieldsValue({ isPublic: true });
-		formRef.current.submit();
+
+		if (checkRef.current) checkRef.current(() => formRef.current.submit());
+		else formRef.current.submit();
 	};
 
 	const handleProductImageDelete = (value) => {
@@ -93,7 +99,7 @@ const CreateProductPage = (props) => {
 											</Form.Item>
 										</div>
 										<div style={{ display: "none" }} className="form-group">
-											<Form.Item name="card" rules={[{ required: false }]}>
+											<Form.Item name="cardId" rules={[{ required: false }]}>
 												<Input className="form-control" />
 											</Form.Item>
 										</div>
@@ -445,6 +451,7 @@ const CreateProductPage = (props) => {
 					</div>
 				</Form>
 			</section>
+			<StripeConnectWrapper checkRef={checkRef} />
 		</ContainerDefault>
 	);
 };

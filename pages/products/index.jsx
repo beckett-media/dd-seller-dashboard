@@ -2,9 +2,8 @@ import React, { useEffect, useState } from "react";
 import ContainerDefault from "~/components/layouts/ContainerDefault";
 import Pagination from "~/components/elements/basic/Pagination";
 import TableProjectItems from "~/components/shared/tables/TableProjectItems";
-import { Select, Modal, Row, Col, Spin, Button } from "antd";
-import stripe from "~/contants/stripe";
-import Head from "next/head";
+import { Select } from "antd";
+
 import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
 import { connect, useDispatch } from "react-redux";
 import { toggleDrawerMenu } from "~/store/app/action";
@@ -13,13 +12,10 @@ import { getPublicGradedAndProductsListings } from "~/store/common/action";
 import { getCurrentProductList } from "~/store/product/selectors";
 import Authenticated from "~/repositories/AuthHoc";
 import { getUserStripeId } from "~/store/auth/selectors";
-import Router from "next/router";
-import { Typography, Divider } from "antd";
+
 import { useRouter } from "next/router";
+import StripeConnect from "~/components/partials/account/StripeConnect";
 
-const { Text } = Typography;
-
-const { Option } = Select;
 const ProductPage = (props) => {
 	const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
 	const dispatch = useDispatch();
@@ -101,46 +97,7 @@ const ProductPage = (props) => {
 				</div> */}
 			</section>
 
-			{isStripeModalVisible && (
-				<Modal
-					title="Strip Connect"
-					visible={isStripeModalVisible}
-					onOk={toggleModalValue}
-					onCancel={toggleModalValue}
-					footer={[
-						<Button key="back" type="primary" onClick={toggleModalValue} style={{ marginRight: 15 }}>
-							Cancel
-						</Button>,
-						<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-							<span>Connect with</span>
-						</a>,
-					]}
-				>
-					<>
-						<Head>
-							<script src="https://js.stripe.com/v3/"></script>
-						</Head>
-
-						<>
-							<Row className="stripediv" justify="center" align="middle">
-								<Col style={{ textAlign: "center" }}>
-									<Spin size="large" />
-									<Divider />
-									{/* <Text strong>In Order to complete the signup proccess</Text> */}
-									<Text strong>In Order to create a new product complete stripe connect process</Text>
-
-									{/* <a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-										<span>Connect with</span>
-									</a> */}
-									<Divider />
-									{/* <Text strong>You will redirected back to app after the process is completed</Text> */}
-									<Text strong>You will redirected back to app after the process is completed</Text>
-								</Col>
-							</Row>
-						</>
-					</>
-				</Modal>
-			)}
+			{isStripeModalVisible && <StripeConnect visible={isStripeModalVisible} onOk={toggleModalValue} onCancel={toggleModalValue} />}
 		</ContainerDefault>
 	);
 };
