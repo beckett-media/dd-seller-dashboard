@@ -13,7 +13,9 @@ const StripeComplete = () => {
 	const code = query?.code || null;
 	useEffect(() => {
 		if (code) {
-			dispatch(verifyStripeToken(code));
+			const redirectPath = localStorage.getItem("stripe-connect-redirect");
+			dispatch(verifyStripeToken(code, redirectPath));
+			localStorage.removeItem("stripe-connect-redirect");
 		}
 	}, [code]);
 

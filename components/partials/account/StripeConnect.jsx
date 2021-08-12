@@ -8,6 +8,14 @@ const { Text } = Typography;
 
 const StripeConnect = (props) => {
 	const { visible, onOk, onCancel } = props;
+	const onATagClick = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const path = `${window.location.pathname}${window.location.search}`;
+
+		localStorage.setItem("stripe-connect-redirect", path);
+		window.location.href = `https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`;
+	};
 	return (
 		<Modal
 			title="Strip Connect"
@@ -18,7 +26,7 @@ const StripeConnect = (props) => {
 				<Button key="back" type="primary" onClick={onCancel} style={{ marginRight: 15 }}>
 					Cancel
 				</Button>,
-				<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
+				<a onClick={onATagClick} class="stripe-connect slate">
 					<span>Link Now</span>
 				</a>,
 			]}

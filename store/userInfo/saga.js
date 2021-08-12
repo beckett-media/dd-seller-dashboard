@@ -35,7 +35,9 @@ function* stripeCodeVerification(action) {
 	try {
 		yield call(UserService.stripeVerification, action.code);
 		notification.success({ message: "Verification Complete", description: "The stripe verifcation has been completed" });
-		Router.replace("/products/create-product");
+		const path = action.redirectPath ? action.redirectPath : "/products/create-product";
+
+		Router.replace(path);
 	} catch (error) {
 		notification.error({ message: "Verification Failed", description: error + "" });
 	}
