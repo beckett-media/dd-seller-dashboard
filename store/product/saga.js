@@ -31,7 +31,6 @@ function* addProduct({ product, isEdit }) {
 		} else {
 			if (!productRest.isPublic) productRest.isPublic = false;
 			if (!productRest.cardId) productRest.cardId = "";
-			if (productRest.year) productRest.year = productRest.year + "";
 			const addedProduct = yield call(ProductRespository.createProduct, productRest);
 			item = addedProduct?.data;
 		}
@@ -104,7 +103,6 @@ function* handleCardDardData({ cardId, cb }) {
 
 		if (cardData.success) {
 			const { card } = cardData.data;
-			console.log("card: ", card);
 
 			const payload = {
 				cardType: card.cardType,
