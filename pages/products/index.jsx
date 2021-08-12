@@ -21,38 +21,38 @@ const { Text } = Typography;
 
 const { Option } = Select;
 const ProductPage = (props) => {
-	const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
-	const dispatch = useDispatch();
-	const router = useRouter();
+  const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-	const toggleModalValue = () => {
-		setisStripeModalVisible((prev) => !prev);
-	};
+  const toggleModalValue = () => {
+    setisStripeModalVisible((prev) => !prev);
+  };
 
-	useEffect(() => {
-		dispatch(toggleDrawerMenu(false));
-		dispatch(getProductListings());
-	}, []);
+  useEffect(() => {
+    dispatch(toggleDrawerMenu(false));
+    dispatch(getProductListings());
+  }, []);
 
-	const { list, stripeId } = props;
+  const { list, stripeId } = props;
 
-	const newProduct = (event) => {
-		event.preventDefault();
-		if (!stripeId) toggleModalValue();
-		else router.push("/products/create-product");
-	};
+  const newProduct = (event) => {
+    event.preventDefault();
+    if (!stripeId) toggleModalValue();
+    else router.push("/products/create-product");
+  };
 
-	return (
-		<ContainerDefault title="Products">
-			<HeaderDashboard title="Products" description="Due Dilly Product Listing " />
-			<div className="ps-section__actions text-right my-5">
-				<a className="ps-btn success" onClick={newProduct}>
-					<i className="icon icon-plus mr-2" />
-					Post New Product
-				</a>
-			</div>
-			<section className="ps-items-listing">
-				{/* <div className="ps-section__header">
+  return (
+    <ContainerDefault title="Products">
+      <HeaderDashboard title="Products" description="Due Dilly Product Listing " />
+      <div className="ps-section__actions text-right my-5">
+        <a className="ps-btn success" onClick={newProduct}>
+          <i className="icon icon-plus mr-2" />
+          Post New Product
+        </a>
+      </div>
+      <section className="ps-items-listing">
+        {/* <div className="ps-section__header">
 					<div className="ps-section__filter">
 						<form className="ps-form--filter" action="index.html" method="get">
 							<div className="ps-form__left">
@@ -92,64 +92,61 @@ const ProductPage = (props) => {
 						</form>
 					</div>
 				</div> */}
-				<div className="ps-section__content">
-					<TableProjectItems list={list || []} />
-				</div>
-				{/* <div className="ps-section__footer">
+        <div className="ps-section__content">
+          <TableProjectItems list={list || []} />
+        </div>
+        {/* <div className="ps-section__footer">
 					<p>Show 10 in 30 items.</p>
 					<Pagination />
 				</div> */}
-			</section>
+      </section>
 
-			{isStripeModalVisible && (
-				<Modal
-					title="Strip Connect"
-					visible={isStripeModalVisible}
-					onOk={toggleModalValue}
-					onCancel={toggleModalValue}
-					footer={[
-						<Button key="back" type="primary" onClick={toggleModalValue} style={{ marginRight: 15 }}>
-							Cancel
-						</Button>,
-						<a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-							<span>Connect with</span>
-						</a>,
-					]}
-				>
-					<>
-						<Head>
-							<script src="https://js.stripe.com/v3/"></script>
-						</Head>
+      {isStripeModalVisible && (
+        <Modal
+          title="Setup your payouts"
+          visible={isStripeModalVisible}
+          onOk={toggleModalValue}
+          onCancel={toggleModalValue}
+          footer={[
+            <Button key="back" type="primary" onClick={toggleModalValue} style={{ marginRight: 15 }}>
+              Cancel
+            </Button>,
+            <a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
+              <span>Link Now</span>
+            </a>,
+          ]}
+        >
+          <>
+            <Head>
+              <script src="https://js.stripe.com/v3/"></script>
+            </Head>
 
-						<>
-							<Row className="stripediv" justify="center" align="middle">
-								<Col style={{ textAlign: "center" }}>
-									<Spin size="large" />
-									<Divider />
-									{/* <Text strong>In Order to complete the signup proccess</Text> */}
-									<Text strong>In Order to create a new product complete stripe connect process</Text>
+            <>
+              <Row className="stripediv" justify="center" align="middle">
+                <Col style={{ textAlign: "center" }}>
+                  <Row justify="center" align="middle" gutter={[8, 8]}>
+                    <Col>
+                      <Spin size="large" />
+                    </Col>
+                  </Row>
 
-									{/* <a href={`https://connect.stripe.com/express/oauth/authorize?redirect_uri=${stripe.redirectURl}&client_id=${stripe.stripePk}&state=${stripe.stripeState}`} class="stripe-connect slate">
-										<span>Connect with</span>
-									</a> */}
-									<Divider />
-									{/* <Text strong>You will redirected back to app after the process is completed</Text> */}
-									<Text strong>You will redirected back to app after the process is completed</Text>
-								</Col>
-							</Row>
-						</>
-					</>
-				</Modal>
-			)}
-		</ContainerDefault>
-	);
+                  {/* <Text strong>In Order to complete the signup proccess</Text> */}
+                  <Text strong>Before listing a product you need to link your bank account in order for us to payout your sales proceeds.</Text>
+                </Col>
+              </Row>
+            </>
+          </>
+        </Modal>
+      )}
+    </ContainerDefault>
+  );
 };
 
 const connectStateToProps = (state) => {
-	return {
-		list: getCurrentProductList(state),
-		stripeId: getUserStripeId(state),
-	};
+  return {
+    list: getCurrentProductList(state),
+    stripeId: getUserStripeId(state),
+  };
 };
 
 export default connect(connectStateToProps)(Authenticated(ProductPage));

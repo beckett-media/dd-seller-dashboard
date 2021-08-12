@@ -31,10 +31,10 @@ const AvatarUpload = ({ profilePhoto }) => {
 
   return (
     <>
-      <Upload accept="image/png,image/jpeg" multiple={false} maxCount={1} onChange={onChange}>
+      <Upload showUploadList={false} accept="image/png,image/jpeg" multiple={false} maxCount={1} onChange={onChange}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Avatar {...(profilePhoto && isloadingComplete ? { src: typeof isloadingComplete === "string" ? isloadingComplete : url } : {})} size={200}>
-            {!isloadingComplete ? <Spin /> : "Upload Your Profile Pic"}
+          <Avatar style={{ display: "flex", alignItems: "center", justifyContent: "center" }} {...(profilePhoto && isloadingComplete ? { src: typeof isloadingComplete === "string" ? isloadingComplete : url } : {})} size={200}>
+            {!isloadingComplete ? <Spin /> : <p>Upload your Profile Pic</p>}
           </Avatar>
         </div>
       </Upload>

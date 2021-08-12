@@ -1,49 +1,52 @@
 import axios from "axios";
-const baseDomain = "https://staging105.botkraft.com"; // API for products
+const baseDomain = "http://localhost:4000" || "https://staging105.botkraft.com"; // API for products
 //"http://localhost:4000" ||
 const xAppToken = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBOYW1lIjoiRENHUyIsImlhdCI6MTYwNzg2NDcwMX0.F_3ZTAs_7MbboyzrNCkg0oOyV3yIacP81wee8LPTHJw`;
 
 export const appName = "dilly";
 
 export const customHeaders = {
-	Accept: "application/json",
-	"content-type": "application/json",
-	"x-app-token": xAppToken,
+  Accept: "application/json",
+  "content-type": "application/json",
+  "x-app-token": xAppToken,
 };
 
 export const baseUrl = `${baseDomain}`;
 
 const instance = axios.create({
-	baseUrl,
-	headers: customHeaders,
+  baseUrl,
+  headers: customHeaders,
 });
 
 instance.interceptors.request.use(
-	(config) => {
-		const _xAuthToken = localStorage.getItem(`${appName}_xAuthToken`) || null;
-		if (_xAuthToken) config.headers["x-auth-token"] = _xAuthToken;
-		if ((config.url || "").indexOf("/update-lsiting-images") > -1 || (config.url || "").indexOf("/add-update-profile-picture") > -1) config.headers["Content-Type"] = "multipart/form-data";
-		return config;
-	},
-	(error) => {
-		return Promise.reject(error);
-	}
+  (config) => {
+    const _xAuthToken = localStorage.getItem(`${appName}_xAuthToken`) || null;
+    if (_xAuthToken) config.headers["x-auth-token"] = _xAuthToken;
+    if ((config.url || "").indexOf("/update-lsiting-images") > -1 || (config.url || "").indexOf("/add-update-profile-picture") > -1) config.headers["Content-Type"] = "multipart/form-data";
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
 );
 export default instance;
 
 export const serializeQuery = (query) => {
-	return Object.keys(query)
-		.map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(query[key])}`)
-		.join("&");
+  return Object.keys(query)
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(query[key])}`)
+    .join("&");
 };
 
 export const getError = (error) => {
-	if (error.response) {
-		if (error?.response?.data?.message) {
-			return `${error.response.data.message}`;
-		}
-	} else if (error.request) {
-	} else {
-		return `${error}`;
-	}
+  console.log("error: ", error.response);
+  if (error.response) {
+    if (error?.response?.data?.data?.errorMessage) {
+      return `${error.response.data?.data?.errorMessage}`;
+    } else if (error?.response?.data?.message) {
+      return `${error.response?.data?.message}`;
+    }
+  } else if (error.request) {
+  } else {
+    return `${error}`;
+  }
 };
