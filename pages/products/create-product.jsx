@@ -35,7 +35,6 @@ const CreateProductPage = (props) => {
 	};
 
 	useEffect(() => {
-		console.log("MOunt");
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
 
@@ -49,7 +48,7 @@ const CreateProductPage = (props) => {
 	useEffect(() => {
 		if (Boolean(selectedProduct) && isEdit) {
 			const obj = { brand: "", cardNumber: "", cardType: "", modelNo: "", sport: "", year: "", ...selectedProduct, gradeId: selectedProduct.grade, productId: selectedProduct.product };
-			console.log("obj: ", obj);
+
 			if (formRef.current) {
 				formRef.current.setFieldsValue(obj);
 			}
@@ -97,7 +96,7 @@ const CreateProductPage = (props) => {
 											</Form.Item>
 										</div>
 										<div style={{ display: "none" }} className="form-group">
-											<Form.Item name="card" rules={[{ required: false }]}>
+											<Form.Item name="cardId" rules={[{ required: false }]}>
 												<Input className="form-control" />
 											</Form.Item>
 										</div>
