@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { handleProductEditRequest } from "~/store/product/action";
 import { getEditLoader } from "~/store/product/selectors";
 import { Spin, Row } from "antd";
-import Authenticated from "~/repositories/AuthHoc";
+// import Authenticated from "~/repositories/AuthHoc";
 
 const ProductEdit = () => {
 	const { query = {} } = useRouter();
@@ -32,7 +32,7 @@ const ProductEdit = () => {
 	);
 };
 
-export default Authenticated(ProductEdit);
+export default ProductEdit;
 
 /*
 

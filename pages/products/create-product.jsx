@@ -35,6 +35,7 @@ const CreateProductPage = (props) => {
 	};
 
 	useEffect(() => {
+		console.log("MOunt");
 		dispatch(toggleDrawerMenu(false));
 		dispatch(getPublicGradedAndProductsListings());
 
@@ -448,7 +449,7 @@ const CreateProductPage = (props) => {
 					</div>
 				</Form>
 			</section>
-			<StripeConnectWrapper checkRef={checkRef} />
+			{!isEdit && <StripeConnectWrapper checkRef={checkRef} />}
 		</ContainerDefault>
 	);
 };
