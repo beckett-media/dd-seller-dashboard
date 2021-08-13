@@ -120,45 +120,43 @@ const CreateProductPage = (props) => {
                         <Input className="form-control" type="text" placeholder="Enter card name" />
                       </Form.Item>
                     </div>
-                    <Col sm={12}>
-                      <Row gutter={[8, 8]}>
-                        <Col sm={12} md={12}>
-                          <div className="form-group">
-                            <Form.Item
-                              sh
-                              label="Listing Type"
-                              name="productId"
-                              shouldUpdate={(prevValues, curValues) => prevValues.productId !== curValues.productId}
-                              rules={[
-                                {
-                                  required: true,
-                                  message: "Please choose Listing Type",
-                                },
-                              ]}
-                            >
-                              <Selector options={publicProducts} />
-                            </Form.Item>
-                          </div>
-                        </Col>
-                        <Col sm={12} md={12}>
-                          <div className="form-group">
-                            <Form.Item
-                              label="Card Year"
-                              name="year"
-                              style={{ width: "100%" }}
-                              rules={[
-                                {
-                                  required: true,
-                                  message: "Please enter the card year",
-                                },
-                              ]}
-                            >
-                              <InputNumber min={1900} style={{ width: "100%" }} className="form-control" type="text" placeholder="Eg. 1986" />
-                            </Form.Item>
-                          </div>
-                        </Col>
-                      </Row>
-                    </Col>
+                    <Row gutter={[8, 8]}>
+                      <Col sm={12} md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            sh
+                            label="Listing Type"
+                            name="productId"
+                            shouldUpdate={(prevValues, curValues) => prevValues.productId !== curValues.productId}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please choose Listing Type",
+                              },
+                            ]}
+                          >
+                            <Selector options={publicProducts} />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                      <Col sm={12} md={12}>
+                        <div className="form-group">
+                          <Form.Item
+                            label="Card Year"
+                            name="year"
+                            style={{ width: "100%" }}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please enter the card year",
+                              },
+                            ]}
+                          >
+                            <InputNumber min={1900} style={{ width: "100%" }} className="form-control" type="text" placeholder="Eg. 1986" />
+                          </Form.Item>
+                        </div>
+                      </Col>
+                    </Row>
 
                     <Row gutter={[8, 8]}>
                       <Col md={12}>
