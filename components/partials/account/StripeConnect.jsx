@@ -58,7 +58,7 @@ const StripeConnect = (props) => {
 export default StripeConnect;
 
 export const StripeConnectWrapper = ({ checkRef }) => {
-  const [isStripeModalVisible, setisStripeModalVisible] = useState(true);
+  const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
   const stripeId = useSelector(getUserStripeId);
 
   useEffect(() => {
