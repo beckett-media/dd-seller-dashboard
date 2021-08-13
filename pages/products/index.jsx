@@ -17,38 +17,38 @@ import { useRouter } from "next/router";
 import StripeConnect from "~/components/partials/account/StripeConnect";
 
 const ProductPage = (props) => {
-	const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
-	const dispatch = useDispatch();
-	const router = useRouter();
+  const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-	const toggleModalValue = () => {
-		setisStripeModalVisible((prev) => !prev);
-	};
+  const toggleModalValue = () => {
+    setisStripeModalVisible((prev) => !prev);
+  };
 
-	useEffect(() => {
-		dispatch(toggleDrawerMenu(false));
-		dispatch(getProductListings());
-	}, []);
+  useEffect(() => {
+    dispatch(toggleDrawerMenu(false));
+    dispatch(getProductListings());
+  }, []);
 
-	const { list, stripeId } = props;
+  const { list, stripeId } = props;
 
-	const newProduct = (event) => {
-		event.preventDefault();
-		if (!stripeId) toggleModalValue();
-		else router.push("/products/create-product");
-	};
+  const newProduct = (event) => {
+    event.preventDefault();
+    if (!stripeId) toggleModalValue();
+    else router.push("/products/create-product");
+  };
 
-	return (
-		<ContainerDefault title="Products">
-			<HeaderDashboard title="Products" description="Due Dilly Product Listing " />
-			<div className="ps-section__actions text-right my-5">
-				<a className="ps-btn success" onClick={newProduct}>
-					<i className="icon icon-plus mr-2" />
-					Post New Product
-				</a>
-			</div>
-			<section className="ps-items-listing">
-				{/* <div className="ps-section__header">
+  return (
+    <ContainerDefault title="Listings">
+      <HeaderDashboard title="Listings" description="Due Dilly Product Listing " />
+      <div className="ps-section__actions text-right my-5">
+        <a className="ps-btn success" onClick={newProduct}>
+          <i className="icon icon-plus mr-2" />
+          Post New Product
+        </a>
+      </div>
+      <section className="ps-items-listing">
+        {/* <div className="ps-section__header">
 					<div className="ps-section__filter">
 						<form className="ps-form--filter" action="index.html" method="get">
 							<div className="ps-form__left">
@@ -88,25 +88,25 @@ const ProductPage = (props) => {
 						</form>
 					</div>
 				</div> */}
-				<div className="ps-section__content">
-					<TableProjectItems list={list || []} />
-				</div>
-				{/* <div className="ps-section__footer">
+        <div className="ps-section__content">
+          <TableProjectItems list={list || []} />
+        </div>
+        {/* <div className="ps-section__footer">
 					<p>Show 10 in 30 items.</p>
 					<Pagination />
 				</div> */}
-			</section>
+      </section>
 
-			{isStripeModalVisible && <StripeConnect visible={isStripeModalVisible} onOk={toggleModalValue} onCancel={toggleModalValue} />}
-		</ContainerDefault>
-	);
+      {isStripeModalVisible && <StripeConnect visible={isStripeModalVisible} onOk={toggleModalValue} onCancel={toggleModalValue} />}
+    </ContainerDefault>
+  );
 };
 
 const connectStateToProps = (state) => {
-	return {
-		list: getCurrentProductList(state),
-		stripeId: getUserStripeId(state),
-	};
+  return {
+    list: getCurrentProductList(state),
+    stripeId: getUserStripeId(state),
+  };
 };
 
 export default connect(connectStateToProps)(Authenticated(ProductPage));

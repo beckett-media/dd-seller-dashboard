@@ -29,7 +29,7 @@ const ContainerDefault = ({ children, title }) => {
     //     icon: 'icon-home',
     // },
     {
-      text: "Products",
+      text: "Listings",
       url: "/products",
       icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
     },

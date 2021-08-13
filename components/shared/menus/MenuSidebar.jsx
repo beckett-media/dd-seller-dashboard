@@ -17,7 +17,7 @@ const MenuSidebar = () => {
     //     icon: 'icon-home',
     // },
     {
-      text: "Products",
+      text: "Listings",
       url: "/products",
       icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
     },
