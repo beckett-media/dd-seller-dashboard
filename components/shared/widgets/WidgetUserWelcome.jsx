@@ -1,7 +1,6 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { baseUrl } from "~/repositories/Repository";
-import { logOut } from "~/store/auth/action";
 import { getUserInfo } from "~/store/auth/selectors";
 import { Avatar } from "antd";
 
@@ -16,8 +15,6 @@ const WidgetUserWelcome = ({ dark }) => {
       setLoading(false);
     }, 1000);
   }, [userInfo]);
-
-  const logout = () => dispatch(logOut());
 
   const photo = userInfo?.profilePicture && `${baseUrl}/${userInfo.profilePicture}`;
 

@@ -82,7 +82,7 @@ const CreateProductPage = (props) => {
 
   return (
     <ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
-      <HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
+      <HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Create Listing" : "Edit Listing"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
       <section className="ps-new-item">
         <Form ref={formRef} className="ps-form ps-form--new-product" onFinish={handleProductSubmit} scrollToFirstError={true} layout="vertical">
           <div className="ps-form__content">
@@ -108,12 +108,12 @@ const CreateProductPage = (props) => {
 
                     <div className="form-group">
                       <Form.Item
-                        label="Product Name"
+                        label="Listing title"
                         name="title"
                         rules={[
                           {
                             required: true,
-                            message: "Please input your title",
+                            message: "Please enter a listing title.",
                           },
                         ]}
                       >
@@ -200,18 +200,7 @@ const CreateProductPage = (props) => {
                     <Row gutter={[8, 8]}>
                       <Col md={12}>
                         <div className="form-group">
-                          <Form.Item
-                            label="Set Name"
-                            name="modelNo"
-                            shouldUpdate
-                            rules={[
-                              {
-                                required: true,
-                                message: "Please enter Set Name",
-                              },
-                            ]}
-                            style={{ width: "100%" }}
-                          >
+                          <Form.Item label="Set Name" name="modelNo" shouldUpdate style={{ width: "100%" }}>
                             <Input style={{ width: "100%" }} className="form-control" placeholder="Set Name" />
                           </Form.Item>
                         </div>
@@ -238,17 +227,7 @@ const CreateProductPage = (props) => {
                     <Row gutter={[8, 8]}>
                       <Col md={12}>
                         <div className="form-group">
-                          <Form.Item
-                            label="Print Run"
-                            name="cardNumber"
-                            rules={[
-                              {
-                                required: true,
-                                message: "Please enter Print Run",
-                              },
-                            ]}
-                            style={{ width: "100%" }}
-                          >
+                          <Form.Item label="Print Run" name="cardNumber" style={{ width: "100%" }}>
                             <Input style={{ width: "100%" }} className="form-control" placeholder="Print Run" />
                           </Form.Item>
                         </div>
@@ -324,16 +303,7 @@ const CreateProductPage = (props) => {
                       </Form.Item>
                     </div>
                     <div className="form-group">
-                      <Form.Item
-                        label="Serial Number"
-                        name="serialNumber"
-                        rules={[
-                          {
-                            required: true,
-                            message: "Please input your Product SerialNumber",
-                          },
-                        ]}
-                      >
+                      <Form.Item label="Serial Number" name="serialNumber">
                         <Input className="form-control" type="text" placeholder="Enter Card Serial Number" />
                       </Form.Item>
                     </div>

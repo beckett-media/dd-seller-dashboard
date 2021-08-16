@@ -30,6 +30,7 @@ const TableProjectItems = ({ list = [] }) => {
             {record.id}
           </small>
           <p>{record.title}</p>
+          {!record.isPublic && <span className="badge badge-pill badge-secondary p-3">Draft</span>}
         </>
       ),
     },

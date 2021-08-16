@@ -44,7 +44,7 @@ const ProductPage = (props) => {
       <div className="ps-section__actions text-right my-5">
         <a className="ps-btn success" onClick={newProduct}>
           <i className="icon icon-plus mr-2" />
-          Post New Product
+          Create Listing
         </a>
       </div>
       <section className="ps-items-listing">
