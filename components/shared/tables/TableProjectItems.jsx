@@ -23,6 +23,7 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "Name",
       rowKey: "Name",
       key: "Name",
+      width: "25%",
       render: (text, record) => (
         <>
           {" "}
@@ -71,7 +72,7 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "Tags",
       key: "Tags",
       render: (text, item) => (
-        <p className="ps-item-categories">
+        <p className="ps-item-categories m-0">
           {item.tags.map((tag) => (
             <a key={tag}>{tag}</a>
           ))}
@@ -85,7 +86,7 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "PlayerNames",
       key: "PlayerNames",
       render: (text, item) => (
-        <p className="ps-item-categories">
+        <p className="ps-item-categories m-0">
           {item.playerNames.map((tag) => (
             <a key={tag}>{tag}</a>
           ))}
@@ -98,7 +99,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: "Date",
       dataIndex: "Date",
       key: "Date",
-      render: (text, item) => dayjs(item.updatedAt).format("DD-MMM-YYYY"),
+      render: (text, item) => dayjs(item.updatedAt).format("MM-DD-YYYY"),
     },
     {
       title: "",

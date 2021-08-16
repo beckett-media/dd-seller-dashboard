@@ -75,7 +75,7 @@ const TableOrdersItems = (props) => {
       dataIndex: "dateCreate",
       key: "dateCreate",
       width: "120px",
-      render: (text, record) => dayjs(record.createdAt).format("DD-MMM-YYYY"),
+      render: (text, record) => dayjs(record.createdAt).format("MM-DD-YYYY"),
     },
 
     {
