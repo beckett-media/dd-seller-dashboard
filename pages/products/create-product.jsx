@@ -121,7 +121,7 @@ const CreateProductPage = (props) => {
                       </Form.Item>
                     </div>
                     <Row gutter={[8, 8]}>
-                      <Col sm={12} md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             sh
@@ -139,7 +139,7 @@ const CreateProductPage = (props) => {
                           </Form.Item>
                         </div>
                       </Col>
-                      <Col sm={12} md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Card Year"
@@ -159,7 +159,7 @@ const CreateProductPage = (props) => {
                     </Row>
 
                     <Row gutter={[8, 8]}>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Card Type"
@@ -177,7 +177,7 @@ const CreateProductPage = (props) => {
                           </Form.Item>
                         </div>
                       </Col>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Card Brand"
@@ -198,14 +198,14 @@ const CreateProductPage = (props) => {
                     </Row>
 
                     <Row gutter={[8, 8]}>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item label="Set Name" name="modelNo" shouldUpdate style={{ width: "100%" }}>
                             <Input style={{ width: "100%" }} className="form-control" placeholder="Set Name" />
                           </Form.Item>
                         </div>
                       </Col>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Sport"
@@ -225,14 +225,14 @@ const CreateProductPage = (props) => {
                     </Row>
 
                     <Row gutter={[8, 8]}>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item label="Print Run" name="cardNumber" style={{ width: "100%" }}>
                             <Input style={{ width: "100%" }} className="form-control" placeholder="Print Run" />
                           </Form.Item>
                         </div>
                       </Col>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Grading"
@@ -252,7 +252,7 @@ const CreateProductPage = (props) => {
                     </Row>
 
                     <Row gutter={[8, 8]}>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Quantity"
@@ -269,7 +269,7 @@ const CreateProductPage = (props) => {
                           </Form.Item>
                         </div>
                       </Col>
-                      <Col md={12}>
+                      <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
                           <Form.Item
                             label="Price"
@@ -384,35 +384,43 @@ const CreateProductPage = (props) => {
                 </figure>
               </div>
             </div>
-          </div>
 
-          <div className="ps-form__bottom">
-            <button
-              onClick={(event) => {
-                event.preventDefault();
-                router.replace("/products");
-              }}
-              className="ps-btn ps-btn--gray"
-            >
-              Cancel
-            </button>
-
-            <Row align="middle" justify="center">
-              {!isLoading && (
-                <button disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
-                  {selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
-                </button>
-              )}
-
-              <div>
-                {!isLoading ? (
-                  <button disabled={isLoading} className="ps-btn success" onClick={onSavePublic}>
-                    {selectedProduct?.isPublic ? "Save" : "Publish"}
+            <Row align="middle" justify="space-between">
+              <Col>
+                <div className="ps-form__bottom">
+                  <button
+                    onClick={(event) => {
+                      event.preventDefault();
+                      router.replace("/products");
+                    }}
+                    className="ps-btn ps-btn--gray"
+                  >
+                    Cancel
                   </button>
-                ) : (
-                  <Spin />
-                )}
-              </div>
+                </div>
+              </Col>
+              <Col>
+                <Row align="middle">
+                  <Col>
+                    {!isLoading && (
+                      <button style={{ marginRight: 10 }} disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
+                        {selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
+                      </button>
+                    )}
+                  </Col>
+                  <Col>
+                    <div>
+                      {!isLoading ? (
+                        <button disabled={isLoading} className="ps-btn success" onClick={onSavePublic}>
+                          {selectedProduct?.isPublic ? "Save" : "Publish"}
+                        </button>
+                      ) : (
+                        <Spin />
+                      )}
+                    </div>
+                  </Col>
+                </Row>
+              </Col>
             </Row>
           </div>
         </Form>
