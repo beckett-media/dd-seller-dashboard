@@ -22,7 +22,7 @@ const TableProjectItems = ({ list = [] }) => {
 
   const tableColumn = [
     {
-      title: "Thumbnail",
+      title: "",
       rowKey: "thumbnail",
       dataIndex: "thumbnail",
       key: "thumbnail",
