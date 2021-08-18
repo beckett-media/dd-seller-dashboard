@@ -16,12 +16,6 @@ const TableOrdersItems = (props) => {
       </div>
     ),
   };
-  useEffect(() => {
-    window.onresize = () => {
-      let width = window.innerWidth < 998 ? 2 : 0;
-      setScrollWidth(window.innerWidth * width);
-    };
-  });
 
   const tableData = orders;
   const tableColumn = [
@@ -31,7 +25,6 @@ const TableOrdersItems = (props) => {
       width: "20%",
       rowKey: "title",
       key: "title",
-      fixed: "left",
       render: (text, record) => {
         let productTitle = "";
 
@@ -111,7 +104,7 @@ const TableOrdersItems = (props) => {
   ];
   return (
     <div className="table-responsive">
-      <Table scroll={{ x: scrollWidth }} locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
+      <Table className="orders-table"  locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id} />
     </div>
   );
 };

@@ -110,14 +110,16 @@ const CreateProductPage = (props) => {
                       <Form.Item
                         label="Listing title"
                         name="title"
+                      
                         rules={[
                           {
                             required: true,
                             message: "Please enter a listing title.",
                           },
+                          { max: 255, message: 'The title can be a maximum of 255 characters' },
                         ]}
                       >
-                        <Input className="form-control" type="text" placeholder="Enter card name" />
+                        <Input.TextArea rows={1}  showCount={true} onPressEnter={(e)=> e.preventDefault()}  maxLength={255} className="form-control" type="text" placeholder="Enter card name" />
                       </Form.Item>
                     </div>
                     <Row gutter={[8, 8]}>
@@ -134,6 +136,7 @@ const CreateProductPage = (props) => {
                                 message: "Please choose Listing Type",
                               },
                             ]}
+                            
                           >
                             <Selector options={publicProducts} />
                           </Form.Item>
@@ -335,9 +338,10 @@ const CreateProductPage = (props) => {
                             required: true,
                             message: "Please input your Description",
                           },
+                          { max: 500, message: 'The description can be a maximum of 500 characters' },
                         ]}
                       >
-                        <Input.TextArea rows={6} className="form-control" type="text" placeholder="Enter brief product description" />
+                        <Input.TextArea showCount={true} maxLength={500} rows={6} className="form-control" type="text" placeholder="Enter brief product description" />
                       </Form.Item>
                     </div>
                   </div>
@@ -364,24 +368,7 @@ const CreateProductPage = (props) => {
                     </div>
                   </div>
                 </figure>
-                <figure className="ps-block--form-box">
-                  <figcaption>Tags</figcaption>
-                  <div className="ps-block__content">
-                    <div className="form-group">
-                      <Form.Item
-                        name="tags"
-                        rules={[
-                          {
-                            required: true,
-                            message: "Add tags",
-                          },
-                        ]}
-                      >
-                        <Select className="chip-select" mode="tags" size={"middle"} placeholder="Enter Tags" defaultValue={[]} style={{ width: "100%" }}></Select>
-                      </Form.Item>
-                    </div>
-                  </div>
-                </figure>
+              
               </div>
             </div>
 

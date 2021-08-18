@@ -17,13 +17,7 @@ const TableProjectItems = ({ list = [] }) => {
     ),
   };
 
-  const [scrollWidth, setScrollWidth] = useState(0);
-  useEffect(() => {
-    window.onresize = () => {
-      let width = window.innerWidth < 998 ? 2 : 0;
-      setScrollWidth(window.innerWidth * width);
-    };
-  });
+ 
 
   const tableColumn = [
     {
@@ -31,8 +25,7 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "Name",
       rowKey: "Name",
       key: "Name",
-      width: "25%",
-      fixed: "left",
+      width:"25%",
       render: (text, record) => (
         <>
           <small className="text-secondary" style={{ opacity: 0.5 }}>
@@ -50,21 +43,9 @@ const TableProjectItems = ({ list = [] }) => {
       key: "Quantity",
       render: (text, item) => <strong>{item.quantity || ""}</strong>,
     },
-    {
-      title: "Condition",
-      rowKey: "Condition",
-      dataIndex: "Condition",
-      key: "Condition",
-      render: (text, item) => item.condition || "",
-    },
 
-    {
-      title: "Grade",
-      rowKey: "Grade",
-      dataIndex: "Grade",
-      key: "Grade",
-      render: (text, item) => item.grade || "",
-    },
+
+ 
 
     {
       title: "Price",
@@ -72,20 +53,6 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "Price",
       key: "Price",
       render: (text, item) => (item.price ? <strong>${item.price || "N/A"}</strong> : ""),
-    },
-
-    {
-      title: "Tags",
-      rowKey: "Tags",
-      dataIndex: "Tags",
-      key: "Tags",
-      render: (text, item) => (
-        <p className="ps-item-categories m-0">
-          {item.tags.map((tag) => (
-            <a key={tag}>{tag}</a>
-          ))}
-        </p>
-      ),
     },
 
     {
@@ -119,7 +86,7 @@ const TableProjectItems = ({ list = [] }) => {
   ];
   return (
     <div className="table-responsive">
-      <Table scroll={{ x: scrollWidth }} locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id || record._id} />
+      <Table className="product-table"  locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id || record._id} />
     </div>
   );
 };
