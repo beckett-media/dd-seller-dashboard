@@ -1,9 +1,8 @@
 import axios from "axios";
-export const baseDomain = "https://staging105.botkraft.com"; // API for products
+export const baseDomain = "https://staging105.botkraft.com";
 export const marketplaceDomain = "epic-villani-e0510b.netlify.app";
 export const marketplaceURL = "https://epic-villani-e0510b.netlify.app";
 
-//"http://localhost:4000" ||
 const xAppToken = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBOYW1lIjoiRENHUyIsImlhdCI6MTYwNzg2NDcwMX0.F_3ZTAs_7MbboyzrNCkg0oOyV3yIacP81wee8LPTHJw`;
 
 export const appName = "dilly";
