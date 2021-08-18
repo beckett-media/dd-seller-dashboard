@@ -10,6 +10,7 @@ const DropdownAction = (props) => {
 
 	const menuView = (
 		<Menu>
+			
 			<Menu.Item key={0} onClick={() => onClick("edit")}>
 				<i className="icon-pencil mr-2"></i>
 				Edit
@@ -33,7 +34,7 @@ const DropdownAction = (props) => {
 
 export default DropdownAction;
 
-export const TableActions = ({ editDisabled, item, editPath, deleteAction, editAction, loaderSelector }) => {
+export const TableActions = ({ editDisabled, isPublic, item, editPath, deleteAction, editAction, loaderSelector }) => {
 	const loader = useSelector(loaderSelector);
 
 	const dispatch = useDispatch();
@@ -57,7 +58,7 @@ export const TableActions = ({ editDisabled, item, editPath, deleteAction, editA
 					<Spin />
 				</span>
 			) : (
-				<Popconfirm placement="leftTop" title="Are you sure to delete this product?" onConfirm={onDeleteConfirm} okText="Yes" cancelText="No">
+				<Popconfirm placement="leftTop" title="Are you sure to delete this listing?" onConfirm={onDeleteConfirm} okText="Yes" cancelText="No">
 					<span style={{ marginLeft: 5, cursor: "pointer" }}>
 						<i className="icon-trash2 mr-2"></i>
 					</span>

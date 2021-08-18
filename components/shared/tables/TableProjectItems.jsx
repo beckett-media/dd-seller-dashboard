@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from "react";
-import DropdownAction, { TableActions } from "~/components/elements/basic/DropdownAction";
-import Router from "next/router";
-import { Table } from "antd";
-import { handleDeleteProductRequest, handleProductEdit } from "~/store/product/action";
+import React from "react";
+import  { TableActions } from "~/components/elements/basic/DropdownAction";
+import { Popconfirm, Table } from "antd";
+import { createNewProduct, handleDeleteProductRequest, handleProductEdit } from "~/store/product/action";
 import { getProductDeleteLoader } from "~/store/product/selectors";
 import { CodeSandboxOutlined } from "@ant-design/icons";
-const dayjs = require("dayjs");
-
+import { baseDomain } from "~/repositories/Repository";
+import  dayjs from "dayjs";
+import { useDispatch } from "react-redux";
 const TableProjectItems = ({ list = [] }) => {
   const tableData = list;
   let locale = {
@@ -16,10 +16,52 @@ const TableProjectItems = ({ list = [] }) => {
       </div>
     ),
   };
+  const dispatch = useDispatch()
 
  
 
   const tableColumn = [
+    {
+      title: "Thumbnail",
+      rowKey: "thumbnail",
+      dataIndex: "thumbnail",
+      key: "thumbnail",
+      width:"50px",
+      render: (text, item) => (
+        <>
+       {item.images?.length > 0 ?<img width={50} src={baseDomain + "/"+ item.images[0]}/>: <div style={{width:50, height:75, background:"#ccc"}}></div>}
+       </>
+      ), 
+    },
+
+    {
+      title: "Player Names",
+      rowKey: "PlayerNames",
+      dataIndex: "PlayerNames",
+      key: "PlayerNames",
+      render: (text, item) => {
+        
+        let {grade, card, createdAt, updatedAt, __v, id, availableQuantity, product, status, user, ...rest} = item
+        
+        return(
+        
+        <>
+        <p className="ps-item-categories m-0">
+          {item.playerNames.map((tag) => (
+            <a key={tag}>{tag}</a>
+          ))}
+        </p>
+        {!item.isPublic && <span className="badge badge-pill badge-secondary p-3 mr-4 mt-3">Draft</span>}
+          {!item.isPublic && 
+          <Popconfirm placement="leftTop" title="Are you sure to publish this listing?" onConfirm={()=>dispatch(createNewProduct({...rest, gradeId:grade, productId:product, isPublic:true}, true))} okText="Yes" cancelText="No">
+            <a href="#">
+              Publish Listing
+            </a>
+          </Popconfirm>
+			    }
+        </>
+      )},
+    },
     {
       title: "Name",
       dataIndex: "Name",
@@ -32,7 +74,7 @@ const TableProjectItems = ({ list = [] }) => {
             {record.id}
           </small>
           <p>{record.title}</p>
-          {!record.isPublic && <span className="badge badge-pill badge-secondary p-3">Draft</span>}
+       
         </>
       ),
     },
@@ -55,19 +97,6 @@ const TableProjectItems = ({ list = [] }) => {
       render: (text, item) => (item.price ? <strong>${item.price || "N/A"}</strong> : ""),
     },
 
-    {
-      title: "Player Names",
-      rowKey: "PlayerNames",
-      dataIndex: "PlayerNames",
-      key: "PlayerNames",
-      render: (text, item) => (
-        <p className="ps-item-categories m-0">
-          {item.playerNames.map((tag) => (
-            <a key={tag}>{tag}</a>
-          ))}
-        </p>
-      ),
-    },
 
     {
       title: "Date",
@@ -81,7 +110,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: "menu",
       dataIndex: "menu",
       key: "menu",
-      render: (text, item) => <TableActions editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath={`/products/${item._id}`} />,
+      render: (text, item) => <TableActions isPublic={item.isPublic} editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath={`/products/${item._id}`} />,
     },
   ];
   return (

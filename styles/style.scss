@@ -229,3 +229,10 @@ textarea.ant-input{
   padding:0;
   height: auto!important;
 }
+
+.ant-input-textarea-show-count:after {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 0.9rem;
+}
