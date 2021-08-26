@@ -11,7 +11,10 @@ import CircleBg from "../../public/img/circle_bg.png";
 import PixelBg from "../../public/img/pixel_bg.png";
 import { useDispatch } from "react-redux";
 import { logOut } from "~/store/auth/action";
-import { marketplaceURL } from "~/repositories/Repository";
+import { appName, marketplaceURL } from "~/repositories/Repository";
+import SimpleCrypto from "simple-crypto-js";
+var simpleCrypto = new SimpleCrypto("myTotalySecretKey");
+
 
 const ContainerDefault = ({ children, title }) => {
   let titleView;
@@ -23,11 +26,6 @@ const ContainerDefault = ({ children, title }) => {
   const dispatch = useDispatch();
 
   const menuItems = [
-    // {
-    //     text: 'Dashboard',
-    //     url: '/',
-    //     icon: 'icon-home',
-    // },
     {
       text: "Listings",
       url: "/products",
@@ -45,7 +43,16 @@ const ContainerDefault = ({ children, title }) => {
     },
     {
       text: "Switch to Buying",
-      url: marketplaceURL,
+      action: (e)=>{
+        e.preventDefault()
+        let data = JSON.stringify({
+          xAuthToken: localStorage.getItem(`${appName}_xAuthToken`),
+          refreshToken: localStorage.getItem(`${appName}_refreshToken`),
+        })
+        var encryptedData = simpleCrypto.encrypt(data);
+        console.log(encryptedData)
+        window.location.href=`${marketplaceURL}/?auth=${encodeURIComponent(encryptedData)}`
+      },
       icon: <ShoppingOutlined style={{ fontSize: 20 }} />,
     },
     {

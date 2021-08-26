@@ -20,10 +20,6 @@ class AuthenticationRepository {
       const request = await Repository.post(`${baseUrl}${routes.register}`, postObject);
       const xAuthToken = request.headers["x-auth-token"];
       const refreshToken = request.headers["x-refresh-token"];
-      if (refreshToken) {
-        var win = document.getElementsByTagName("iframe")[0].contentWindow;
-        win.postMessage(JSON.stringify({ action: "login", tokens: { xAuthToken, refreshToken } }), "*");
-      }
       return { tokens: { xAuthToken, refreshToken }, payload: request.data };
     } catch (error) {
       throw getError(error);
@@ -35,10 +31,6 @@ class AuthenticationRepository {
       const request = await Repository.post(`${baseUrl}${routes.login}`, postObject);
       const xAuthToken = request.headers["x-auth-token"];
       const refreshToken = request.headers["x-refresh-token"];
-      if (refreshToken) {
-        var win = document.getElementsByTagName("iframe")[0].contentWindow;
-        win.postMessage(JSON.stringify({ action: "login", tokens: { xAuthToken, refreshToken } }), "*");
-      }
       return { tokens: { xAuthToken, refreshToken }, payload: request.data };
     } catch (error) {
       throw getError(error);
@@ -48,8 +40,6 @@ class AuthenticationRepository {
   async logout() {
     try {
       const val = await Repository.post(`${baseUrl}${routes.logout}`, { deviceToken });
-      var win = document.getElementsByTagName("iframe")[0].contentWindow;
-      win.postMessage(JSON.stringify({ action: "logout" }), "*");
     } catch (error) {
       console.log("error: ", error);
       throw getError(error);

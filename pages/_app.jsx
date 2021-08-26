@@ -3,7 +3,6 @@ import DefaultLayout from "~/components/layouts/DefaultLayout";
 import { wrapper } from "~/store/store";
 import "~/styles/style.scss";
 import "antd/dist/antd.min.css";
-import CrossDomainIFrame from "~/components/shared/CrossDomainIframe";
 import { useRouter } from "next/router";
 import CrossOriginLogin from "~/components/shared/CrossOriginLogin";
 
@@ -20,14 +19,8 @@ function App({ Component, pageProps }) {
 
   return (
     <>
-      {pathName === "/cross-login" ? (
-        <CrossOriginLogin />
-      ) : (
-        <>
-          {getLayout(<Component {...pageProps} />)}
-          <CrossDomainIFrame />
-        </>
-      )}
+      {getLayout(<Component {...pageProps} />)}   
+      <CrossOriginLogin/> 
     </>
   );
 }
