@@ -1,24 +1,27 @@
 import React from "react";
-import  { TableActions } from "~/components/elements/basic/DropdownAction";
+import { TableActions } from "~/components/elements/basic/DropdownAction";
 import { Popconfirm, Table } from "antd";
-import { createNewProduct, handleDeleteProductRequest, handleProductEdit } from "~/store/product/action";
+import {
+  createNewProduct,
+  handleDeleteProductRequest,
+  handleProductEdit,
+} from "~/store/product/action";
 import { getProductDeleteLoader } from "~/store/product/selectors";
 import { CodeSandboxOutlined } from "@ant-design/icons";
 import { baseDomain } from "~/repositories/Repository";
-import  dayjs from "dayjs";
+import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 const TableProjectItems = ({ list = [] }) => {
   const tableData = list;
   let locale = {
     emptyText: (
       <div>
-        <CodeSandboxOutlined style={{ fontSize: 50, marginBottom: 20 }} /> <p>NOTHING TO SHOW HERE</p>
+        <CodeSandboxOutlined style={{ fontSize: 50, marginBottom: 20 }} />{" "}
+        <p>NOTHING TO SHOW HERE</p>
       </div>
     ),
   };
-  const dispatch = useDispatch()
-
- 
+  const dispatch = useDispatch();
 
   const tableColumn = [
     {
@@ -26,12 +29,16 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: "thumbnail",
       dataIndex: "thumbnail",
       key: "thumbnail",
-      width:"50px",
+      width: "50px",
       render: (text, item) => (
         <>
-       {item.images?.length > 0 ?<img width={50} src={baseDomain + "/"+ item.images[0]}/>: <div style={{width:50, height:75, background:"#ccc"}}></div>}
-       </>
-      ), 
+          {item.images?.length > 0 ? (
+            <img width={50} src={baseDomain + "/" + item.images[0]} />
+          ) : (
+            <div style={{ width: 50, height: 75, background: "#ccc" }}></div>
+          )}
+        </>
+      ),
     },
 
     {
@@ -40,41 +47,71 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: "PlayerNames",
       key: "PlayerNames",
       render: (text, item) => {
-        
-        let {grade, card, createdAt, updatedAt, __v, id, availableQuantity, product, status, user, ...rest} = item
-        
-        return(
-        
-        <>
-        <p className="ps-item-categories m-0">
-          {item.playerNames.map((tag) => (
-            <a key={tag}>{tag}</a>
-          ))}
-        </p>
-        {!item.isPublic && <span className="badge badge-pill badge-secondary p-3 mr-4 mt-3">Draft</span>}
-          {!item.isPublic && 
-          <Popconfirm placement="leftTop" title="Are you sure to publish this listing?" onConfirm={()=>dispatch(createNewProduct({...rest, gradeId:grade, productId:product, isPublic:true}, true))} okText="Yes" cancelText="No">
-            <a href="#">
-              Publish Listing
-            </a>
-          </Popconfirm>
-			    }
-        </>
-      )},
+        let {
+          grade,
+          card,
+          createdAt,
+          updatedAt,
+          __v,
+          id,
+          availableQuantity,
+          product,
+          status,
+          user,
+          ...rest
+        } = item;
+
+        return (
+          <>
+            <p className="ps-item-categories m-0">
+              {item.playerNames.map((tag) => (
+                <a key={tag}>{tag}</a>
+              ))}
+            </p>
+            {!item.isPublic && (
+              <span className="badge badge-pill badge-secondary p-3 mr-4 mt-3">
+                Draft
+              </span>
+            )}
+            {!item.isPublic && (
+              <Popconfirm
+                placement="leftTop"
+                title="Are you sure to publish this listing?"
+                onConfirm={() =>
+                  dispatch(
+                    createNewProduct(
+                      {
+                        ...rest,
+                        gradeId: grade,
+                        productId: product,
+                        isPublic: true,
+                      },
+                      true
+                    )
+                  )
+                }
+                okText="Yes"
+                cancelText="No"
+              >
+                <a href="#">Publish Listing</a>
+              </Popconfirm>
+            )}
+          </>
+        );
+      },
     },
     {
       title: "Name",
       dataIndex: "Name",
       rowKey: "Name",
       key: "Name",
-      width:"25%",
+      width: "25%",
       render: (text, record) => (
         <>
           <small className="text-secondary" style={{ opacity: 0.5 }}>
             {record.id}
           </small>
           <p>{record.title}</p>
-       
         </>
       ),
     },
@@ -86,17 +123,14 @@ const TableProjectItems = ({ list = [] }) => {
       render: (text, item) => <strong>{item.quantity || ""}</strong>,
     },
 
-
- 
-
     {
       title: "Price",
       rowKey: "Price",
       dataIndex: "Price",
       key: "Price",
-      render: (text, item) => (item.price ? <strong>${item.price || "N/A"}</strong> : ""),
+      render: (text, item) =>
+        item.price ? <strong>${item.price || "N/A"}</strong> : "",
     },
-
 
     {
       title: "Date",
@@ -110,12 +144,28 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: "menu",
       dataIndex: "menu",
       key: "menu",
-      render: (text, item) => <TableActions isPublic={item.isPublic} editDisabled={item.status === "sold"} editAction={handleProductEdit} item={item} deleteAction={handleDeleteProductRequest} loaderSelector={getProductDeleteLoader} editPath={`/products/${item._id}`} />,
+      render: (text, item) => (
+        <TableActions
+          isPublic={item.isPublic}
+          editDisabled={item.status === "sold"}
+          editAction={handleProductEdit}
+          item={item}
+          deleteAction={handleDeleteProductRequest}
+          loaderSelector={getProductDeleteLoader}
+          editPath={item.store ? `/store-products/${item._id}` : `/products/${item._id}`}
+        />
+      ),
     },
   ];
   return (
     <div className="table-responsive">
-      <Table className="product-table"  locale={locale} columns={tableColumn} dataSource={tableData} rowKey={(record) => record.id || record._id} />
+      <Table
+        className="product-table"
+        locale={locale}
+        columns={tableColumn}
+        dataSource={tableData}
+        rowKey={(record) => record.id || record._id}
+      />
     </div>
   );
 };

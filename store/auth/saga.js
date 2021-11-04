@@ -54,6 +54,7 @@ function* loginSaga(action) {
     }
 
     for (const key of Object.keys(_tokens)) localStorage.setItem(`${appName}_${key}`, _tokens[key]);
+
     if (action.payload.tokens) {
       yield put(getUserDetails());
     } else {
@@ -61,7 +62,7 @@ function* loginSaga(action) {
       yield put(loginSuccess(_payload.user));
     }
     yield put(toggleUserInfoLoading(false));
-    Router.push("/products");
+    // Router.push("/");
   } catch (error) {
     yield put(toggleUserInfoLoading(false));
     notification.error({

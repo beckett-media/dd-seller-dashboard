@@ -258,3 +258,132 @@
     }
   }
 }
+
+.ps-store-list {
+  padding-top: 60px;
+
+  .ps-block--store-2 {
+      margin-bottom: 30px;
+  }
+
+  .ps-block--store-banner {
+      margin-bottom: 30px;
+  }
+
+  > .container > .ps-section__header {
+      text-align: center;
+      padding-bottom: 60px;
+
+      h3 {
+          font-size: 36px;
+          font-weight: 600;
+      }
+  }
+
+  .ps-section__search {
+      .form-group {
+          position: relative;
+
+          button {
+              @include vertical-align();
+              left: 10px;
+              background-color: transparent;
+              border: none;
+          }
+      }
+
+      .form-control {
+          text-indent: 20px;
+          height: 40px;
+      }
+  }
+
+  .ps-section__wrapper {
+      display: flex;
+      flex-flow: column-reverse wrap;
+      padding-bottom: 60px;
+
+      > * {
+          flex-basis: 100%;
+      }
+  }
+
+  .ps-section__left {
+      padding: 25px 20px;
+      background-color: #efefef;
+  }
+
+  .ps-section__right {
+      margin-bottom: 50px;
+  }
+
+  .ps-store-link {
+      margin-bottom: 50px;
+      padding: 14px 15px;
+      background-color: #f5f5f5;
+      @extend %list-reset;
+
+      ul {
+          li {
+              display: inline-block;
+              margin-bottom: 0;
+              margin-right: 20px;
+
+              a {
+                  font-weight: 600;
+                  font-size: 16px;
+                  color: #999;
+              }
+
+              &.active {
+                  a {
+                      color: $color-heading;
+                  }
+              }
+          }
+      }
+  }
+
+  .ps-stores-items {
+      padding-bottom: 60px;
+  }
+
+  @media (max-width: 560px) {
+      .ps-store-link {
+          ul {
+              display: flex;
+              flex-flow: row wrap;
+
+              li {
+                  margin-right: 0;
+                  flex-basis: 50%;
+                  margin-bottom: 10px;
+              }
+          }
+      }
+  }
+
+  @media (min-width: 1200px) {
+      > .container > .ps-section__header {
+          padding: 30px 0 115px;
+
+          h3 {
+              font-size: 48px;
+          }
+      }
+
+      .ps-section__left {
+          max-width: 300px;
+      }
+
+      .ps-section__right {
+          margin-bottom: 0;
+          padding-left: 40px;
+      }
+
+      .ps-section__wrapper {
+          flex-flow: row nowrap;
+          padding-bottom: 90px;
+      }
+  }
+}

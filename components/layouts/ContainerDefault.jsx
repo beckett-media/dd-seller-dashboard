@@ -1,5 +1,6 @@
 import React from "react";
 import Head from "next/head";
+import { useSelector } from "react-redux";
 import FooterCopyright from "~/components/shared/footers/FooterCopyright";
 import MenuSidebar from "~/components/shared/menus/MenuSidebar";
 import WidgetUserWelcome from "~/components/shared/widgets/WidgetUserWelcome";
@@ -24,8 +25,9 @@ const ContainerDefault = ({ children, title }) => {
     titleView = process.env.title + " | " + process.env.titleDescription;
   }
   const dispatch = useDispatch();
+  let user = useSelector((state)=>state.auth.user)
 
-  const menuItems = [
+  const menuItemsUsers = [
     {
       text: "Listings",
       url: "/products",
@@ -43,7 +45,7 @@ const ContainerDefault = ({ children, title }) => {
     },
     {
       text: "Switch to Buying",
-      action: (e)=>{
+      action: (e) => {
         e.preventDefault()
         let data = JSON.stringify({
           xAuthToken: localStorage.getItem(`${appName}_xAuthToken`),
@@ -51,7 +53,7 @@ const ContainerDefault = ({ children, title }) => {
         })
         var encryptedData = simpleCrypto.encrypt(data);
         console.log(encryptedData)
-        window.location.href=`${marketplaceURL}/?auth=${encodeURIComponent(encryptedData)}`
+        window.location.href = `${marketplaceURL}/?auth=${encodeURIComponent(encryptedData)}`
       },
       icon: <ShoppingOutlined style={{ fontSize: 20 }} />,
     },
@@ -65,6 +67,30 @@ const ContainerDefault = ({ children, title }) => {
     },
   ];
 
+  const menuItemsAdmin = [
+    {
+      text: "Unclaimed Stores",
+      url: "/admin/unclaimed-stores",
+      icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Profile",
+      url: "/profile",
+      icon: <UserOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Logout",
+      action: (e) => {
+        console.log("E", e);
+        e.preventDefault();
+        dispatch(logOut());
+      },
+      icon: <PoweroffOutlined style={{ fontSize: 20 }} />,
+    },
+  ];
+
+  const menuItems = user?.role === "admin" ?  menuItemsAdmin : menuItemsUsers
+
   const menu = (
     <Menu className="dark-menu">
       <div style={{ padding: "10px 20px" }}>
@@ -73,7 +99,7 @@ const ContainerDefault = ({ children, title }) => {
       <hr color="#fff" style={{ opacity: 0.5 }} />
 
       {menuItems.map(({ text, url, icon, action }) => (
-        <Menu.Item>
+        <Menu.Item key={text}>
           <a {...(url ? { href: url } : action ? { onClick: action } : {})}>
             <i style={{ marginRight: 20 }}>{icon}</i>
             {text}

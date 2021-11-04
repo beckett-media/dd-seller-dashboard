@@ -17,10 +17,10 @@ const showNotification = (type = "error", payload) => {
 	notification[type](payload);
 };
 
-function* getUserDetails() {
+function* getUserDetails({isAdmin}) {
 	try {
 		yield put(toggleUserInfoLoading(true));
-		const userInfo = yield call(UserService.getUserInfo);
+		const userInfo = yield call(UserService.getUserInfo, isAdmin);
 
 		yield put(loginSuccess(userInfo.user));
 		yield put(toggleUserInfoLoading(false));

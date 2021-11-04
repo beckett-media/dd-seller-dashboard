@@ -6,6 +6,7 @@ import { Col, Layout, Button, Form, Typography, Input, Row } from "antd";
 import { connect } from "react-redux";
 import Title from "~/components/elements/basic/Title";
 import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
+import { withRouter } from "next/router";
 
 class Register extends Component {
   constructor(props) {
@@ -14,29 +15,45 @@ class Register extends Component {
   }
 
   onFinish = (values) => {
-    this.props.dispatch(register(values));
-    // 
+    this.props.dispatch(
+      register({ ...values, claimStoreId: this.props.router.query.claim })
+    );
   };
 
   onFinishFailed = (errorInfo) => {};
 
   render() {
+    // const router = useRouter()
     return (
       <React.Fragment>
         <Layout style={{ height: "100vh", backgroundColor: "#fff" }}>
           <Layout.Content>
-            <Row justify="center" align="middle" style={{ height: "100%", padding: 10 }}>
-              <Form onFinish={this.onFinish} onFinishFailed={this.onFinishFailed}>
+            <Row
+              justify="center"
+              align="middle"
+              style={{ height: "100%", padding: 10 }}
+            >
+              <Form
+                onFinish={this.onFinish}
+                onFinishFailed={this.onFinishFailed}
+              >
                 <Col align="middle" justify="center">
                   <Row gutter={[8, 8]} className="auth-container">
                     <Col xs={24} className="text-left my-5">
                       <a className="ps-logo" href="#">
-                        <img style={{ width: 150 }} src="/img/logo.png" alt="" />
+                        <img
+                          style={{ width: 150 }}
+                          src="/img/logo.png"
+                          alt=""
+                        />
                       </a>
                     </Col>
                     <Col xs={24}>
                       <Col align="middle" justify="center" className="mb-5">
-                        <Title title="Create Account" subtitle="Create a Due Dilly Account" />
+                        <Title
+                          title="Create Account"
+                          subtitle="Create a Due Dilly Account"
+                        />
                       </Col>
                     </Col>
                     <Col xs={24} className="text-left">
@@ -51,7 +68,11 @@ class Register extends Component {
                           },
                         ]}
                       >
-                        <Input className="form-control" type="string" placeholder="Full Name" />
+                        <Input
+                          className="form-control"
+                          type="string"
+                          placeholder="Full Name"
+                        />
                       </Form.Item>
                     </Col>
                     <Col xs={24} className="text-left">
@@ -66,7 +87,11 @@ class Register extends Component {
                           },
                         ]}
                       >
-                        <Input className="form-control" type="text" placeholder="Eg. johndoe@gmail.com" />
+                        <Input
+                          className="form-control"
+                          type="text"
+                          placeholder="Eg. johndoe@gmail.com"
+                        />
                       </Form.Item>
                     </Col>
                     <Col xs={24} className="text-left">
@@ -81,7 +106,14 @@ class Register extends Component {
                           },
                         ]}
                       >
-                        <Input.Password iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)} className="form-control" type="password" placeholder="Please enter a secure password" />
+                        <Input.Password
+                          iconRender={(visible) =>
+                            visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
+                          }
+                          className="form-control"
+                          type="password"
+                          placeholder="Please enter a secure password"
+                        />
                       </Form.Item>
                     </Col>
                     <Col xs={24} align="middle" justify="center">
@@ -91,7 +123,9 @@ class Register extends Component {
                     </Col>
                     <Col xs={24}>
                       <Row align="middle" justify="center">
-                        <Typography style={{ marginRight: 5 }}>Already have an account? </Typography>
+                        <Typography style={{ marginRight: 5 }}>
+                          Already have an account?{" "}
+                        </Typography>
                         <Link href="/account/login">
                           <a>Sign In</a>
                         </Link>
@@ -109,7 +143,11 @@ class Register extends Component {
     return (
       <div className="ps-my-account">
         <div className="container">
-          <Form className="ps-form--account" onFinish={this.onFinish} onFinishFailed={this.onFinishFailed}>
+          <Form
+            className="ps-form--account"
+            onFinish={this.onFinish}
+            onFinishFailed={this.onFinishFailed}
+          >
             <ul className="ps-tab-list">
               <li>
                 <Link href="/account/login">
@@ -135,7 +173,11 @@ class Register extends Component {
                       },
                     ]}
                   >
-                    <Input className="form-control" type="string" placeholder="Full Name" />
+                    <Input
+                      className="form-control"
+                      type="string"
+                      placeholder="Full Name"
+                    />
                   </Form.Item>
                 </div>
                 <div className="form-group">
@@ -148,7 +190,11 @@ class Register extends Component {
                       },
                     ]}
                   >
-                    <Input className="form-control" type="email" placeholder="Email address" />
+                    <Input
+                      className="form-control"
+                      type="email"
+                      placeholder="Email address"
+                    />
                   </Form.Item>
                 </div>
                 <div className="form-group form-forgot">
@@ -161,11 +207,19 @@ class Register extends Component {
                       },
                     ]}
                   >
-                    <Input className="form-control" type="password" placeholder="Password..." />
+                    <Input
+                      className="form-control"
+                      type="password"
+                      placeholder="Password..."
+                    />
                   </Form.Item>
                 </div>
                 <div className="form-group submit">
-                  <button type="submit" htmlType="submit" className="ps-btn ps-btn--fullwidth">
+                  <button
+                    type="submit"
+                    htmlType="submit"
+                    className="ps-btn ps-btn--fullwidth"
+                  >
                     Register
                   </button>
                 </div>
@@ -206,4 +260,4 @@ class Register extends Component {
 const mapStateToProps = (state) => {
   return state.auth;
 };
-export default connect(mapStateToProps)(Register);
+export default withRouter(connect(mapStateToProps)(Register));
