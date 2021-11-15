@@ -5,7 +5,7 @@ export const initState = {
   unclaimedStores: {},
   isStoreLoading: true,
   filters: {},
-  pagination: { page: 1, perPage: 100 },
+  pagination: { page: 1, perPage: 300 },
   isProductCreateLoading: false,
   gradesList: [],
   isStoreDeleteLoading: false,

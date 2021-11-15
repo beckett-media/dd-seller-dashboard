@@ -15,7 +15,7 @@ import { getUserStores } from "~/store/store/action";
 import { useRouter } from "next/router";
 import StripeConnect from "~/components/partials/account/StripeConnect";
 
-const ProductPage = (props) => {
+const UnclaimedAdminStorePage = (props) => {
   const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
   const dispatch = useDispatch();
   const router = useRouter();
@@ -73,4 +73,4 @@ const connectStateToProps = (state) => {
   };
 };
 
-export default connect(connectStateToProps)(Authenticated(ProductPage));
+export default connect(connectStateToProps)(Authenticated(UnclaimedAdminStorePage));

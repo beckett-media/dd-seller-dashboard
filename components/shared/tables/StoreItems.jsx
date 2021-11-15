@@ -1,9 +1,8 @@
 import React from "react";
-import StoreDefault from '~/components/elements/stores/StoreDefault';
+import StoreDefault from "~/components/elements/stores/StoreDefault";
 import { CodeSandboxOutlined } from "@ant-design/icons";
 
 const TableStoreItems = ({ list = [], isAdmin }) => {
-  const tableData = list;
   let locale = {
     emptyText: (
       <div>
@@ -18,7 +17,8 @@ const TableStoreItems = ({ list = [], isAdmin }) => {
     storesItemsView = list.map((item) => (
       <div
         className="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-12 "
-        key={item.id}>
+        key={item.id}
+      >
         <StoreDefault source={item} isAdmin={isAdmin} />
       </div>
     ));
@@ -32,14 +32,14 @@ const TableStoreItems = ({ list = [], isAdmin }) => {
         <div className="container">
           <div className="ps-section__content">
             <div className="ps-section__search row">
-              <div className="col-md-4">
-              </div>
+              <div className="col-md-4"></div>
             </div>
             <div className="ps-stores-items row">{storesItemsView}</div>
           </div>
         </div>
       </section>
-    </div>)
+    </div>
+  );
 };
 
 export default TableStoreItems;

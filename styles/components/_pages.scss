@@ -44,10 +44,17 @@
     }
   }
 
-  @media screen and (min-width: 1440px) {
+  @media screen and (min-width: 1201px) and (max-width: 1680px) {
     padding-left: 320px;
     .ps-main__sidebar {
       max-width: 320px;
+    }
+  }
+
+  @media screen and (min-width: 1681px) and (max-width: 6000px) {
+    padding-left: 320px;
+    .ps-main__sidebar {
+      max-width: 380px;
     }
   }
 
