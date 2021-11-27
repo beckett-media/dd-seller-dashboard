@@ -39,6 +39,11 @@ const ContainerDefault = ({ children, title }) => {
       icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
     {
+      text: "Snapscore Orders",
+      url: "/snapscore-orders",
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
+    },
+    {
       text: "Profile",
       url: "/profile",
       icon: <UserOutlined style={{ fontSize: 20 }} />,

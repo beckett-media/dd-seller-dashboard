@@ -57,7 +57,7 @@ const TableOrdersItems = (props) => {
       key: "dateBuyer",
       // width: "120px",
       render: (text, record) => {
-        return `${record?.buyer?.fullName || ""}`;
+        return `${record?.buyer?.fullName || "guest"}`;
       },
     },
     {
@@ -67,7 +67,7 @@ const TableOrdersItems = (props) => {
       key: "dateAddress",
       // width: "120px",
       render: (text, record) => {
-        return `${record?.buyer?.email || ""}`;
+        return `${record?.buyer?.email || "guest"}`;
       },
     },
     {

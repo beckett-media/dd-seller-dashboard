@@ -16,7 +16,7 @@ import {
 const MenuSidebar = () => {
   const router = useRouter();
   const dispatch = useDispatch();
-  let user = useSelector((state)=>state.auth.user)
+  let user = useSelector((state) => state.auth.user);
 
   const menuItemsUsers = [
     // {
@@ -37,6 +37,11 @@ const MenuSidebar = () => {
     {
       text: "Orders",
       url: "/orders",
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Snapscore Orders",
+      url: "/snapscore-orders",
       icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
     {
@@ -77,7 +82,7 @@ const MenuSidebar = () => {
     },
   ];
 
-  const menuItems = user?.role === "admin" ?  menuItemsAdmin : menuItemsUsers
+  const menuItems = user?.role === "admin" ? menuItemsAdmin : menuItemsUsers;
 
   return (
     <ul className="menu">
