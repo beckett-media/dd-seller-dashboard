@@ -1,6 +1,6 @@
 import React from "react";
 import { message, Upload, Modal } from "antd";
-import { baseUrl } from "~/repositories/Repository";
+import { baseUrl, s3baseURL } from "~/repositories/Repository";
 export function getBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -28,7 +28,8 @@ class PicturesWall extends React.Component {
     this.setState({
       previewImage: file.url || file.preview,
       previewVisible: true,
-      previewTitle: file.name || file.url.substring(file.url.lastIndexOf("/") + 1),
+      previewTitle:
+        file.name || file.url.substring(file.url.lastIndexOf("/") + 1),
     });
   };
 
@@ -51,7 +52,12 @@ class PicturesWall extends React.Component {
     }
   };
   render() {
-    const currentImages = (this.props.value || []).map((i) => ({ uid: i, name: "image.png", status: "done", url: `${baseUrl}/${i}` }));
+    const currentImages = (this.props.value || []).map((i) => ({
+      uid: i,
+      name: "image.png",
+      status: "done",
+      url: `${i.startsWith && i.startsWith("card") ? s3baseURL : baseUrl}/${i}`,
+    }));
 
     const { previewVisible, previewImage, fileList, previewTitle } = this.state;
     const uploadButton = (
@@ -62,10 +68,24 @@ class PicturesWall extends React.Component {
     );
     return (
       <>
-        <Upload customRequest={this.photoUpload} onRemove={this.handleFileRemove} accept="image/png,image/jpeg" response={false} listType="picture-card" fileList={fileList.length ? fileList : currentImages} onPreview={this.handlePreview} onChange={this.handleChange}>
+        <Upload
+          customRequest={this.photoUpload}
+          onRemove={this.handleFileRemove}
+          accept="image/png,image/jpeg"
+          response={false}
+          listType="picture-card"
+          fileList={fileList.length ? fileList : currentImages}
+          onPreview={this.handlePreview}
+          onChange={this.handleChange}
+        >
           {fileList.length >= 8 ? null : uploadButton}
         </Upload>
-        <Modal visible={previewVisible} title={previewTitle} footer={null} onCancel={this.handleCancel}>
+        <Modal
+          visible={previewVisible}
+          title={previewTitle}
+          footer={null}
+          onCancel={this.handleCancel}
+        >
           <img alt="example" style={{ width: "100%" }} src={previewImage} />
         </Modal>
       </>
