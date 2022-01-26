@@ -391,7 +391,7 @@ const CreateProductPage = (props) => {
                   <Col>
                     {!isLoading && (
                       <button style={{ marginRight: 10 }} disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
-                        {selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
+                        {selectedProduct?.isPublic ? "Unpublish" : "'Save as Draft"}
                       </button>
                     )}
                   </Col>
