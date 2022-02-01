@@ -11,42 +11,36 @@ import Authenticated from "~/repositories/AuthHoc";
 import Router from "next/router";
 
 const Index = () => {
-	const dispatch = useDispatch();
-	const user = useSelector(state=>state.auth.user)
-	useEffect(() => {
-		if(user?.role == "admin"){
-			Router.replace("/admin");
-		}else{
-			console.log(user);
-			console.log("Not a admin");
-			Router.replace("/products");
-		}
-		return;
-		dispatch(toggleDrawerMenu(false));
-	}, []);
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth.user);
+  useEffect(() => {
+    dispatch(toggleDrawerMenu(false));
+    Router.replace("/products");
+    return;
+  }, []);
 
-	return <></>;
-	return (
-		<ContainerDashboard title="Dashboard">
-			<section className="ps-dashboard" id="homepage">
-				<div className="ps-section__left">
-					<div className="row">
-						<div className="col-xl-8 col-12">
-							<CardSaleReport />
-						</div>
-						<div className="col-xl-4 col-12">
-							<CardEarning />
-						</div>
-					</div>
-					<CardRecentOrders />
-				</div>
-				<div className="ps-section__right">
-					<CardStatics />
-					<CardTopCountries />
-				</div>
-			</section>
-		</ContainerDashboard>
-	);
+  return <></>;
+  return (
+    <ContainerDashboard title="Dashboard">
+      <section className="ps-dashboard" id="homepage">
+        <div className="ps-section__left">
+          <div className="row">
+            <div className="col-xl-8 col-12">
+              <CardSaleReport />
+            </div>
+            <div className="col-xl-4 col-12">
+              <CardEarning />
+            </div>
+          </div>
+          <CardRecentOrders />
+        </div>
+        <div className="ps-section__right">
+          <CardStatics />
+          <CardTopCountries />
+        </div>
+      </section>
+    </ContainerDashboard>
+  );
 };
 
 export default Authenticated(Index);

@@ -1,22 +1,16 @@
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { baseUrl } from "~/repositories/Repository";
+import { useSelector } from "react-redux";
+const { default: awsS3Const } = require("~/contants/app");
+
 import { getUserInfo } from "~/store/auth/selectors";
 import { Avatar } from "antd";
 
 const WidgetUserWelcome = ({ dark }) => {
-  const [loading, setLoading] = React.useState(null);
-  const dispatch = useDispatch();
   const userInfo = useSelector(getUserInfo);
 
-  React.useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-  }, [userInfo]);
-
-  const photo = userInfo?.profilePicture && `${baseUrl}/${userInfo.profilePicture}`;
+  const photo =
+    userInfo?.profilePicture &&
+    `${awsS3Const.s3BucketBaseUrl}/${userInfo.profilePicture}`;
 
   const name = userInfo?.fullName || userInfo?.username || "";
 
@@ -33,7 +27,7 @@ const WidgetUserWelcome = ({ dark }) => {
       </div>
       <div className="ps-block__right">
         <p>
-          Hello,<a href="#">{name}</a>
+          Hello,<a href="/profile">{name}</a>
         </p>
       </div>
     </div>
