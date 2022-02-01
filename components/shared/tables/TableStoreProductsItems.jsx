@@ -8,7 +8,7 @@ import {
 } from "~/store/store-product/action";
 import { getProductDeleteLoader } from "~/store/product/selectors";
 import { CodeSandboxOutlined } from "@ant-design/icons";
-import { baseDomain } from "~/repositories/Repository";
+import { baseUrl, s3baseURL } from "~/repositories/Repository";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 const TableStoreProductsItems = ({ list = [] }) => {
@@ -33,7 +33,14 @@ const TableStoreProductsItems = ({ list = [] }) => {
       render: (text, item) => (
         <>
           {item.images?.length > 0 ? (
-            <img width={50} src={baseDomain + "/" + item.images[0]} />
+            <img
+              width={50}
+              src={
+                item.images[0]?.startsWith && item.images[0].startsWith("card")
+                  ? s3baseURL
+                  : baseUrl + `/${item.images[0]}`
+              }
+            />
           ) : (
             <div style={{ width: 50, height: 75, background: "#ccc" }}></div>
           )}
@@ -153,7 +160,9 @@ const TableStoreProductsItems = ({ list = [] }) => {
           item={item}
           deleteAction={handleDeleteStoreProductRequest}
           loaderSelector={getProductDeleteLoader}
-          editPath={item.store ? `/store-products/${item._id}` : `/products/${item._id}`}
+          editPath={
+            item.store ? `/store-products/${item._id}` : `/products/${item._id}`
+          }
         />
       ),
     },
