@@ -1,7 +1,7 @@
-import actionTypes from "./actionTypes";
+import actionTypes from './actionTypes';
 
-export function getUserStores(isAdmin = false) {
-  return { type: actionTypes.GET_STORES_OF_USER_REQUEST, isAdmin };
+export function getUserStores() {
+  return { type: actionTypes.GET_STORES_OF_USER_REQUEST };
 }
 
 export function setStores(page, lists) {
@@ -12,8 +12,8 @@ export function setStoresUnclaimed(page, lists) {
   return { type: actionTypes.SET_STORES_UNCLAIMED, page, lists };
 }
 
-export function createNewStore(store, isEdit, isAdmin = false) {
-  return { type: actionTypes.ADD_NEW_STORE_REQUEST, store, isEdit, isAdmin };
+export function createNewStore(store, isEdit) {
+  return { type: actionTypes.ADD_NEW_STORE_REQUEST, store, isEdit };
 }
 
 export function handleStoreLoading(value) {
@@ -29,21 +29,21 @@ export function handleProductListLoading(value) {
 }
 
 export function handleStoreEdit(store) {
-	return { type: actionTypes.HANDLE_STORE_EDIT, store };
+  return { type: actionTypes.HANDLE_STORE_EDIT, store };
 }
 
-export function handleStoreDelete(storeId, isAdmin) {
-	return { type: actionTypes.HANDLE_STORE_DELETE, storeId, isAdmin };
+export function handleStoreDelete(storeId) {
+  return { type: actionTypes.HANDLE_STORE_DELETE, storeId };
 }
 
 export function handleStoreDeleteLoading(value) {
-	return { type: actionTypes.HANDLE_STORE_DELETE_LOADING, value };
+  return { type: actionTypes.HANDLE_STORE_DELETE_LOADING, value };
 }
 
 export function handleEditLoading(value) {
-	return { type: actionTypes.HANDLE_EDIT_LOADING, value };
+  return { type: actionTypes.HANDLE_EDIT_LOADING, value };
 }
 
-export function handleStoreImageDeleteRequest(value){
-	return { type: actionTypes.HANDLE_DELETE_STORE_IMAGE_REQUEST, value };
+export function handleStoreImageDeleteRequest(value) {
+  return { type: actionTypes.HANDLE_DELETE_STORE_IMAGE_REQUEST, value };
 }

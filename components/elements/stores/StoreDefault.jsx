@@ -1,13 +1,13 @@
-import React from "react";
-import Link from "next/link";
-import { useDispatch } from "react-redux";
-import { baseDomain } from "~/repositories/Repository";
-import { EditOutlined } from "@ant-design/icons";
-import { Popconfirm } from "antd";
-import { handleStoreDelete } from "~/store/store/action";
-import { notification } from "antd";
+import React from 'react';
+import Link from 'next/link';
+import { useDispatch } from 'react-redux';
+import { baseDomain } from '~/repositories/Repository';
+import { EditOutlined } from '@ant-design/icons';
+import { Popconfirm } from 'antd';
+import { handleStoreDelete } from '~/store/store/action';
+import { notification } from 'antd';
 
-const StoreDefault = ({ source, isAdmin }) => {
+const StoreDefault = ({ source, isAdmin = false }) => {
   let disptach = useDispatch();
   const onDeleteConfirmCLick = (storeId) => {
     disptach(handleStoreDelete(storeId, isAdmin));
@@ -19,14 +19,12 @@ const StoreDefault = ({ source, isAdmin }) => {
         className="ps-block__content bg--cover"
         style={{
           background: `url('/img/store/default-store-banner.png')`,
-        }}
-      >
+        }}>
         <figure>
           <h3
             style={{
-              marginBottom: "70px",
-            }}
-          >
+              marginBottom: '70px',
+            }}>
             {!isAdmin ? (
               <>
                 <Link href="/store/[slug]" as={`/store/${source.id}`}>
@@ -38,12 +36,11 @@ const StoreDefault = ({ source, isAdmin }) => {
                   className="ps-btn"
                   target="_blank"
                   style={{
-                    borderRadius: "30px",
-                    marginTop: "10px",
-                    color: "#fff",
-                    backgroundColor: "#37C4CE",
-                  }}
-                >
+                    borderRadius: '30px',
+                    marginTop: '10px',
+                    color: '#fff',
+                    backgroundColor: '#37C4CE',
+                  }}>
                   Visit Store Front
                 </a>
               </>
@@ -54,7 +51,7 @@ const StoreDefault = ({ source, isAdmin }) => {
             )}
           </h3>
 
-          <p>{source.desc || "No Description found."}</p>
+          <p>{source.desc || 'No Description found.'}</p>
         </figure>
       </div>
       <div className="ps-block__author">
@@ -66,12 +63,11 @@ const StoreDefault = ({ source, isAdmin }) => {
               backgroundImage: `url('${`${
                 source.images.length > 0
                   ? `${baseDomain}/${source.images[0]}`
-                  : "/img/store/vendor-150x150.jpg"
+                  : '/img/store/vendor-150x150.jpg'
               }`}')`,
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "50% 50%",
-            }}
-          ></a>
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: '50% 50%',
+            }}></a>
         ) : (
           <span
             className="ps-block__user"
@@ -80,19 +76,17 @@ const StoreDefault = ({ source, isAdmin }) => {
               backgroundImage: `url('${`${
                 source.images.length > 0
                   ? `${baseDomain}/${source.images[0]}`
-                  : "/img/store/vendor-150x150.jpg"
+                  : '/img/store/vendor-150x150.jpg'
               }`}')`,
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "50% 50%",
-            }}
-          ></span>
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: '50% 50%',
+            }}></span>
         )}
         <Popconfirm
           title="Are you sure to delete this store?"
           onConfirm={() => onDeleteConfirmCLick(source.id)}
           okText="Yes"
-          cancelText="No"
-        >
+          cancelText="No">
           <i className="icon-trash2 mr-2"></i>
         </Popconfirm>
         {isAdmin ? (
@@ -104,10 +98,9 @@ const StoreDefault = ({ source, isAdmin }) => {
                   `https://marketplace.duedilly.co/unclaimed?claim=${source.id}`
                 );
                 notification.success({
-                  message: "Invite link copied",
+                  message: 'Invite link copied',
                 });
-              }}
-            >
+              }}>
               Copy Invite Link
             </a>
           </span>
