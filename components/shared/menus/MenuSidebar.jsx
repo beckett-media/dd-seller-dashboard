@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { logOut } from "~/store/auth/action";
-import { Button } from "antd";
 import {
   CodeSandboxOutlined,
   ShopOutlined,
@@ -28,6 +27,11 @@ const MenuSidebar = () => {
       text: "Listings",
       url: "/products",
       icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Auction Listing",
+      url: "/auction-listing",
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
     {
       text: "Stores",

@@ -7,7 +7,13 @@ import WidgetUserWelcome from "~/components/shared/widgets/WidgetUserWelcome";
 import { Header } from "antd/lib/layout/layout";
 import LogoWhite from "../../public/img/logo_white.png";
 import { Dropdown, Menu, Row } from "antd";
-import { PoweroffOutlined, CodeSandboxOutlined, ProfileOutlined, UserOutlined, ShoppingOutlined } from "@ant-design/icons";
+import {
+  PoweroffOutlined,
+  CodeSandboxOutlined,
+  ProfileOutlined,
+  UserOutlined,
+  ShoppingOutlined,
+} from "@ant-design/icons";
 import CircleBg from "../../public/img/circle_bg.png";
 import PixelBg from "../../public/img/pixel_bg.png";
 import { useDispatch } from "react-redux";
@@ -15,7 +21,6 @@ import { logOut } from "~/store/auth/action";
 import { appName, marketplaceURL } from "~/repositories/Repository";
 import SimpleCrypto from "simple-crypto-js";
 var simpleCrypto = new SimpleCrypto("myTotalySecretKey");
-
 
 const ContainerDefault = ({ children, title }) => {
   let titleView;
@@ -25,13 +30,18 @@ const ContainerDefault = ({ children, title }) => {
     titleView = process.env.title + " | " + process.env.titleDescription;
   }
   const dispatch = useDispatch();
-  let user = useSelector((state)=>state.auth.user)
+  let user = useSelector((state) => state.auth.user);
 
   const menuItemsUsers = [
     {
       text: "Listings",
       url: "/products",
       icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
+    },
+    {
+      text: "Auction Listing",
+      url: "/auction-listing",
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
     {
       text: "Orders",
@@ -51,14 +61,16 @@ const ContainerDefault = ({ children, title }) => {
     {
       text: "Switch to Buying",
       action: (e) => {
-        e.preventDefault()
+        e.preventDefault();
         let data = JSON.stringify({
           xAuthToken: localStorage.getItem(`${appName}_xAuthToken`),
           refreshToken: localStorage.getItem(`${appName}_refreshToken`),
-        })
+        });
         var encryptedData = simpleCrypto.encrypt(data);
-        console.log(encryptedData)
-        window.location.href = `${marketplaceURL}/?auth=${encodeURIComponent(encryptedData)}`
+        console.log(encryptedData);
+        window.location.href = `${marketplaceURL}/?auth=${encodeURIComponent(
+          encryptedData
+        )}`;
       },
       icon: <ShoppingOutlined style={{ fontSize: 20 }} />,
     },
@@ -94,7 +106,7 @@ const ContainerDefault = ({ children, title }) => {
     },
   ];
 
-  const menuItems = user?.role === "admin" ?  menuItemsAdmin : menuItemsUsers
+  const menuItems = user?.role === "admin" ? menuItemsAdmin : menuItemsUsers;
 
   const menu = (
     <Menu className="dark-menu">
@@ -126,8 +138,24 @@ const ContainerDefault = ({ children, title }) => {
           </div>
           <div style={{ display: "inherit" }}>
             <Dropdown overlay={menu} placement="bottomLeft">
-              <i style={{ border: "2px #fff solid", display: "inline-block", width: 40, height: 40, borderRadius: 50, textAlign: "center" }}>
-                <UserOutlined style={{ color: "#fff", fontSize: 30, display: "block", marginTop: 5 }} />
+              <i
+                style={{
+                  border: "2px #fff solid",
+                  display: "inline-block",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 50,
+                  textAlign: "center",
+                }}
+              >
+                <UserOutlined
+                  style={{
+                    color: "#fff",
+                    fontSize: 30,
+                    display: "block",
+                    marginTop: 5,
+                  }}
+                />
               </i>
             </Dropdown>
           </div>
@@ -150,10 +178,26 @@ const ContainerDefault = ({ children, title }) => {
           </div>
         </div>
         <div className="ps-main__wrapper">
-          <div style={{ maxWidth: 80, position: "absolute", top: 50, right: 20, zIndex: 1 }}>
+          <div
+            style={{
+              maxWidth: 80,
+              position: "absolute",
+              top: 50,
+              right: 20,
+              zIndex: 1,
+            }}
+          >
             <img style={{ width: "100%" }} src={PixelBg} />
           </div>
-          <div style={{ maxWidth: 800, position: "absolute", bottom: -450, right: -100, zIndex: 1 }}>
+          <div
+            style={{
+              maxWidth: 800,
+              position: "absolute",
+              bottom: -450,
+              right: -100,
+              zIndex: 1,
+            }}
+          >
             <img style={{ width: "100%" }} src={CircleBg} />
           </div>
           <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
