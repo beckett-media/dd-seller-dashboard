@@ -2,6 +2,7 @@ import React from 'react';
 import { Tooltip, Popconfirm } from 'antd';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
+import Router from 'next/router';
 
 const DropdownAuctionAction = ({
   editAuctionAction,
@@ -16,11 +17,9 @@ const DropdownAuctionAction = ({
     <>
       <Tooltip title="Show Live Auction">
         <span
-          style={
-            editAllowed ? { cursor: 'pointer' } : { cursor: 'not-allowed' }
-          }
+          style={{ cursor: 'pointer' }}
           onClick={() => {
-            if (editAllowed) editAuctionAction(itemToHandle);
+            Router.push(`/auction-listing/${itemToHandle._id}`);
           }}>
           <i className="icon-eye mr-2"></i>
         </span>
