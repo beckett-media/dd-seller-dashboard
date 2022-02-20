@@ -14,6 +14,17 @@ const DropdownAuctionAction = ({
 
   return (
     <>
+      <Tooltip title="Show Live Auction">
+        <span
+          style={
+            editAllowed ? { cursor: 'pointer' } : { cursor: 'not-allowed' }
+          }
+          onClick={() => {
+            if (editAllowed) editAuctionAction(itemToHandle);
+          }}>
+          <i className="icon-eye mr-2"></i>
+        </span>
+      </Tooltip>
       <Tooltip title={editAllowed ? 'Edit Auction' : 'Already Started/Ended'}>
         <span
           style={
@@ -25,6 +36,7 @@ const DropdownAuctionAction = ({
           <i className="icon-pencil mr-2"></i>
         </span>
       </Tooltip>
+
       <Popconfirm
         placement="leftTop"
         title="Are you sure to remove this auction?"
