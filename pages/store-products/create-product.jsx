@@ -305,11 +305,11 @@ const CreateProductPage = (props) => {
                         <Input className="form-control" type="text" placeholder="Eg. Good, Slighly worn etc." />
                       </Form.Item>
                     </div>
-                    <div className="form-group">
+                    {/* <div className="form-group">
                       <Form.Item label="Serial Number" name="serialNumber">
                         <Input className="form-control" type="text" placeholder="Enter Card Serial Number" />
                       </Form.Item>
-                    </div>
+                    </div> */}
 
                     <div>
                       <Form.Item
