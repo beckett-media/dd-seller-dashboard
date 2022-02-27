@@ -6,6 +6,12 @@ import { CodeSandboxOutlined } from '@ant-design/icons';
 import { baseUrl, s3baseURL } from '~/repositories/Repository';
 import NewAuctionModal from '~/components/newAuctionModal';
 import moment from 'moment';
+import { Tag } from 'antd';
+import {
+  CheckCircleOutlined,
+  SyncOutlined,
+  ClockCircleOutlined,
+} from '@ant-design/icons';
 
 const TableAuctionListing = ({ list = [] }) => {
   const tableData = list;
@@ -23,6 +29,36 @@ const TableAuctionListing = ({ list = [] }) => {
         <p>NOTHING TO SHOW HERE</p>
       </div>
     ),
+  };
+
+  const checkStatus = (bidStart, bidEnd) => {
+    if (moment().isBefore(bidStart)) return 'pending';
+    else if (moment().isBetween(bidStart, bidEnd)) return 'active';
+    else return 'completed';
+  };
+
+  const renderStatus = (bidStart, bidEnd) => {
+    const status = checkStatus(bidStart, bidEnd);
+    switch (status) {
+      case 'active':
+        return (
+          <Tag icon={<SyncOutlined spin />} color="processing">
+            Active
+          </Tag>
+        );
+      case 'pending':
+        return (
+          <Tag icon={<ClockCircleOutlined />} color="default">
+            pending
+          </Tag>
+        );
+      case 'completed':
+        return (
+          <Tag icon={<CheckCircleOutlined />} color="success">
+            completed
+          </Tag>
+        );
+    }
   };
 
   const tableColumn = [
@@ -87,7 +123,7 @@ const TableAuctionListing = ({ list = [] }) => {
       dataIndex: 'Name',
       rowKey: 'Name',
       key: 'Name',
-      width: '25%',
+      width: '20%',
       render: (_text, record) => (
         <>
           <small className="text-secondary" style={{ opacity: 0.5 }}>
@@ -132,7 +168,7 @@ const TableAuctionListing = ({ list = [] }) => {
         moment(item.bidEnd).format('DD-MM-YYYY HH:mm:ss'),
     },
     {
-      title: '',
+      title: 'Actions',
       rowKey: 'menu',
       dataIndex: 'menu',
       key: 'menu',
@@ -146,6 +182,13 @@ const TableAuctionListing = ({ list = [] }) => {
           deleteAction={handleDeleteAuctionRequest}
         />
       ),
+    },
+    {
+      title: 'Status',
+      rowKey: 'menu',
+      dataIndex: 'menu',
+      key: 'menu',
+      render: (_text, item) => renderStatus(item.bidStart, item.bidEnd),
     },
   ];
   return (

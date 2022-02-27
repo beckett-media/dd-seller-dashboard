@@ -6,7 +6,9 @@ import Title from '~/components/elements/basic/Title';
 import { getAuctionProductListings } from '~/store/auction-listing/action';
 import AuctionListingRespository from '~/repositories/AuctionListingRespository';
 import Router from 'next/router';
+import { baseUrl, s3baseURL } from '~/repositories/Repository';
 import moment from 'moment';
+import { CloseOutlined } from '@ant-design/icons';
 
 const config = {
   rules: [{ required: true, message: 'Please select time!' }],
@@ -82,17 +84,45 @@ const NewAuctionModal = ({
       onCancel={handleCancel}
       width={500}
       footer={false}
+      closeIcon={<CloseOutlined style={{ fontSize: '20px' }} />}
       maskClosable={false}>
       <div>
-        <Form form={form} className="ps-form--account" onFinish={addToListing}>
-          <div className="ps-tab active" id="sign-in">
+        <Form form={form} className="am--modalform" onFinish={addToListing}>
+          <div className="" id="sign-in">
             <Title
               title="Bidding Mela"
               subtitle="Place Your Bid And Try Your LUCK!!"
             />
-            {auctionListing && `Auction id: ${auctionListing?._id}`}
-            <br />
-            {listing && `Listing id: ${listing?._id}`}
+            {console.log(listing)}
+            <div className="am--listingDetails">
+              <div>
+                <p>{auctionListing && `Auction id:${auctionListing?._id}`}</p>
+                <p>{listing && `Listing id: ${listing?._id}`}</p>
+                <p>{listing && `Listing Name: ${listing?.title}`}</p>
+              </div>
+
+              <div>
+                {listing?.images?.length > 0 ? (
+                  <img
+                    width={70}
+                    src={
+                      (listing.images[0]?.startsWith &&
+                      listing.images[0].startsWith('card')
+                        ? s3baseURL
+                        : baseUrl) + `/${listing.images[0]}`
+                    }
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: 50,
+                      height: 75,
+                      background: '#ccc',
+                    }}></div>
+                )}
+              </div>
+            </div>
+
             <div className="form-group dark">
               <Form.Item
                 name="startingBid"
@@ -104,16 +134,29 @@ const NewAuctionModal = ({
                   },
                 ]}>
                 <Input
+                  style={{ height: '32px' }}
                   type="number"
                   prefix="$"
                   placeholder="Auction starting price"
                 />
               </Form.Item>
-              <Form.Item name="bidStart" label="Bid Start" {...config}>
-                <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" />
+              <Form.Item
+                name="bidStart"
+                label="Bid Start"
+                className="am--fullwidth"
+                {...config}>
+                <DatePicker
+                  className="am--fullwidth"
+                  showTime
+                  format="YYYY-MM-DD HH:mm:ss"
+                />
               </Form.Item>
               <Form.Item name="bidEnd" label="Bid End" {...config}>
-                <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" />
+                <DatePicker
+                  className="am--fullwidth"
+                  showTime
+                  format="YYYY-MM-DD HH:mm:ss"
+                />
               </Form.Item>
             </div>
             <div className="form-group submit">

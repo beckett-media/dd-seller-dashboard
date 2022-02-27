@@ -1,0 +1,16 @@
+.am--modalform {
+  padding: 20px;
+
+  .am--listingDetails {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .am--fullwidth {
+    width: 100%;
+  }
+}
