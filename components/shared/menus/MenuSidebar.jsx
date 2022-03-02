@@ -42,6 +42,11 @@ const MenuSidebar = () => {
       icon: <ProfileOutlined style={{ fontSize: 20 }} />,
     },
     {
+      text: 'Auction Orders',
+      url: '/auction-orders',
+      icon: <ProfileOutlined style={{ fontSize: 20 }} />,
+    },
+    {
       text: 'Snapscore Orders',
       url: '/snapscore-orders',
       icon: <ProfileOutlined style={{ fontSize: 20 }} />,
