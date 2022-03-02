@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import DropdownAuctionAction from '~/components/elements/basic/DropdownAuctionAction';
-import { Table } from 'antd';
-import { handleDeleteAuctionRequest } from '~/store/auction-listing/action';
-import { CodeSandboxOutlined } from '@ant-design/icons';
-import { baseUrl, s3baseURL } from '~/repositories/Repository';
-import NewAuctionModal from '~/components/newAuctionModal';
+import { Table, Tag } from 'antd';
 import moment from 'moment';
-import { Tag } from 'antd';
 import {
   CheckCircleOutlined,
   SyncOutlined,
   ClockCircleOutlined,
+  CodeSandboxOutlined,
 } from '@ant-design/icons';
+
+import DropdownAuctionAction from '~/components/elements/basic/DropdownAuctionAction';
+import { handleDeleteAuctionRequest } from '~/store/auction-listing/action';
+import { baseUrl, s3baseURL } from '~/repositories/Repository';
+import NewAuctionModal from '~/components/newAuctionModal';
 
 const TableAuctionListing = ({ list = [] }) => {
   const tableData = list;
