@@ -14,7 +14,7 @@ export default function reducer(state = initState, action) {
     case actionTypes.GET_AUCTION_INVOICES_SUCCESS:
       return {
         ...state,
-        orders: action.payload.auctionOrders,
+        auctionOrders: action.payload.auctionOrders,
       };
 
     default:

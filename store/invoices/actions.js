@@ -9,7 +9,7 @@ export function getAuctionInvoicesRequest() {
 export function getAuctionInvoicesSuccess(auctionOrders) {
   return {
     type: actionTypes.GET_AUCTION_INVOICES_SUCCESS,
-    payload: auctionOrders,
+    payload: { auctionOrders },
   };
 }
 

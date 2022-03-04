@@ -37,7 +37,7 @@ const TableAuctionListing = ({ list = [] }) => {
     else return 'completed';
   };
 
-  const renderStatus = (bidStart, bidEnd) => {
+  const renderStatus = (bidStart, bidEnd, orderId) => {
     const status = checkStatus(bidStart, bidEnd);
     switch (status) {
       case 'active':
@@ -54,9 +54,14 @@ const TableAuctionListing = ({ list = [] }) => {
         );
       case 'completed':
         return (
-          <Tag icon={<CheckCircleOutlined />} color="success">
-            completed
-          </Tag>
+          <>
+            <small className="text-secondary">
+              {orderId ? 'Buyer Paid ' : 'Waiting for payment'}
+            </small>
+            <Tag icon={<CheckCircleOutlined />} color="success">
+              completed
+            </Tag>
+          </>
         );
     }
   };
@@ -188,7 +193,9 @@ const TableAuctionListing = ({ list = [] }) => {
       rowKey: 'menu',
       dataIndex: 'menu',
       key: 'menu',
-      render: (_text, item) => renderStatus(item.bidStart, item.bidEnd),
+      render: (_text, item) => {
+        return <>{renderStatus(item.bidStart, item.bidEnd, item.orderId)}</>;
+      },
     },
   ];
   return (

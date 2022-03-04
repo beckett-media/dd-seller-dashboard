@@ -22,7 +22,7 @@ function* getInvoices() {
 }
 function* getAuctionInvoices() {
   try {
-    const { data: { data = {} } = {} }= yield call(
+    const { data: { data = {} } = {} } = yield call(
       InvoicesRepository.getAuctionInvoices
     );
 
