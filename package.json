@@ -24,7 +24,7 @@
 		"history": "^4.10.1",
 		"input-masked-react": "^0.4.8",
 		"moment": "^2.24.0",
-		"next": "^10.0.3",
+		"next": "^10.0.6",
 		"next-compose-plugins": "^2.2.1",
 		"next-images": "^1.6.2",
 		"next-redux-saga": "^4.1.2",
