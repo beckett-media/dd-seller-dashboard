@@ -7,6 +7,7 @@ import {
   ClockCircleOutlined,
   CodeSandboxOutlined,
 } from '@ant-design/icons';
+import CountDown from '~/components/shared/react-countdown/count-down';
 
 import DropdownAuctionAction from '~/components/elements/basic/DropdownAuctionAction';
 import { handleDeleteAuctionRequest } from '~/store/auction-listing/action';
@@ -17,7 +18,6 @@ const TableAuctionListing = ({ list = [] }) => {
   const tableData = list;
   const [auctionListing, setAuctionListing] = useState(null);
   const [newAuctionModalVisible, setNewAuctionModalVisible] = useState(false);
-
   const handleNewAuctionModal = (value) => {
     setNewAuctionModalVisible(value);
   };
@@ -194,7 +194,11 @@ const TableAuctionListing = ({ list = [] }) => {
       dataIndex: 'menu',
       key: 'menu',
       render: (_text, item) => {
-        return <>{renderStatus(item.bidStart, item.bidEnd, item.orderId)}</>;
+        return (
+          <>
+            <CountDown bidStart={item.bidStart} bidEnd={item.bidEnd} />
+          </>
+        );
       },
     },
   ];
