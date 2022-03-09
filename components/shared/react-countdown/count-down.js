@@ -12,14 +12,10 @@ import {
 import { bidStarted, getDifferenceInDays } from '~/utilities/time';
 
 const CountDown = ({ bidStart, bidEnd }) => {
-  const [bidActive, setBidActive] = useState(false);
+  const [isBidActive, setIsBidActive] = useState(false);
 
   useEffect(() => {
-    if (bidStarted(bidStart, bidEnd)) {
-      setBidActive(true);
-    } else {
-      setBidActive(false);
-    }
+    bidStarted(bidStart, bidEnd) ? setIsBidActive(true) : setIsBidActive(false);
   }, []);
 
   const beforeStartRenderer = ({ hours, minutes, seconds, completed }) => {
@@ -55,11 +51,9 @@ const CountDown = ({ bidStart, bidEnd }) => {
   const bidEndingRenderer = ({ hours, minutes, seconds, completed }) => {
     if (completed) {
       return (
-        <>
-          <Tag icon={<CheckCircleOutlined />} color="success">
-            Auction Closed
-          </Tag>
-        </>
+        <Tag icon={<CheckCircleOutlined />} color="success">
+          Auction Closed
+        </Tag>
       );
     }
     return (
@@ -98,14 +92,14 @@ const CountDown = ({ bidStart, bidEnd }) => {
         justifyContent: 'center',
         color: '#7A8088',
       }}>
-      {bidActive && <Countdown date={bidEnd} renderer={bidEndingRenderer} />}
+      {isBidActive && <Countdown date={bidEnd} renderer={bidEndingRenderer} />}
 
-      {!bidActive && (
+      {!isBidActive && (
         <Countdown
           date={bidStart}
           renderer={beforeStartRenderer}
           onComplete={() => {
-            setBidActive(true);
+            setIsBidActive(true);
           }}
         />
       )}

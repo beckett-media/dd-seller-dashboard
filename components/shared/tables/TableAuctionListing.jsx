@@ -113,13 +113,11 @@ const TableAuctionListing = ({ list = [] }) => {
         } = item;
 
         return (
-          <>
-            <p className="ps-item-categories m-0">
-              {item.listing.playerNames.map((tag) => (
-                <a key={tag}>{tag}</a>
-              ))}
-            </p>
-          </>
+          <p className="ps-item-categories m-0">
+            {item.listing.playerNames.map((tag) => (
+              <a key={tag}>{tag}</a>
+            ))}
+          </p>
         );
       },
     },
@@ -194,11 +192,7 @@ const TableAuctionListing = ({ list = [] }) => {
       dataIndex: 'menu',
       key: 'menu',
       render: (_text, item) => {
-        return (
-          <>
-            <CountDown bidStart={item.bidStart} bidEnd={item.bidEnd} />
-          </>
-        );
+        return <CountDown bidStart={item.bidStart} bidEnd={item.bidEnd} />;
       },
     },
   ];
