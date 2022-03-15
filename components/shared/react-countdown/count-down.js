@@ -5,8 +5,6 @@ import { Tag } from 'antd';
 import {
   CheckCircleOutlined,
   SyncOutlined,
-  ClockCircleOutlined,
-  CheckCircleTwoTone,
   ClockCircleTwoTone,
 } from '@ant-design/icons';
 import { bidStarted, getDifferenceInDays } from '~/utilities/time';
