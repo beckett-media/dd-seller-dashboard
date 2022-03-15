@@ -8,19 +8,19 @@ const routes = {
 };
 
 class StoreRespository {
-  async storeList({ page = 1, perPage = 10 }, isAdmin) {
+  async storeList({ page = 1, perPage = 10 }) {
     try {
-      const url = `${baseUrl}${routes.store}/${isAdmin?"get-stores/admin/":""}${perPage}/${page}`;
+      const url = `${baseUrl}${routes.store}/${perPage}/${page}`;
       const request = await Repository.get(url);
       return request.data;
     } catch (error) {
       throw getError(error);
     }
   }
-  async createStore(store, isAdmin) {
+  async createStore(store) {
     try {
       const request = await Repository.post(
-        `${baseUrl}${routes.store}${isAdmin?"/admin/create":"/create"}`,
+        `${baseUrl}${routes.store}/create`,
         store
       );
       return request.data;

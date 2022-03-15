@@ -7,6 +7,7 @@ import StoreProductSaga from "./store-product/saga";
 import StoreSaga from "./store/saga";
 import CommonSaga from "./common/saga";
 import OrderSaga from "./invoices/saga";
+import AuctionListingSaga from "./auction-listing/saga";
 
 export default function* rootSaga() {
   yield all([
@@ -17,6 +18,7 @@ export default function* rootSaga() {
     StoreSaga(),
     CommonSaga(),
     OrderSaga(),
-    StoreProductSaga()
+    StoreProductSaga(),
+    AuctionListingSaga(),
   ]);
 }
