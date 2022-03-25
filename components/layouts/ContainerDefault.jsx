@@ -4,7 +4,6 @@ import FooterCopyright from '~/components/shared/footers/FooterCopyright';
 import MenuSidebar from '~/components/shared/menus/MenuSidebar';
 import WidgetUserWelcome from '~/components/shared/widgets/WidgetUserWelcome';
 import { Header } from 'antd/lib/layout/layout';
-import LogoWhite from '../../public/img/logo_white.png';
 import { Dropdown, Menu, Row } from 'antd';
 import {
   PoweroffOutlined,
@@ -13,8 +12,6 @@ import {
   UserOutlined,
   ShoppingOutlined,
 } from '@ant-design/icons';
-import CircleBg from '../../public/img/circle_bg.png';
-import PixelBg from '../../public/img/pixel_bg.png';
 import { useDispatch } from 'react-redux';
 import { logOut } from '~/store/auth/action';
 import { appName, marketplaceURL } from '~/repositories/Repository';
@@ -113,7 +110,7 @@ const ContainerDefault = ({ children, title }) => {
       <Header style={{ position: 'fixed', zIndex: 1000, width: '100%' }}>
         <Row justify="space-between" align="middle">
           <div className="logo">
-            <img style={{ maxWidth: 150 }} src={LogoWhite} />
+            <img style={{ maxWidth: 150 }} src=" /img/logo_white.png" />
           </div>
           <div style={{ display: 'inherit' }}>
             <Dropdown overlay={menu} placement="bottomLeft">
@@ -164,7 +161,7 @@ const ContainerDefault = ({ children, title }) => {
               right: 20,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src={PixelBg} />
+            <img style={{ width: '100%' }} src="/img/pixel_bg.png" />
           </div>
           <div
             style={{
@@ -174,7 +171,7 @@ const ContainerDefault = ({ children, title }) => {
               right: -100,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src={CircleBg} />
+            <img style={{ width: '100%' }} src="/img/circle_bg.png" />
           </div>
           <div style={{ position: 'relative', zIndex: 2 }}>{children}</div>
         </div>

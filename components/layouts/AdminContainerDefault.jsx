@@ -1,48 +1,45 @@
-import React from "react";
-import Head from "next/head";
-import FooterCopyright from "~/components/shared/footers/FooterCopyright";
-import MenuSidebar from "~/components/shared/menus/MenuSidebar";
-import WidgetUserWelcome from "~/components/shared/widgets/WidgetUserWelcome";
-import { Header } from "antd/lib/layout/layout";
-import LogoWhite from "../../public/img/logo_white.png";
-import { Dropdown, Menu, Row } from "antd";
+import React from 'react';
+import Head from 'next/head';
+import FooterCopyright from '~/components/shared/footers/FooterCopyright';
+import MenuSidebar from '~/components/shared/menus/MenuSidebar';
+import WidgetUserWelcome from '~/components/shared/widgets/WidgetUserWelcome';
+import { Header } from 'antd/lib/layout/layout';
+import { Dropdown, Menu, Row } from 'antd';
 import {
   PoweroffOutlined,
   CodeSandboxOutlined,
   ProfileOutlined,
   UserOutlined,
   ShoppingOutlined,
-} from "@ant-design/icons";
-import CircleBg from "../../public/img/circle_bg.png";
-import PixelBg from "../../public/img/pixel_bg.png";
-import { useDispatch } from "react-redux";
-import { logOut } from "~/store/auth/action";
-import { appName, marketplaceURL } from "~/repositories/Repository";
-import SimpleCrypto from "simple-crypto-js";
-var simpleCrypto = new SimpleCrypto("myTotalySecretKey");
+} from '@ant-design/icons';
+import { useDispatch } from 'react-redux';
+import { logOut } from '~/store/auth/action';
+import { appName, marketplaceURL } from '~/repositories/Repository';
+import SimpleCrypto from 'simple-crypto-js';
+var simpleCrypto = new SimpleCrypto('myTotalySecretKey');
 
 const AdminContainerDefault = ({ children, title }) => {
   let titleView;
   if (title !== undefined) {
-    titleView = process.env.title + " | " + title;
+    titleView = process.env.title + ' | ' + title;
   } else {
-    titleView = process.env.title + " | " + process.env.titleDescription;
+    titleView = process.env.title + ' | ' + process.env.titleDescription;
   }
   const dispatch = useDispatch();
 
   const menuItems = [
     {
-      text: "Unclaimed Stores",
-      url: "/admin/unclaimed-stores",
+      text: 'Unclaimed Stores',
+      url: '/admin/unclaimed-stores',
       icon: <CodeSandboxOutlined style={{ fontSize: 20 }} />,
     },
     {
-      text: "Profile",
-      url: "/profile",
+      text: 'Profile',
+      url: '/profile',
       icon: <UserOutlined style={{ fontSize: 20 }} />,
     },
     {
-      text: "Logout",
+      text: 'Logout',
       action: (e) => {
         e.preventDefault();
         dispatch(logOut());
@@ -53,7 +50,7 @@ const AdminContainerDefault = ({ children, title }) => {
 
   const menu = (
     <Menu className="dark-menu">
-      <div style={{ padding: "10px 20px" }}>
+      <div style={{ padding: '10px 20px' }}>
         <WidgetUserWelcome dark={true} />
       </div>
       <hr color="#fff" style={{ opacity: 0.5 }} />
@@ -74,28 +71,27 @@ const AdminContainerDefault = ({ children, title }) => {
       <Head>
         <title>{titleView}</title>
       </Head>
-      <Header style={{ position: "fixed", zIndex: 1000, width: "100%" }}>
+      <Header style={{ position: 'fixed', zIndex: 1000, width: '100%' }}>
         <Row justify="space-between" align="middle">
           <div className="logo">
-            <img style={{ maxWidth: 150 }} src={LogoWhite} />
+            <img style={{ maxWidth: 150 }} src=" /img/logo_white.png" />
           </div>
-          <div style={{ display: "inherit" }}>
+          <div style={{ display: 'inherit' }}>
             <Dropdown overlay={menu} placement="bottomLeft">
               <i
                 style={{
-                  border: "2px #fff solid",
-                  display: "inline-block",
+                  border: '2px #fff solid',
+                  display: 'inline-block',
                   width: 40,
                   height: 40,
                   borderRadius: 50,
-                  textAlign: "center",
-                }}
-              >
+                  textAlign: 'center',
+                }}>
                 <UserOutlined
                   style={{
-                    color: "#fff",
+                    color: '#fff',
                     fontSize: 30,
-                    display: "block",
+                    display: 'block',
                     marginTop: 5,
                   }}
                 />
@@ -124,26 +120,24 @@ const AdminContainerDefault = ({ children, title }) => {
           <div
             style={{
               maxWidth: 80,
-              position: "absolute",
+              position: 'absolute',
               top: 50,
               right: 20,
               zIndex: 1,
-            }}
-          >
-            <img style={{ width: "100%" }} src={PixelBg} />
+            }}>
+            <img style={{ width: '100%' }} src=" /img/pixel_bg.png" />
           </div>
           <div
             style={{
               maxWidth: 800,
-              position: "absolute",
+              position: 'absolute',
               bottom: -450,
               right: -100,
               zIndex: 1,
-            }}
-          >
-            <img style={{ width: "100%" }} src={CircleBg} />
+            }}>
+            <img style={{ width: '100%' }} src=" /img/circle_bg.png" />
           </div>
-          <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
+          <div style={{ position: 'relative', zIndex: 2 }}>{children}</div>
         </div>
       </main>
     </div>

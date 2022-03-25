@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import Pagination from "~/components/elements/basic/Pagination";
-import TableProjectItems from "~/components/shared/tables/TableProjectItems";
-import { Select } from "antd";
+import React, { useEffect, useState } from 'react';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import Pagination from '~/components/elements/basic/Pagination';
+import TableProjectItems from '~/components/shared/tables/TableProjectItems';
+import { Select } from 'antd';
 
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import { getProductListings } from "~/store/product/action";
-import { getPublicGradedAndProductsListings } from "~/store/common/action";
-import { getCurrentProductList } from "~/store/product/selectors";
-import Authenticated from "~/repositories/AuthHoc";
-import { getUserStripeId } from "~/store/auth/selectors";
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import { connect, useDispatch } from 'react-redux';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { getProductListings } from '~/store/product/action';
+import { getPublicGradedAndProductsListings } from '~/store/common/action';
+import { getCurrentProductList } from '~/store/product/selectors';
+import Authenticated from '~/repositories/AuthHoc';
+import { getUserStripeId } from '~/store/auth/selectors';
 
-import { useRouter } from "next/router";
-import StripeConnect from "~/components/partials/account/StripeConnect";
+import { useRouter } from 'next/router';
+import StripeConnect from '~/components/partials/account/StripeConnect';
 
 const ProductPage = (props) => {
   const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
@@ -35,7 +35,7 @@ const ProductPage = (props) => {
   const newProduct = (event) => {
     event.preventDefault();
     if (!stripeId) toggleModalValue();
-    else router.push("/products/create-product");
+    else router.push('/products/create-product');
   };
 
   return (
