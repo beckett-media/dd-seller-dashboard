@@ -1,6 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Modal, notification, DatePicker, Checkbox, Button } from 'antd';
+import {
+  Modal,
+  notification,
+  DatePicker,
+  Checkbox,
+  Button,
+  Switch,
+} from 'antd';
 import { Form, Input } from 'antd';
 import Title from '~/components/elements/basic/Title';
 import { getAuctionProductListings } from '~/store/auction-listing/action';
@@ -8,7 +15,7 @@ import AuctionListingRespository from '~/repositories/AuctionListingRespository'
 import Router from 'next/router';
 import { baseUrl, s3baseURL } from '~/repositories/Repository';
 import moment from 'moment';
-import { CloseOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 
 const config = {
   rules: [{ required: true, message: 'Please select time!' }],
@@ -24,6 +31,7 @@ const NewAuctionModal = ({
 }) => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();
+  const [disableBidStart, setDisableBidStart] = useState(false);
 
   const handleCancel = () => {
     if (isEdit) {
@@ -35,6 +43,11 @@ const NewAuctionModal = ({
 
   const addToListing = async (values) => {
     let resp;
+
+    if (!values.hasOwnProperty(startNow)) {
+      values.startNow = false;
+      alert(JSON.stringify(values));
+    }
     try {
       if (isEdit) {
         resp = await AuctionListingRespository.editAuctionList(
@@ -71,7 +84,11 @@ const NewAuctionModal = ({
     if (auctionListing) {
       const values = {
         startingBid: auctionListing.startingBid,
-        bidStart: moment(auctionListing.bidStart),
+        bidStart:
+          auctionListing?.startNow === false
+            ? moment(auctionListing?.bidStart)
+            : null,
+        startNow: auctionListing?.startNow || false,
         bidEnd: moment(auctionListing.bidEnd),
       };
       form.setFieldsValue(values);
@@ -141,12 +158,36 @@ const NewAuctionModal = ({
                 />
               </Form.Item>
               <Form.Item
+                name="startNow"
+                label="Start Now"
+                rules={[
+                  {
+                    required: disableBidStart,
+                    message: 'Please select start now or add starting date',
+                  },
+                ]}>
+                <Switch
+                  className="am-startnow--button"
+                  checkedChildren={<CheckOutlined />}
+                  unCheckedChildren={<CloseOutlined />}
+                  onChange={() => {
+                    setDisableBidStart(!disableBidStart);
+                  }}
+                />
+              </Form.Item>
+              <Form.Item
                 name="bidStart"
                 label="Bid Start"
                 className="am--fullwidth"
-                {...config}>
+                rules={[
+                  {
+                    required: !disableBidStart,
+                    message: 'Please select time!',
+                  },
+                ]}>
                 <DatePicker
                   className="am--fullwidth"
+                  disabled={disableBidStart}
                   showTime
                   format="YYYY-MM-DD HH:mm:ss"
                 />
