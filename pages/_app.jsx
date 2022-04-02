@@ -6,6 +6,7 @@ import 'antd/dist/antd.min.css';
 import { useRouter } from 'next/router';
 import CrossOriginLogin from '~/components/shared/CrossOriginLogin';
 import Head from 'next/head';
+import ErrorBoundary from '../ErrorBoundry';
 
 function App({ Component, pageProps }) {
   const router = useRouter();
@@ -39,8 +40,10 @@ function App({ Component, pageProps }) {
         <title>Due Dilly | Seller Dashboard</title>
       </Head>
       <>
-        {getLayout(<Component {...pageProps} />)}
-        <CrossOriginLogin />
+        <ErrorBoundary>
+          {getLayout(<Component {...pageProps} />)}
+          <CrossOriginLogin />
+        </ErrorBoundary>
       </>
     </>
   );
