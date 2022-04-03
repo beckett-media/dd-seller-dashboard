@@ -1,16 +1,7 @@
 import React from 'react';
 import StoreDefault from '~/components/elements/stores/StoreDefault';
-import { CodeSandboxOutlined } from '@ant-design/icons';
 
 const TableStoreItems = ({ list = [] }) => {
-  let locale = {
-    emptyText: (
-      <div>
-        <CodeSandboxOutlined style={{ fontSize: 50, marginBottom: 20 }} />{' '}
-        <p>NOTHING TO SHOW HERE</p>
-      </div>
-    ),
-  };
   let storesItemsView;
 
   if (list) {

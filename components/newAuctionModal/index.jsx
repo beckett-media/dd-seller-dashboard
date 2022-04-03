@@ -1,21 +1,13 @@
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { DatePicker, Form, Input, Modal, notification, Switch } from 'antd';
+import moment from 'moment';
+import Router from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import {
-  Modal,
-  notification,
-  DatePicker,
-  Checkbox,
-  Button,
-  Switch,
-} from 'antd';
-import { Form, Input } from 'antd';
 import Title from '~/components/elements/basic/Title';
-import { getAuctionProductListings } from '~/store/auction-listing/action';
 import AuctionListingRespository from '~/repositories/AuctionListingRespository';
-import Router from 'next/router';
 import { baseUrl, s3baseURL } from '~/repositories/Repository';
-import moment from 'moment';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { getAuctionProductListings } from '~/store/auction-listing/action';
 
 const config = {
   rules: [{ required: true, message: 'Please select time!' }],
@@ -93,7 +85,7 @@ const NewAuctionModal = ({
       };
       form.setFieldsValue(values);
     }
-  }, [auctionListing]);
+  }, [auctionListing, form]);
 
   return (
     <Modal
@@ -122,6 +114,7 @@ const NewAuctionModal = ({
                 {listing?.images?.length > 0 ? (
                   <img
                     width={70}
+                    alt="card"
                     src={
                       (listing.images[0]?.startsWith &&
                       listing.images[0].startsWith('card')

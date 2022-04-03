@@ -1,9 +1,9 @@
-import { useDispatch } from "react-redux";
-import React, { useEffect } from "react";
-import { login } from "~/store/auth/action";
-import { useRouter } from "next/router";
-import SimpleCrypto from "simple-crypto-js";
-var simpleCrypto = new SimpleCrypto("myTotalySecretKey");
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import SimpleCrypto from 'simple-crypto-js';
+import { login } from '~/store/auth/action';
+var simpleCrypto = new SimpleCrypto('myTotalySecretKey');
 
 const CrossOriginLogin = () => {
   const dispatch = useDispatch();
@@ -15,7 +15,7 @@ const CrossOriginLogin = () => {
       dispatch(login({ tokens }));
       router.replace(router.asPath, undefined, { shallow: true });
     }
-  }, [auth]);
+  }, [auth, dispatch, router]);
 
   return null;
 };

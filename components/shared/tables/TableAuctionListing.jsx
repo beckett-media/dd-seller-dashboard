@@ -1,18 +1,12 @@
-import React, { useState } from 'react';
-import { Table, Tag } from 'antd';
+import { CodeSandboxOutlined } from '@ant-design/icons';
+import { Table } from 'antd';
 import moment from 'moment';
-import {
-  CheckCircleOutlined,
-  SyncOutlined,
-  ClockCircleOutlined,
-  CodeSandboxOutlined,
-} from '@ant-design/icons';
-import CountDown from '~/components/shared/react-countdown/count-down';
-
+import React, { useState } from 'react';
 import DropdownAuctionAction from '~/components/elements/basic/DropdownAuctionAction';
-import { handleDeleteAuctionRequest } from '~/store/auction-listing/action';
-import { baseUrl, s3baseURL } from '~/repositories/Repository';
 import NewAuctionModal from '~/components/newAuctionModal';
+import CountDown from '~/components/shared/react-countdown/count-down';
+import { baseUrl, s3baseURL } from '~/repositories/Repository';
+import { handleDeleteAuctionRequest } from '~/store/auction-listing/action';
 
 const TableAuctionListing = ({ list = [] }) => {
   const tableData = list;
@@ -29,41 +23,6 @@ const TableAuctionListing = ({ list = [] }) => {
         <p>NOTHING TO SHOW HERE</p>
       </div>
     ),
-  };
-
-  const checkStatus = (bidStart, bidEnd) => {
-    if (moment().isBefore(bidStart)) return 'pending';
-    else if (moment().isBetween(bidStart, bidEnd)) return 'active';
-    else return 'completed';
-  };
-
-  const renderStatus = (bidStart, bidEnd, orderId) => {
-    const status = checkStatus(bidStart, bidEnd);
-    switch (status) {
-      case 'active':
-        return (
-          <Tag icon={<SyncOutlined spin />} color="processing">
-            Active
-          </Tag>
-        );
-      case 'pending':
-        return (
-          <Tag icon={<ClockCircleOutlined />} color="default">
-            pending
-          </Tag>
-        );
-      case 'completed':
-        return (
-          <>
-            <small className="text-secondary">
-              {orderId ? 'Buyer Paid ' : 'Waiting for payment'}
-            </small>
-            <Tag icon={<CheckCircleOutlined />} color="success">
-              completed
-            </Tag>
-          </>
-        );
-    }
   };
 
   const tableColumn = [
@@ -84,6 +43,7 @@ const TableAuctionListing = ({ list = [] }) => {
                   ? s3baseURL
                   : baseUrl) + `/${item.listing.images[0]}`
               }
+              alt="img"
             />
           ) : (
             <div style={{ width: 50, height: 75, background: '#ccc' }}></div>
@@ -98,20 +58,6 @@ const TableAuctionListing = ({ list = [] }) => {
       dataIndex: 'PlayerNames',
       key: 'PlayerNames',
       render: (_text, item) => {
-        let {
-          grade,
-          card,
-          createdAt,
-          updatedAt,
-          __v,
-          id,
-          availableQuantity,
-          product,
-          status,
-          user,
-          ..._rest
-        } = item;
-
         return (
           <p className="ps-item-categories m-0">
             {item.listing.playerNames.map((tag) => (

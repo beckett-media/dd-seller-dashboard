@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { Table, Menu } from 'antd';
-import DropdownAction from '~/components/elements/basic/DropdownAction';
 import { CodeSandboxOutlined } from '@ant-design/icons';
+import { Table } from 'antd';
+import React from 'react';
 const dayjs = require('dayjs');
 
 const TableOrdersItems = (props) => {
   const { orders = [] } = props;
-  const [scrollWidth, setScrollWidth] = useState(0);
 
   let locale = {
     emptyText: (
@@ -26,7 +23,7 @@ const TableOrdersItems = (props) => {
       width: '20%',
       rowKey: 'title',
       key: 'title',
-      render: (text, record) => {
+      render: (record) => {
         let productTitle = '';
 
         record.items.forEach(({ title, quantity }) => {
@@ -49,7 +46,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'Price',
       key: 'Price',
       width: '120px',
-      render: (text, record) => (
+      render: (record) => (
         <strong>{record?.price ? `$ ${record?.price}` : ''}</strong>
       ),
     },
@@ -59,7 +56,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateBuyer',
       key: 'dateBuyer',
       // width: "120px",
-      render: (text, record) => {
+      render: (record) => {
         return `${record?.buyer?.fullName || 'guest'}`;
       },
     },
@@ -69,7 +66,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateAddress',
       key: 'dateAddress',
       // width: "120px",
-      render: (text, record) => {
+      render: (record) => {
         return `${record?.buyer?.email || 'guest'}`;
       },
     },
@@ -79,7 +76,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateCreate',
       key: 'dateCreate',
       width: '120px',
-      render: (text, record) => dayjs(record.createdAt).format('MM-DD-YYYY'),
+      render: (record) => dayjs(record.createdAt).format('MM-DD-YYYY'),
     },
 
     {
@@ -88,7 +85,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'status',
       rowKey: 'status',
       width: '150px',
-      render: (text, record) => {
+      render: (record) => {
         let fullfillmentView;
         switch (record.status) {
           case 'pending':

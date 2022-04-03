@@ -1,6 +1,6 @@
-import React from "react";
-import { message, Upload, Modal } from "antd";
-import { baseUrl } from "~/repositories/Repository";
+import { Modal, Upload } from 'antd';
+import React from 'react';
+import { baseUrl } from '~/repositories/Repository';
 export function getBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -13,8 +13,8 @@ export function getBase64(file) {
 class PicturesWallStore extends React.Component {
   state = {
     previewVisible: false,
-    previewImage: "",
-    previewTitle: "",
+    previewImage: '',
+    previewTitle: '',
     fileList: [],
   };
 
@@ -28,13 +28,14 @@ class PicturesWallStore extends React.Component {
     this.setState({
       previewImage: file.url || file.preview,
       previewVisible: true,
-      previewTitle: file.name || file.url.substring(file.url.lastIndexOf("/") + 1),
+      previewTitle:
+        file.name || file.url.substring(file.url.lastIndexOf('/') + 1),
     });
   };
 
-  photoUpload = ({ file, onSuccess }) => {
+  photoUpload = ({ onSuccess }) => {
     setTimeout(() => {
-      onSuccess("ok");
+      onSuccess('ok');
     }, 0);
   };
 
@@ -51,22 +52,41 @@ class PicturesWallStore extends React.Component {
     }
   };
   render() {
-    const currentImages = (this.props.value || []).map((i) => ({ uid: i, name: "image.png", status: "done", url: `${baseUrl}/${i}` }));
+    const currentImages = (this.props.value || []).map((i) => ({
+      uid: i,
+      name: 'image.png',
+      status: 'done',
+      url: `${baseUrl}/${i}`,
+    }));
 
     const { previewVisible, previewImage, fileList, previewTitle } = this.state;
     const uploadButton = (
       <div>
-        <i class="fa fa-plus"></i>
+        <i className="fa fa-plus"></i>
         <div style={{ marginTop: 8 }}>Upload</div>
       </div>
     );
     return (
       <>
-        <Upload customRequest={this.photoUpload} multiple={false} maxCount={1} onRemove={this.handleFileRemove} accept="image/png,image/jpeg" response={false} listType="picture-card" fileList={fileList.length ? fileList : currentImages} onPreview={this.handlePreview} onChange={this.handleChange}>
+        <Upload
+          customRequest={this.photoUpload}
+          multiple={false}
+          maxCount={1}
+          onRemove={this.handleFileRemove}
+          accept="image/png,image/jpeg"
+          response={false}
+          listType="picture-card"
+          fileList={fileList.length ? fileList : currentImages}
+          onPreview={this.handlePreview}
+          onChange={this.handleChange}>
           {fileList.length >= 1 ? null : uploadButton}
         </Upload>
-        <Modal visible={previewVisible} title={previewTitle} footer={null} onCancel={this.handleCancel}>
-          <img alt="example" style={{ width: "100%" }} src={previewImage} />
+        <Modal
+          visible={previewVisible}
+          title={previewTitle}
+          footer={null}
+          onCancel={this.handleCancel}>
+          <img alt="example" style={{ width: '100%' }} src={previewImage} />
         </Modal>
       </>
     );

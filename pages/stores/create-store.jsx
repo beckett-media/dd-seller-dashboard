@@ -1,21 +1,19 @@
-import React, { useRef } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { Input, Form, Row, Select, Spin, Col } from "antd";
-import PicturesWallStore from "~/components/shared/upload/PicturesWallStore";
-import { createNewStore } from "~/store/store/action";
-import { getProductCreateLoading } from "~/store/store/selectors";
-import { useRouter } from "next/router";
-import AuthHoc from "~/repositories/AuthHoc";
-import { StripeConnectWrapper } from "~/components/partials/account/StripeConnect";
-
-const { Option } = Select;
+import React, { useRef } from 'react';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import { connect, useDispatch } from 'react-redux';
+import { Input, Form, Row, Spin, Col } from 'antd';
+import PicturesWallStore from '~/components/shared/upload/PicturesWallStore';
+import { createNewStore } from '~/store/store/action';
+import { getProductCreateLoading } from '~/store/store/selectors';
+import { useRouter } from 'next/router';
+import AuthHoc from '~/repositories/AuthHoc';
+import { StripeConnectWrapper } from '~/components/partials/account/StripeConnect';
 
 const CreateStorePage = (props) => {
   const checkRef = useRef();
 
-  const { query = {}, ...router } = useRouter();
+  const router = useRouter();
 
   const formRef = useRef();
 
@@ -41,9 +39,9 @@ const CreateStorePage = (props) => {
   };
 
   return (
-    <ContainerDefault title={"Create new store"}>
+    <ContainerDefault title={'Create new store'}>
       <HeaderDashboard
-        title={"Create Store"}
+        title={'Create Store'}
         description={`Due Dilly Create New Store`}
       />
       <section className="ps-new-item">
@@ -52,20 +50,19 @@ const CreateStorePage = (props) => {
           className="ps-form ps-form--new-product"
           onFinish={handleProductSubmit}
           scrollToFirstError={true}
-          layout="vertical"
-        >
+          layout="vertical">
           <div className="ps-form__content">
             <div className="row">
               <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
                 <figure className="ps-block--form-box">
                   <div className="ps-block__content">
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="_id" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
                     </div>
 
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="isPublic" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
@@ -78,15 +75,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please enter a store title/name.",
+                            message: 'Please enter a store title/name.',
                           },
                           {
                             max: 255,
                             message:
-                              "The title can be a maximum of 255 characters",
+                              'The title can be a maximum of 255 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           rows={1}
                           showCount={true}
@@ -106,10 +102,9 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please input your email!",
+                            message: 'Please input your email!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           className="form-control"
                           type="text"
@@ -125,15 +120,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please enter a number.",
+                            message: 'Please enter a number.',
                           },
                           {
                             max: 15,
                             message:
-                              "The phone can be a maximum of 15 characters",
+                              'The phone can be a maximum of 15 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           rows={1}
                           showCount={true}
@@ -153,15 +147,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please enter a store address.",
+                            message: 'Please enter a store address.',
                           },
                           {
                             max: 500,
                             message:
-                              "The address can be a maximum of 500 characters",
+                              'The address can be a maximum of 500 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           rows={1}
                           showCount={true}
@@ -181,15 +174,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your Description",
+                            message: 'Please input your Description',
                           },
                           {
                             max: 500,
                             message:
-                              "The description can be a maximum of 500 characters",
+                              'The description can be a maximum of 500 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           showCount={true}
                           maxLength={500}
@@ -214,10 +206,9 @@ const CreateStorePage = (props) => {
                           rules={[
                             {
                               required: false,
-                              message: "Add Images",
+                              message: 'Add Images',
                             },
-                          ]}
-                        >
+                          ]}>
                           <PicturesWallStore
                             handleProductImageDelete={handleProductImageDelete}
                           />
@@ -235,10 +226,9 @@ const CreateStorePage = (props) => {
                   <button
                     onClick={(event) => {
                       event.preventDefault();
-                      router.replace("/stores");
+                      router.replace('/stores');
                     }}
-                    className="ps-btn ps-btn--gray"
-                  >
+                    className="ps-btn ps-btn--gray">
                     Cancel
                   </button>
                 </div>
@@ -251,8 +241,7 @@ const CreateStorePage = (props) => {
                         <button
                           disabled={isLoading}
                           className="ps-btn success"
-                          onClick={onSavePublic}
-                        >
+                          onClick={onSavePublic}>
                           Publish
                         </button>
                       ) : (

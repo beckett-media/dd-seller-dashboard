@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { Table } from 'antd';
 import moment from 'moment';
 
@@ -53,12 +52,6 @@ const tableColumn = [
 ];
 
 const ModuleProductDetailDescription = ({ auctionDetails }) => {
-  const [auctions, setAuctions] = useState(null);
-
-  useEffect(() => {
-    setAuctions(auctionDetails);
-  }, [auctionDetails]);
-
   return (
     <div className="ps-product__desc">
       <Table columns={tableColumn} dataSource={auctionDetails.bids} />

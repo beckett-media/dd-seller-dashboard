@@ -1,22 +1,17 @@
-import React from 'react';
+import {
+  CodeSandboxOutlined,
+  PoweroffOutlined,
+  UserOutlined,
+} from '@ant-design/icons';
+import { Dropdown, Menu, Row } from 'antd';
+import { Header } from 'antd/lib/layout/layout';
 import Head from 'next/head';
+import React from 'react';
+import { useDispatch } from 'react-redux';
 import FooterCopyright from '~/components/shared/footers/FooterCopyright';
 import MenuSidebar from '~/components/shared/menus/MenuSidebar';
 import WidgetUserWelcome from '~/components/shared/widgets/WidgetUserWelcome';
-import { Header } from 'antd/lib/layout/layout';
-import { Dropdown, Menu, Row } from 'antd';
-import {
-  PoweroffOutlined,
-  CodeSandboxOutlined,
-  ProfileOutlined,
-  UserOutlined,
-  ShoppingOutlined,
-} from '@ant-design/icons';
-import { useDispatch } from 'react-redux';
 import { logOut } from '~/store/auth/action';
-import { appName, marketplaceURL } from '~/repositories/Repository';
-import SimpleCrypto from 'simple-crypto-js';
-var simpleCrypto = new SimpleCrypto('myTotalySecretKey');
 
 const AdminContainerDefault = ({ children, title }) => {
   let titleView;
@@ -74,7 +69,11 @@ const AdminContainerDefault = ({ children, title }) => {
       <Header style={{ position: 'fixed', zIndex: 1000, width: '100%' }}>
         <Row justify="space-between" align="middle">
           <div className="logo">
-            <img style={{ maxWidth: 150 }} src=" /img/logo_white.png" />
+            <img
+              style={{ maxWidth: 150 }}
+              alt="logo"
+              src=" /img/logo_white.png"
+            />
           </div>
           <div style={{ display: 'inherit' }}>
             <Dropdown overlay={menu} placement="bottomLeft">
@@ -125,7 +124,11 @@ const AdminContainerDefault = ({ children, title }) => {
               right: 20,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src=" /img/pixel_bg.png" />
+            <img
+              style={{ width: '100%' }}
+              src=" /img/pixel_bg.png"
+              alt="background picture"
+            />
           </div>
           <div
             style={{
@@ -135,7 +138,11 @@ const AdminContainerDefault = ({ children, title }) => {
               right: -100,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src=" /img/circle_bg.png" />
+            <img
+              style={{ width: '100%' }}
+              src=" /img/circle_bg.png"
+              alt="background"
+            />
           </div>
           <div style={{ position: 'relative', zIndex: 2 }}>{children}</div>
         </div>

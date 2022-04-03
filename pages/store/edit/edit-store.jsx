@@ -1,27 +1,25 @@
-import React, { useRef, useEffect } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import { toggleDrawerMenu } from "~/store/app/action";
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { Input, Form, Row, Select, Spin, Col } from "antd";
-import PicturesWallStore from "~/components/shared/upload/PicturesWallStore";
+import { Col, Form, Input, Row, Spin } from 'antd';
+import { useRouter } from 'next/router';
+import React, { useEffect, useRef } from 'react';
+import { connect, useDispatch } from 'react-redux';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import { StripeConnectWrapper } from '~/components/partials/account/StripeConnect';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import PicturesWallStore from '~/components/shared/upload/PicturesWallStore';
+import AuthHoc from '~/repositories/AuthHoc';
+import { toggleDrawerMenu } from '~/store/app/action';
 import {
-  handleStoreEdit,
   createNewStore,
+  handleStoreEdit,
   handleStoreImageDeleteRequest,
-} from "~/store/store/action";
-import { getSelectedStore } from "~/store/store/selectors";
-import { useRouter } from "next/router";
-import AuthHoc from "~/repositories/AuthHoc";
-import { StripeConnectWrapper } from "~/components/partials/account/StripeConnect";
-
-const { Option } = Select;
+} from '~/store/store/action';
+import { getSelectedStore } from '~/store/store/selectors';
 
 const CreateStorePage = (props) => {
   const checkRef = useRef();
   const { selectedStore } = props;
 
-  const { query = {}, ...router } = useRouter();
+  const router = useRouter();
 
   const formRef = useRef();
 
@@ -39,7 +37,7 @@ const CreateStorePage = (props) => {
     return () => {
       if (Boolean(selectedStore)) dispatch(handleStoreEdit(null));
     };
-  }, []);
+  }, [dispatch, selectedStore]);
 
   useEffect(() => {
     if (Boolean(selectedStore)) {
@@ -69,9 +67,9 @@ const CreateStorePage = (props) => {
   };
 
   return (
-    <ContainerDefault title={"Edit store"}>
+    <ContainerDefault title={'Edit store'}>
       <HeaderDashboard
-        title={"Edit Store"}
+        title={'Edit Store'}
         description={`Due Dilly Edit Store`}
       />
       <section className="ps-new-item">
@@ -80,20 +78,19 @@ const CreateStorePage = (props) => {
           className="ps-form ps-form--new-product"
           onFinish={handleProductSubmit}
           scrollToFirstError={true}
-          layout="vertical"
-        >
+          layout="vertical">
           <div className="ps-form__content">
             <div className="row">
               <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
                 <figure className="ps-block--form-box">
                   <div className="ps-block__content">
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="_id" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
                     </div>
 
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="isPublic" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
@@ -106,15 +103,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please enter a store title/name.",
+                            message: 'Please enter a store title/name.',
                           },
                           {
                             max: 255,
                             message:
-                              "The title can be a maximum of 255 characters",
+                              'The title can be a maximum of 255 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           rows={1}
                           showCount={true}
@@ -134,10 +130,9 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please input your email!",
+                            message: 'Please input your email!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           className="form-control"
                           type="text"
@@ -153,15 +148,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please enter a number.",
+                            message: 'Please enter a number.',
                           },
                           {
                             max: 15,
                             message:
-                              "The phone can be a maximum of 15 characters",
+                              'The phone can be a maximum of 15 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           rows={1}
                           showCount={true}
@@ -181,15 +175,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: false,
-                            message: "Please enter a store address.",
+                            message: 'Please enter a store address.',
                           },
                           {
                             max: 500,
                             message:
-                              "The address can be a maximum of 500 characters",
+                              'The address can be a maximum of 500 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           rows={1}
                           showCount={true}
@@ -209,15 +202,14 @@ const CreateStorePage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your Description",
+                            message: 'Please input your Description',
                           },
                           {
                             max: 500,
                             message:
-                              "The description can be a maximum of 500 characters",
+                              'The description can be a maximum of 500 characters',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.TextArea
                           showCount={true}
                           maxLength={500}
@@ -242,10 +234,9 @@ const CreateStorePage = (props) => {
                           rules={[
                             {
                               required: false,
-                              message: "Add Images",
+                              message: 'Add Images',
                             },
-                          ]}
-                        >
+                          ]}>
                           <PicturesWallStore
                             handleProductImageDelete={handleStoreImageDelete}
                           />
@@ -263,10 +254,9 @@ const CreateStorePage = (props) => {
                   <button
                     onClick={(event) => {
                       event.preventDefault();
-                      router.replace("/stores");
+                      router.replace('/stores');
                     }}
-                    className="ps-btn ps-btn--gray"
-                  >
+                    className="ps-btn ps-btn--gray">
                     Cancel
                   </button>
                 </div>
@@ -279,8 +269,7 @@ const CreateStorePage = (props) => {
                         <button
                           disabled={isLoading}
                           className="ps-btn success"
-                          onClick={onSavePublic}
-                        >
+                          onClick={onSavePublic}>
                           Publish
                         </button>
                       ) : (

@@ -1,12 +1,12 @@
-import React, { Component } from "react";
-import Link from "next/link";
+import React, { Component } from 'react';
+import Link from 'next/link';
 
-import { register } from "../../../store/auth/action";
-import { Col, Layout, Button, Form, Typography, Input, Row } from "antd";
-import { connect } from "react-redux";
-import Title from "~/components/elements/basic/Title";
-import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
-import { withRouter } from "next/router";
+import { register } from '../../../store/auth/action';
+import { Col, Layout, Button, Form, Typography, Input, Row } from 'antd';
+import { connect } from 'react-redux';
+import Title from '~/components/elements/basic/Title';
+import { EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { withRouter } from 'next/router';
 
 class Register extends Component {
   constructor(props) {
@@ -20,23 +20,21 @@ class Register extends Component {
     );
   };
 
-  onFinishFailed = (errorInfo) => {};
+  onFinishFailed = () => {};
 
   render() {
     // const router = useRouter()
     return (
       <React.Fragment>
-        <Layout style={{ height: "100vh", backgroundColor: "#fff" }}>
+        <Layout style={{ height: '100vh', backgroundColor: '#fff' }}>
           <Layout.Content>
             <Row
               justify="center"
               align="middle"
-              style={{ height: "100%", padding: 10 }}
-            >
+              style={{ height: '100%', padding: 10 }}>
               <Form
                 onFinish={this.onFinish}
-                onFinishFailed={this.onFinishFailed}
-              >
+                onFinishFailed={this.onFinishFailed}>
                 <Col align="middle" justify="center">
                   <Row gutter={[8, 8]} className="auth-container">
                     <Col xs={24} className="text-left my-5">
@@ -44,7 +42,7 @@ class Register extends Component {
                         <img
                           style={{ width: 150 }}
                           src="/img/logo.png"
-                          alt=""
+                          alt="logo"
                         />
                       </a>
                     </Col>
@@ -64,10 +62,9 @@ class Register extends Component {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your fullName!",
+                            message: 'Please input your fullName!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           className="form-control"
                           type="string"
@@ -83,10 +80,9 @@ class Register extends Component {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your email!",
+                            message: 'Please input your email!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input
                           className="form-control"
                           type="text"
@@ -102,10 +98,9 @@ class Register extends Component {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your password!",
+                            message: 'Please input your password!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <Input.Password
                           iconRender={(visible) =>
                             visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
@@ -124,7 +119,7 @@ class Register extends Component {
                     <Col xs={24}>
                       <Row align="middle" justify="center">
                         <Typography style={{ marginRight: 5 }}>
-                          Already have an account?{" "}
+                          Already have an account?{' '}
                         </Typography>
                         <Link href="/account/login">
                           <a>Sign In</a>
@@ -146,8 +141,7 @@ class Register extends Component {
           <Form
             className="ps-form--account"
             onFinish={this.onFinish}
-            onFinishFailed={this.onFinishFailed}
-          >
+            onFinishFailed={this.onFinishFailed}>
             <ul className="ps-tab-list">
               <li>
                 <Link href="/account/login">
@@ -169,10 +163,9 @@ class Register extends Component {
                     rules={[
                       {
                         required: true,
-                        message: "Please input your fullName!",
+                        message: 'Please input your fullName!',
                       },
-                    ]}
-                  >
+                    ]}>
                     <Input
                       className="form-control"
                       type="string"
@@ -186,10 +179,9 @@ class Register extends Component {
                     rules={[
                       {
                         required: true,
-                        message: "Please input your email!",
+                        message: 'Please input your email!',
                       },
-                    ]}
-                  >
+                    ]}>
                     <Input
                       className="form-control"
                       type="email"
@@ -203,10 +195,9 @@ class Register extends Component {
                     rules={[
                       {
                         required: true,
-                        message: "Please input your password!",
+                        message: 'Please input your password!',
                       },
-                    ]}
-                  >
+                    ]}>
                     <Input
                       className="form-control"
                       type="password"
@@ -218,8 +209,7 @@ class Register extends Component {
                   <button
                     type="submit"
                     htmlType="submit"
-                    className="ps-btn ps-btn--fullwidth"
-                  >
+                    className="ps-btn ps-btn--fullwidth">
                     Register
                   </button>
                 </div>

@@ -1,7 +1,7 @@
-import React from "react";
-import { Input, Form, Button } from "antd";
-import { useDispatch } from "react-redux";
-import { updateUserName } from "~/store/userInfo/action";
+import React from 'react';
+import { Input, Form, Button } from 'antd';
+import { useDispatch } from 'react-redux';
+import { updateUserName } from '~/store/userInfo/action';
 
 const FormAccountSettings = (props) => {
   const dispatch = useDispatch();
@@ -16,7 +16,7 @@ const FormAccountSettings = (props) => {
   }, [userInfo]);
 
   const onUserNameSave = () => {
-    const username = formRef.current.getFieldValue("username");
+    const username = formRef.current.getFieldValue('username');
     dispatch(updateUserName(username));
   };
 
@@ -31,11 +31,15 @@ const FormAccountSettings = (props) => {
               rules={[
                 {
                   required: true,
-                  message: "Please input your title",
+                  message: 'Please input your title',
                 },
-              ]}
-            >
-              <Input disabled className="form-control" type="text" placeholder="Enter Full name..." />
+              ]}>
+              <Input
+                disabled
+                className="form-control"
+                type="text"
+                placeholder="Enter Full name..."
+              />
             </Form.Item>
           </div>
         </div>
@@ -47,11 +51,20 @@ const FormAccountSettings = (props) => {
               rules={[
                 {
                   required: true,
-                  message: "Please input your User name",
+                  message: 'Please input your User name',
                 },
-              ]}
-            >
-              <Input className="form-control" type="text" placeholder="Enter User Name..." suffix={<Button onClick={onUserNameSave} type="primary" icon={<i class="fa fa-check"></i>}></Button>} />
+              ]}>
+              <Input
+                className="form-control"
+                type="text"
+                placeholder="Enter User Name..."
+                suffix={
+                  <Button
+                    onClick={onUserNameSave}
+                    type="primary"
+                    icon={<i className="fa fa-check"></i>}></Button>
+                }
+              />
             </Form.Item>
           </div>
         </div>
@@ -63,11 +76,15 @@ const FormAccountSettings = (props) => {
               rules={[
                 {
                   required: true,
-                  message: "Please input your email",
+                  message: 'Please input your email',
                 },
-              ]}
-            >
-              <Input disabled className="form-control" type="email" placeholder="Enter Email..." />
+              ]}>
+              <Input
+                disabled
+                className="form-control"
+                type="email"
+                placeholder="Enter Email..."
+              />
             </Form.Item>
           </div>
         </div>

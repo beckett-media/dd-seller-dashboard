@@ -1,6 +1,6 @@
-import React from "react";
-import { message, Upload, Modal } from "antd";
-import { baseUrl, s3baseURL } from "~/repositories/Repository";
+import { Modal, Upload } from 'antd';
+import React from 'react';
+import { baseUrl, s3baseURL } from '~/repositories/Repository';
 export function getBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -13,8 +13,8 @@ export function getBase64(file) {
 class PicturesWall extends React.Component {
   state = {
     previewVisible: false,
-    previewImage: "",
-    previewTitle: "",
+    previewImage: '',
+    previewTitle: '',
     fileList: [],
   };
 
@@ -29,13 +29,13 @@ class PicturesWall extends React.Component {
       previewImage: file.url || file.preview,
       previewVisible: true,
       previewTitle:
-        file.name || file.url.substring(file.url.lastIndexOf("/") + 1),
+        file.name || file.url.substring(file.url.lastIndexOf('/') + 1),
     });
   };
 
-  photoUpload = ({ file, onSuccess }) => {
+  photoUpload = ({ onSuccess }) => {
     setTimeout(() => {
-      onSuccess("ok");
+      onSuccess('ok');
     }, 0);
   };
 
@@ -54,15 +54,15 @@ class PicturesWall extends React.Component {
   render() {
     const currentImages = (this.props.value || []).map((i) => ({
       uid: i,
-      name: "image.png",
-      status: "done",
-      url: `${i.startsWith && i.startsWith("card") ? s3baseURL : baseUrl}/${i}`,
+      name: 'image.png',
+      status: 'done',
+      url: `${i.startsWith && i.startsWith('card') ? s3baseURL : baseUrl}/${i}`,
     }));
 
     const { previewVisible, previewImage, fileList, previewTitle } = this.state;
     const uploadButton = (
       <div>
-        <i class="fa fa-plus"></i>
+        <i className="fa fa-plus"></i>
         <div style={{ marginTop: 8 }}>Upload</div>
       </div>
     );
@@ -76,17 +76,15 @@ class PicturesWall extends React.Component {
           listType="picture-card"
           fileList={fileList.length ? fileList : currentImages}
           onPreview={this.handlePreview}
-          onChange={this.handleChange}
-        >
+          onChange={this.handleChange}>
           {fileList.length >= 8 ? null : uploadButton}
         </Upload>
         <Modal
           visible={previewVisible}
           title={previewTitle}
           footer={null}
-          onCancel={this.handleCancel}
-        >
-          <img alt="example" style={{ width: "100%" }} src={previewImage} />
+          onCancel={this.handleCancel}>
+          <img alt="example" style={{ width: '100%' }} src={previewImage} />
         </Modal>
       </>
     );

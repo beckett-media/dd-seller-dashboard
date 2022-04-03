@@ -25,7 +25,7 @@ const ProductPage = (props) => {
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
     dispatch(getAuctionProductListings());
-  }, []);
+  }, [dispatch]);
 
   const { list, stripeId } = props;
 

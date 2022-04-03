@@ -1,17 +1,23 @@
-import React, { useEffect, useRef } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import { Input, Form, Switch, Row, Select, Tag, InputNumber, Spin, Button, Col } from "antd";
-import PicturesWall from "~/components/shared/upload/PicturesWall";
-import { createNewStoreProduct, handleProductImageDeleteRequest } from "~/store/store-product/action";
-import { getPublicProductAndGrade } from "~/store/common/selectors";
-import { getProductCreateLoading, getSelectedProduct } from "~/store/product/selectors";
-import { useRouter } from "next/router";
-import { getPublicGradedAndProductsListings } from "~/store/common/action";
-import AuthHoc from "~/repositories/AuthHoc";
-import { StripeConnectWrapper } from "~/components/partials/account/StripeConnect";
+import { Col, Form, Input, InputNumber, Row, Select, Spin } from 'antd';
+import { useRouter } from 'next/router';
+import React, { useEffect, useRef } from 'react';
+import { connect, useDispatch } from 'react-redux';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import { StripeConnectWrapper } from '~/components/partials/account/StripeConnect';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import PicturesWall from '~/components/shared/upload/PicturesWall';
+import AuthHoc from '~/repositories/AuthHoc';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { getPublicGradedAndProductsListings } from '~/store/common/action';
+import { getPublicProductAndGrade } from '~/store/common/selectors';
+import {
+  getProductCreateLoading,
+  getSelectedProduct,
+} from '~/store/product/selectors';
+import {
+  createNewStoreProduct,
+  handleProductImageDeleteRequest,
+} from '~/store/store-product/action';
 
 const { Option } = Select;
 
@@ -30,11 +36,11 @@ const CreateProductPage = (props) => {
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
     dispatch(getPublicGradedAndProductsListings());
-  }, []);
+  }, [dispatch]);
 
   const handleProductSubmit = (values) => {
     const isEdit = Boolean(values._id);
-    if (!values.cardId) values.cardId = "";
+    if (!values.cardId) values.cardId = '';
     dispatch(createNewStoreProduct(values, query.sid, isEdit));
   };
 
@@ -58,26 +64,43 @@ const CreateProductPage = (props) => {
   };
 
   return (
-    <ContainerDefault title={Boolean(selectedProduct) && isEdit ? `Edit ${selectedProduct.title}` : "Create new product"}>
-      <HeaderDashboard title={!Boolean(selectedProduct) && !isEdit ? "Add Product" : "Edit Product"} description={`Due Dilly ${!Boolean(selectedProduct) ? "Create New Product" : "Edit product"} `} />
+    <ContainerDefault
+      title={
+        Boolean(selectedProduct) && isEdit
+          ? `Edit ${selectedProduct.title}`
+          : 'Create new product'
+      }>
+      <HeaderDashboard
+        title={
+          !Boolean(selectedProduct) && !isEdit ? 'Add Product' : 'Edit Product'
+        }
+        description={`Due Dilly ${
+          !Boolean(selectedProduct) ? 'Create New Product' : 'Edit product'
+        } `}
+      />
       <section className="ps-new-item">
-        <Form ref={formRef} className="ps-form ps-form--new-product" onFinish={handleProductSubmit} scrollToFirstError={true} layout="vertical">
+        <Form
+          ref={formRef}
+          className="ps-form ps-form--new-product"
+          onFinish={handleProductSubmit}
+          scrollToFirstError={true}
+          layout="vertical">
           <div className="ps-form__content">
             <div className="row">
               <div className="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12">
                 <figure className="ps-block--form-box">
                   <div className="ps-block__content">
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="_id" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
                     </div>
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="cardId" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
                     </div>
-                    <div style={{ display: "none" }} className="form-group">
+                    <div style={{ display: 'none' }} className="form-group">
                       <Form.Item name="isPublic" rules={[{ required: false }]}>
                         <Input className="form-control" />
                       </Form.Item>
@@ -87,16 +110,26 @@ const CreateProductPage = (props) => {
                       <Form.Item
                         label="Listing title"
                         name="title"
-
                         rules={[
                           {
                             required: true,
-                            message: "Please enter a listing title.",
+                            message: 'Please enter a listing title.',
                           },
-                          { max: 255, message: 'The title can be a maximum of 255 characters' },
-                        ]}
-                      >
-                        <Input.TextArea rows={1} showCount={true} onPressEnter={(e) => e.preventDefault()} maxLength={255} className="form-control" type="text" placeholder="Enter card name" />
+                          {
+                            max: 255,
+                            message:
+                              'The title can be a maximum of 255 characters',
+                          },
+                        ]}>
+                        <Input.TextArea
+                          rows={1}
+                          showCount={true}
+                          onPressEnter={(e) => e.preventDefault()}
+                          maxLength={255}
+                          className="form-control"
+                          type="text"
+                          placeholder="Enter card name"
+                        />
                       </Form.Item>
                     </div>
                     <Row gutter={[8, 8]}>
@@ -106,15 +139,15 @@ const CreateProductPage = (props) => {
                             sh
                             label="Listing Type"
                             name="productId"
-                            shouldUpdate={(prevValues, curValues) => prevValues.productId !== curValues.productId}
+                            shouldUpdate={(prevValues, curValues) =>
+                              prevValues.productId !== curValues.productId
+                            }
                             rules={[
                               {
                                 required: true,
-                                message: "Please choose Listing Type",
+                                message: 'Please choose Listing Type',
                               },
-                            ]}
-
-                          >
+                            ]}>
                             <Selector options={publicProducts} />
                           </Form.Item>
                         </div>
@@ -124,15 +157,20 @@ const CreateProductPage = (props) => {
                           <Form.Item
                             label="Card Year"
                             name="year"
-                            style={{ width: "100%" }}
+                            style={{ width: '100%' }}
                             rules={[
                               {
                                 required: true,
-                                message: "Please enter the card year",
+                                message: 'Please enter the card year',
                               },
-                            ]}
-                          >
-                            <InputNumber min={1900} style={{ width: "100%" }} className="form-control" type="text" placeholder="Eg. 1986" />
+                            ]}>
+                            <InputNumber
+                              min={1900}
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              type="text"
+                              placeholder="Eg. 1986"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -148,12 +186,15 @@ const CreateProductPage = (props) => {
                             rules={[
                               {
                                 required: true,
-                                message: "Please enter Card Type",
+                                message: 'Please enter Card Type',
                               },
                             ]}
-                            style={{ width: "100%" }}
-                          >
-                            <Input style={{ width: "100%" }} className="form-control" placeholder="Card Type" />
+                            style={{ width: '100%' }}>
+                            <Input
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              placeholder="Card Type"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -166,12 +207,15 @@ const CreateProductPage = (props) => {
                             rules={[
                               {
                                 required: true,
-                                message: "Please enter Card Brand",
+                                message: 'Please enter Card Brand',
                               },
                             ]}
-                            style={{ width: "100%" }}
-                          >
-                            <Input style={{ width: "100%" }} className="form-control" placeholder="Card Brand" />
+                            style={{ width: '100%' }}>
+                            <Input
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              placeholder="Card Brand"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -180,8 +224,16 @@ const CreateProductPage = (props) => {
                     <Row gutter={[8, 8]}>
                       <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
-                          <Form.Item label="Set Name" name="modelNo" shouldUpdate style={{ width: "100%" }}>
-                            <Input style={{ width: "100%" }} className="form-control" placeholder="Set Name" />
+                          <Form.Item
+                            label="Set Name"
+                            name="modelNo"
+                            shouldUpdate
+                            style={{ width: '100%' }}>
+                            <Input
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              placeholder="Set Name"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -193,12 +245,15 @@ const CreateProductPage = (props) => {
                             rules={[
                               {
                                 required: true,
-                                message: "Please enter Sport Name",
+                                message: 'Please enter Sport Name',
                               },
                             ]}
-                            style={{ width: "100%" }}
-                          >
-                            <Input style={{ width: "100%" }} className="form-control" placeholder="Eg. Basketball" />
+                            style={{ width: '100%' }}>
+                            <Input
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              placeholder="Eg. Basketball"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -207,8 +262,15 @@ const CreateProductPage = (props) => {
                     <Row gutter={[8, 8]}>
                       <Col xs={24} sm={12} md={12}>
                         <div className="form-group">
-                          <Form.Item label="Print Run" name="cardNumber" style={{ width: "100%" }}>
-                            <Input style={{ width: "100%" }} className="form-control" placeholder="Print Run" />
+                          <Form.Item
+                            label="Print Run"
+                            name="cardNumber"
+                            style={{ width: '100%' }}>
+                            <Input
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              placeholder="Print Run"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -217,14 +279,15 @@ const CreateProductPage = (props) => {
                           <Form.Item
                             label="Grading"
                             name="gradeId"
-                            shouldUpdate={(prevValues, curValues) => prevValues.additional !== curValues.additional}
+                            shouldUpdate={(prevValues, curValues) =>
+                              prevValues.additional !== curValues.additional
+                            }
                             rules={[
                               {
                                 required: true,
-                                message: "Please choose Grading",
+                                message: 'Please choose Grading',
                               },
-                            ]}
-                          >
+                            ]}>
                             <Selector options={publicGrades} />
                           </Form.Item>
                         </div>
@@ -240,12 +303,17 @@ const CreateProductPage = (props) => {
                             rules={[
                               {
                                 required: true,
-                                message: "Please input your quantity",
+                                message: 'Please input your quantity',
                               },
                             ]}
-                            style={{ width: "100%" }}
-                          >
-                            <InputNumber min={1} style={{ width: "100%" }} className="form-control" type="number" placeholder="Quantity available" />
+                            style={{ width: '100%' }}>
+                            <InputNumber
+                              min={1}
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              type="number"
+                              placeholder="Quantity available"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -254,15 +322,21 @@ const CreateProductPage = (props) => {
                           <Form.Item
                             label="Price"
                             name="price"
-                            style={{ width: "100%" }}
+                            style={{ width: '100%' }}
                             rules={[
                               {
                                 required: true,
-                                message: "Please input your price",
+                                message: 'Please input your price',
                               },
-                            ]}
-                          >
-                            <InputNumber min={1} formatter={(value) => `$ ${value}`} style={{ width: "100%" }} className="form-control" type="text" placeholder="Price of Card" />
+                            ]}>
+                            <InputNumber
+                              min={1}
+                              formatter={(value) => `$ ${value}`}
+                              style={{ width: '100%' }}
+                              className="form-control"
+                              type="text"
+                              placeholder="Price of Card"
+                            />
                           </Form.Item>
                         </div>
                       </Col>
@@ -275,11 +349,14 @@ const CreateProductPage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your Product Condition",
+                            message: 'Please input your Product Condition',
                           },
-                        ]}
-                      >
-                        <Input className="form-control" type="text" placeholder="Eg. Good, Slighly worn etc." />
+                        ]}>
+                        <Input
+                          className="form-control"
+                          type="text"
+                          placeholder="Eg. Good, Slighly worn etc."
+                        />
                       </Form.Item>
                     </div>
                     {/* <div className="form-group">
@@ -298,11 +375,16 @@ const CreateProductPage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Add Player Names",
+                            message: 'Add Player Names',
                           },
-                        ]}
-                      >
-                        <Select className="chip-select" mode="tags" size={"middle"} placeholder="Please select" defaultValue={[]} style={{ width: "100%" }}></Select>
+                        ]}>
+                        <Select
+                          className="chip-select"
+                          mode="tags"
+                          size={'middle'}
+                          placeholder="Please select"
+                          defaultValue={[]}
+                          style={{ width: '100%' }}></Select>
                       </Form.Item>
                     </div>
 
@@ -313,12 +395,22 @@ const CreateProductPage = (props) => {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your Description",
+                            message: 'Please input your Description',
                           },
-                          { max: 500, message: 'The description can be a maximum of 500 characters' },
-                        ]}
-                      >
-                        <Input.TextArea showCount={true} maxLength={500} rows={6} className="form-control" type="text" placeholder="Enter brief product description" />
+                          {
+                            max: 500,
+                            message:
+                              'The description can be a maximum of 500 characters',
+                          },
+                        ]}>
+                        <Input.TextArea
+                          showCount={true}
+                          maxLength={500}
+                          rows={6}
+                          className="form-control"
+                          type="text"
+                          placeholder="Enter brief product description"
+                        />
                       </Form.Item>
                     </div>
                   </div>
@@ -335,17 +427,17 @@ const CreateProductPage = (props) => {
                           rules={[
                             {
                               required: false,
-                              message: "Add Images",
+                              message: 'Add Images',
                             },
-                          ]}
-                        >
-                          <PicturesWall handleProductImageDelete={handleProductImageDelete} />
+                          ]}>
+                          <PicturesWall
+                            handleProductImageDelete={handleProductImageDelete}
+                          />
                         </Form.Item>
                       </div>
                     </div>
                   </div>
                 </figure>
-
               </div>
             </div>
 
@@ -355,10 +447,9 @@ const CreateProductPage = (props) => {
                   <button
                     onClick={(event) => {
                       event.preventDefault();
-                      router.replace("/products");
+                      router.replace('/products');
                     }}
-                    className="ps-btn ps-btn--gray"
-                  >
+                    className="ps-btn ps-btn--gray">
                     Cancel
                   </button>
                 </div>
@@ -367,16 +458,25 @@ const CreateProductPage = (props) => {
                 <Row align="middle">
                   <Col>
                     {!isLoading && (
-                      <button style={{ marginRight: 10 }} disabled={isLoading} className="ps-btn ps-btn--outline" onClick={onSaveAsDraft}>
-                        {selectedProduct?.isPublic ? "Unpublish" : "Save as Draft"}
+                      <button
+                        style={{ marginRight: 10 }}
+                        disabled={isLoading}
+                        className="ps-btn ps-btn--outline"
+                        onClick={onSaveAsDraft}>
+                        {selectedProduct?.isPublic
+                          ? 'Unpublish'
+                          : 'Save as Draft'}
                       </button>
                     )}
                   </Col>
                   <Col>
                     <div>
                       {!isLoading ? (
-                        <button disabled={isLoading} className="ps-btn success" onClick={onSavePublic}>
-                          {selectedProduct?.isPublic ? "Save" : "Publish"}
+                        <button
+                          disabled={isLoading}
+                          className="ps-btn success"
+                          onClick={onSavePublic}>
+                          {selectedProduct?.isPublic ? 'Save' : 'Publish'}
                         </button>
                       ) : (
                         <Spin />
@@ -404,91 +504,25 @@ const connectStateToProps = (state) => {
 
 export default connect(connectStateToProps)(AuthHoc(CreateProductPage));
 
-const SwitchWrapper = (props) => {
-  const value = props.value;
-  return <Switch checked={value} {...props} />;
-};
 const Selector = (props) => {
   const { options = [], value, onChange } = props;
 
   return (
-    <Select value={value} placeholder="Select a option" allowClear onChange={onChange}>
+    <Select
+      value={value}
+      placeholder="Select a option"
+      allowClear
+      onChange={onChange}>
       <Option disabled value="">
         Choose
       </Option>
       {options && options.length
         ? options.map(({ _id, name }) => (
-          <Option key={_id} value={_id}>
-            {name}
-          </Option>
-        ))
+            <Option key={_id} value={_id}>
+              {name}
+            </Option>
+          ))
         : null}
     </Select>
-  );
-};
-
-const ValueAsChip = (props) => {
-  const { value, id, formRef } = props;
-  const [state, setState] = React.useState("");
-
-  const inputVal = React.useRef();
-  const inputRef = React.useRef();
-
-  const onAdd = (event) => {
-    event.preventDefault();
-
-    if (!Boolean(inputVal.current)) return;
-
-    if (formRef) formRef.current.setFieldsValue({ [id]: [...(value || []), inputVal.current] });
-    if (inputRef.current) inputRef.current.input.value = "";
-
-    const elem = document.getElementById("InputID");
-
-    if (elem) elem.value = "";
-
-    setState("");
-    inputVal.current = "";
-  };
-
-  const onInputChange = (e) => {
-    const value = e.target.value;
-    inputVal.current = value;
-    setState(value);
-  };
-
-  const onTagDelete = (index) => {
-    const clone = [...(value || [])];
-    clone.splice(index, 1);
-    if (formRef) formRef.current.setFieldsValue({ [id]: clone });
-  };
-
-  return (
-    <React.Fragment>
-      <div className="form-group">
-        <Row align="stretch" justify="start" style={{ marginBottom: 10, overflowX: "auto" }}>
-          {value && value.length
-            ? value.map((i, index) => (
-              <Tag closable={true} key={i + index} onClose={() => onTagDelete(index)} style={{ marginTop: 10, padding: "5px 10px" }}>
-                {i}
-              </Tag>
-            ))
-            : null}
-        </Row>
-        <Input
-          value={state}
-          allowClear
-          ref={inputRef}
-          onPressEnter={onAdd}
-          onChange={onInputChange}
-          suffix={
-            <Button onClick={onAdd}>
-              <i class="fa fa-check"></i>
-            </Button>
-          }
-          type="text"
-          placeholder=""
-        />
-      </div>
-    </React.Fragment>
   );
 };

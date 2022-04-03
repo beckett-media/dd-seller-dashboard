@@ -1,17 +1,12 @@
-import React from "react";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import { logOut } from "~/store/auth/action";
-import { isUserAuthenticated } from "~/store/auth/selectors";
+import React from 'react';
+import { connect, useDispatch } from 'react-redux';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { isUserAuthenticated } from '~/store/auth/selectors';
 
 const HeaderMobile = ({ isAuthenthicated }) => {
   const dispatch = useDispatch();
   const handleOpenDrawer = () => {
     dispatch(toggleDrawerMenu(true));
-  };
-
-  const onLogout = () => {
-    dispatch(logOut());
   };
 
   if (!isAuthenthicated) return <React.Fragment />;
@@ -26,7 +21,7 @@ const HeaderMobile = ({ isAuthenthicated }) => {
       </div>
       <div className="header__center">
         <a className="ps-logo" href="#">
-          <img src="/img/logo.png" alt="" />
+          <img src="/img/logo.png" alt="img" />
         </a>
       </div>
     </header>

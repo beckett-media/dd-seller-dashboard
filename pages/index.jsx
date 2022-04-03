@@ -1,23 +1,22 @@
-import React, { useEffect } from "react";
-import CardRecentOrders from "~/components/shared/cards/CardRecentOrders";
-import CardSaleReport from "~/components/shared/cards/CardSaleReport";
-import CardEarning from "~/components/shared/cards/CardEarning";
-import CardStatics from "~/components/shared/cards/CardStatics";
-import ContainerDashboard from "~/components/layouts/ContainerDashboard";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import CardTopCountries from "~/components/shared/cards/CardTopCountries";
-import Authenticated from "~/repositories/AuthHoc";
-import Router from "next/router";
+import Router from 'next/router';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import ContainerDashboard from '~/components/layouts/ContainerDashboard';
+import CardEarning from '~/components/shared/cards/CardEarning';
+import CardRecentOrders from '~/components/shared/cards/CardRecentOrders';
+import CardSaleReport from '~/components/shared/cards/CardSaleReport';
+import CardStatics from '~/components/shared/cards/CardStatics';
+import CardTopCountries from '~/components/shared/cards/CardTopCountries';
+import Authenticated from '~/repositories/AuthHoc';
+import { toggleDrawerMenu } from '~/store/app/action';
 
 const Index = () => {
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.auth.user);
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
-    Router.replace("/products");
+    Router.replace('/products');
     return;
-  }, []);
+  }, [dispatch]);
 
   return <></>;
   return (

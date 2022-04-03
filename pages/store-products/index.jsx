@@ -1,20 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import ContainerDefault from '~/components/layouts/ContainerDefault';
-import Pagination from '~/components/elements/basic/Pagination';
-import TableProjectItems from '~/components/shared/tables/TableProjectItems';
-import { Select } from 'antd';
-
-import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
-import { connect, useDispatch } from 'react-redux';
-import { toggleDrawerMenu } from '~/store/app/action';
-import { getProductListings } from '~/store/product/action';
-import { getPublicGradedAndProductsListings } from '~/store/common/action';
-import { getCurrentProductList } from '~/store/product/selectors';
-import Authenticated from '~/repositories/AuthHoc';
-import { getUserStripeId } from '~/store/auth/selectors';
-
 import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+import { connect, useDispatch } from 'react-redux';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
 import StripeConnect from '~/components/partials/account/StripeConnect';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import TableProjectItems from '~/components/shared/tables/TableProjectItems';
+import Authenticated from '~/repositories/AuthHoc';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { getUserStripeId } from '~/store/auth/selectors';
+import { getProductListings } from '~/store/product/action';
+import { getCurrentProductList } from '~/store/product/selectors';
 
 const ProductPage = (props) => {
   const [isStripeModalVisible, setisStripeModalVisible] = useState(false);
@@ -28,7 +23,7 @@ const ProductPage = (props) => {
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
     dispatch(getProductListings());
-  }, []);
+  }, [dispatch]);
 
   const { list, stripeId } = props;
 
