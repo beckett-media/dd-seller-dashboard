@@ -1,8 +1,10 @@
-import React from "react";
-import Title from "~/components/elements/basic/Title";
-import FormHeaderSearch from "~/components/shared/forms/FormHeaderSearch";
+import React from 'react';
+import Title from '~/components/elements/basic/Title';
 
-const HeaderDashboard = ({ title = "Dashboard", description = "Everything here" }) => {
+const HeaderDashboard = ({
+  title = 'Dashboard',
+  description = 'Everything here',
+}) => {
   return (
     <header className="header--dashboard">
       <div className="header__left">

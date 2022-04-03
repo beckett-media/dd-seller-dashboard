@@ -1,12 +1,11 @@
+import { CodeSandboxOutlined } from '@ant-design/icons';
+import { Table } from 'antd';
+import dayjs from 'dayjs';
+import Link from 'next/link';
 import React, { useState } from 'react';
 import DropdownNewAuctionAction from '~/components/elements/basic/DropdownNewAuctionAction';
-import { Table } from 'antd';
-import { getProductDeleteLoader } from '~/store/product/selectors';
-import { CodeSandboxOutlined } from '@ant-design/icons';
-import { baseUrl, s3baseURL } from '~/repositories/Repository';
-import dayjs from 'dayjs';
 import NewAuctionModal from '~/components/newAuctionModal';
-import Link from 'next/link';
+import { baseUrl, s3baseURL } from '~/repositories/Repository';
 
 const TableAddNewAuction = ({ list = [] }) => {
   const tableData = list;
@@ -43,6 +42,7 @@ const TableAddNewAuction = ({ list = [] }) => {
                   ? s3baseURL
                   : baseUrl) + `/${item.images[0]}`
               }
+              alt="img"
             />
           ) : (
             <div style={{ width: 50, height: 75, background: '#ccc' }}></div>
@@ -57,20 +57,6 @@ const TableAddNewAuction = ({ list = [] }) => {
       dataIndex: 'PlayerNames',
       key: 'PlayerNames',
       render: (_text, item) => {
-        let {
-          grade,
-          card,
-          createdAt,
-          updatedAt,
-          __v,
-          id,
-          availableQuantity,
-          product,
-          status,
-          user,
-          ...rest
-        } = item;
-
         return (
           <>
             <p className="ps-item-categories m-0">

@@ -1,22 +1,18 @@
-import React, { useEffect } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import TableOrdersItems from "~/components/shared/tables/TableOrdersItems";
-import Pagination from "~/components/elements/basic/Pagination";
-import { Select } from "antd";
-import Link from "next/link";
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import { getInvoicesRequest } from "~/store/invoices/actions";
-import { getSnapScoreOrders } from "~/store/invoices/selectors";
+import React, { useEffect } from 'react';
+import { connect, useDispatch } from 'react-redux';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import TableOrdersItems from '~/components/shared/tables/TableOrdersItems';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { getInvoicesRequest } from '~/store/invoices/actions';
+import { getSnapScoreOrders } from '~/store/invoices/selectors';
 
-const { Option } = Select;
 const OrdersPage = (props) => {
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getInvoicesRequest());
     dispatch(toggleDrawerMenu(false));
-  }, []);
+  }, [dispatch]);
   return (
     <ContainerDefault>
       <HeaderDashboard title="Orders" description="Due Dilly Orders Listing" />

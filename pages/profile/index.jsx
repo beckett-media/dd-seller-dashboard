@@ -1,18 +1,18 @@
-import React, { useEffect } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import FormAccountSettings from "~/components/shared/forms/FormAccountSettings";
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import AvatarUpload from "~/components/shared/upload/AvatharUpload";
-import { getUserInfo } from "~/store/auth/selectors";
-import Authenticated from "~/repositories/AuthHoc";
+import React, { useEffect } from 'react';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import FormAccountSettings from '~/components/shared/forms/FormAccountSettings';
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import { connect, useDispatch } from 'react-redux';
+import { toggleDrawerMenu } from '~/store/app/action';
+import AvatarUpload from '~/components/shared/upload/AvatharUpload';
+import { getUserInfo } from '~/store/auth/selectors';
+import Authenticated from '~/repositories/AuthHoc';
 
 const SettingsPage = (props) => {
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
-  }, []);
+  }, [dispatch]);
 
   const { userInfo = {} } = props;
 
@@ -29,7 +29,9 @@ const SettingsPage = (props) => {
             </div>
           </section>
         </div>
-        <div className="ps-section__right" style={{ display: "flex", justifyContent: "center" }}>
+        <div
+          className="ps-section__right"
+          style={{ display: 'flex', justifyContent: 'center' }}>
           <AvatarUpload profilePhoto={profilePhoto} />
         </div>
       </section>

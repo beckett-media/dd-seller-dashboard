@@ -110,7 +110,11 @@ const ContainerDefault = ({ children, title }) => {
       <Header style={{ position: 'fixed', zIndex: 1000, width: '100%' }}>
         <Row justify="space-between" align="middle">
           <div className="logo">
-            <img style={{ maxWidth: 150 }} src=" /img/logo_white.png" />
+            <img
+              style={{ maxWidth: 150 }}
+              src=" /img/logo_white.png"
+              alt="logo"
+            />
           </div>
           <div style={{ display: 'inherit' }}>
             <Dropdown overlay={menu} placement="bottomLeft">
@@ -161,7 +165,11 @@ const ContainerDefault = ({ children, title }) => {
               right: 20,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src="/img/pixel_bg.png" />
+            <img
+              style={{ width: '100%' }}
+              src="/img/pixel_bg.png"
+              alt="picture"
+            />
           </div>
           <div
             style={{
@@ -171,7 +179,11 @@ const ContainerDefault = ({ children, title }) => {
               right: -100,
               zIndex: 1,
             }}>
-            <img style={{ width: '100%' }} src="/img/circle_bg.png" />
+            <img
+              style={{ width: '100%' }}
+              src="/img/circle_bg.png"
+              alt="picture"
+            />
           </div>
           <div style={{ position: 'relative', zIndex: 2 }}>{children}</div>
         </div>

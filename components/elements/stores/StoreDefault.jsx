@@ -27,7 +27,7 @@ const StoreDefault = ({ source, isAdmin = false }) => {
             }}>
             {!isAdmin ? (
               <>
-                <Link href="/store/[slug]" as={`/store/${source.id}`}>
+                <Link href="/store/[slug]" as={`/store/${source.id}`} passHref>
                   <a>{source.title}</a>
                 </Link>
                 <br></br>
@@ -35,6 +35,7 @@ const StoreDefault = ({ source, isAdmin = false }) => {
                   href={`https://marketplace.duedilly.co/store/${source.id}`}
                   className="ps-btn"
                   target="_blank"
+                  rel="noreferrer"
                   style={{
                     borderRadius: '30px',
                     marginTop: '10px',
@@ -106,11 +107,14 @@ const StoreDefault = ({ source, isAdmin = false }) => {
           </span>
         ) : (
           <>
-            <Link href="/store/edit/[slug]" as={`/store/edit/${source.id}`}>
+            <Link
+              href="/store/edit/[slug]"
+              as={`/store/edit/${source.id}`}
+              passHref>
               <EditOutlined className="ps-btn" />
             </Link>
 
-            <Link href="/store/[slug]" as={`/store/${source.id}`}>
+            <Link href="/store/[slug]" as={`/store/${source.id}`} passHref>
               <a className="ps-btn">Visit Products</a>
             </Link>
           </>

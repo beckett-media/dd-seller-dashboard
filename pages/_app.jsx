@@ -14,7 +14,7 @@ function App({ Component, pageProps }) {
 
   const getLayout =
     Component.getLayout ||
-    ((page) => <DefaultLayout children={page} pathName={pathName} />);
+    ((page) => <DefaultLayout pathName={pathName}>{page} </DefaultLayout>);
   useEffect(() => {
     setTimeout(function () {
       document.getElementById('__next').classList.add('loaded');

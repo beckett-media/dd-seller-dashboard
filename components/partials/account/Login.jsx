@@ -59,7 +59,7 @@ class Login extends Component {
                         <img
                           style={{ width: 150 }}
                           src="/img/logo.png"
-                          alt=""
+                          alt="logo"
                         />
                       </a>
                     </Col>
@@ -122,7 +122,7 @@ class Login extends Component {
                     <Col xs={24}>
                       <Row align="middle" justify="center">
                         <Typography style={{ marginRight: 5 }}>
-                          Dont't have an account?{' '}
+                          Dont&apos;t have an account?{' '}
                         </Typography>
                         <Link href="/account/register">
                           <a>Sign Up</a>

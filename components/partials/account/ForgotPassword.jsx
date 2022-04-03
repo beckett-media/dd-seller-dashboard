@@ -1,12 +1,12 @@
-import React, { Component } from "react";
-import Link from "next/link";
-import Router from "next/router";
-import { forgotpasswordrequests, login } from "../../../store/auth/action";
+import { Button, Col, Form, Input, Layout, Row, Spin, Typography } from 'antd';
+import MaskedInput from 'input-masked-react';
+import Link from 'next/link';
+import Router from 'next/router';
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import Title from '~/components/elements/basic/Title';
+import { forgotpasswordrequests } from '../../../store/auth/action';
 
-import { Col, Layout, Button, Form, Typography, Input, Spin, Row } from "antd";
-import { connect } from "react-redux";
-import MaskedInput from "input-masked-react";
-import Title from "~/components/elements/basic/Title";
 class ForgotPassword extends Component {
   constructor(props) {
     super(props);
@@ -23,17 +23,39 @@ class ForgotPassword extends Component {
       this.setState({ loading: true });
       const data = { ...this.state.values, ...values };
 
-      if (values.email) dispatch(forgotpasswordrequests("send-otp", data, (error) => (error ? this.setState({ loading: false }) : this.setState((prev) => ({ otp: true, loading: false, values: data })))));
+      if (values.email)
+        dispatch(
+          forgotpasswordrequests('send-otp', data, (error) =>
+            error
+              ? this.setState({ loading: false })
+              : this.setState(() => ({
+                  otp: true,
+                  loading: false,
+                  values: data,
+                }))
+          )
+        );
 
-      if (values.otp) dispatch(forgotpasswordrequests("verify-otp", data, (error) => (error ? this.setState({ loading: false }) : this.setState((prev) => ({ forgotpassword: true, loading: false, values: data })))));
+      if (values.otp)
+        dispatch(
+          forgotpasswordrequests('verify-otp', data, (error) =>
+            error
+              ? this.setState({ loading: false })
+              : this.setState(() => ({
+                  forgotpassword: true,
+                  loading: false,
+                  values: data,
+                }))
+          )
+        );
 
       if (values.newPassword)
         dispatch(
-          forgotpasswordrequests("newpassword", data, (error) => {
+          forgotpasswordrequests('newpassword', data, (error) => {
             if (error) this.setState({ loading: false });
             else {
               this.setState({ loading: false });
-              Router.push("/account/login");
+              Router.push('/account/login');
             }
           })
         );
@@ -46,9 +68,12 @@ class ForgotPassword extends Component {
     const { email, otp, forgotpassword, loading } = this.state;
     return (
       <React.Fragment>
-        <Layout style={{ height: "100vh", backgroundColor: "#fff" }}>
+        <Layout style={{ height: '100vh', backgroundColor: '#fff' }}>
           <Layout.Content>
-            <Row justify="center" align="middle" style={{ height: "100%", padding: 10 }}>
+            <Row
+              justify="center"
+              align="middle"
+              style={{ height: '100%', padding: 10 }}>
               <Form onFinish={this.handleSubmit}>
                 <LayoutWrapper {...{ otp, forgotpassword, loading }}>
                   {email && !otp && (
@@ -58,29 +83,33 @@ class ForgotPassword extends Component {
                         rules={[
                           {
                             required: true,
-                            message: "Please input your email!",
+                            message: 'Please input your email!',
                           },
-                        ]}
-                      >
-                        <Input className="form-control" type="text" placeholder="Email address" />
+                        ]}>
+                        <Input
+                          className="form-control"
+                          type="text"
+                          placeholder="Email address"
+                        />
                       </Form.Item>
                     </Col>
                   )}
                   {email && otp && !forgotpassword && (
-                    <Col xs={24} className="d-flex justify-content-center align-items-center otp">
+                    <Col
+                      xs={24}
+                      className="d-flex justify-content-center align-items-center otp">
                       <Form.Item
                         name="otp"
                         rules={[
                           {
                             required: true,
-                            message: "Please input otp!",
+                            message: 'Please input otp!',
                           },
-                        ]}
-                      >
+                        ]}>
                         <MaskedInput
                           isNumeric
                           inputStyle={{
-                            border: "1px solid #DFE0E3",
+                            border: '1px solid #DFE0E3',
                             // borderBottom:
                             // ,
                             width: 30,
@@ -99,11 +128,15 @@ class ForgotPassword extends Component {
                         rules={[
                           {
                             required: true,
-                            message: "Please input newpassword!",
+                            message: 'Please input newpassword!',
                           },
-                        ]}
-                      >
-                        <Input className="form-control" type="text" label="New Password" placeholder="Enter New Password" />
+                        ]}>
+                        <Input
+                          className="form-control"
+                          type="text"
+                          label="New Password"
+                          placeholder="Enter New Password"
+                        />
                       </Form.Item>
                     </Col>
                   )}
@@ -128,14 +161,26 @@ const LayoutWrapper = (props) => {
       <Row gutter={[8, 8]} className="auth-container">
         <Col xs={24} className="text-left my-5">
           <a className="ps-logo" href="#">
-            <img style={{ width: 150 }} src="/img/logo.png" alt="" />
+            <img alt="logo" style={{ width: 150 }} src="/img/logo.png" />
           </a>
         </Col>
         <Col xs={24}>
           <Col align="middle" justify="center" className="mb-5">
             <Title
-              title={forgotpassword ? "Enter New Password" : otp ? "Enter OTP" : "Forgot Password"}
-              subtitle={forgotpassword ? "Set a new secure password." : otp ? "Enter the OTP you received on your email for verification." : "Enter the email associated with your account and we’ll send an email with instructions to reset your password."}
+              title={
+                forgotpassword
+                  ? 'Enter New Password'
+                  : otp
+                  ? 'Enter OTP'
+                  : 'Forgot Password'
+              }
+              subtitle={
+                forgotpassword
+                  ? 'Set a new secure password.'
+                  : otp
+                  ? 'Enter the OTP you received on your email for verification.'
+                  : 'Enter the email associated with your account and we’ll send an email with instructions to reset your password.'
+              }
             />
           </Col>
         </Col>
@@ -149,12 +194,18 @@ const LayoutWrapper = (props) => {
           <>
             <Col xs={24} align="middle" justify="center">
               <Button className="full" htmlType="submit" type="primary">
-                {forgotpassword ? "Set New Password" : otp ? "Verify OTP" : "Send Instructions"}
+                {forgotpassword
+                  ? 'Set New Password'
+                  : otp
+                  ? 'Verify OTP'
+                  : 'Send Instructions'}
               </Button>
             </Col>
             <Col xs={24}>
               <Row align="middle" justify="center">
-                <Typography style={{ marginRight: 5 }}>Already have an account?</Typography>
+                <Typography style={{ marginRight: 5 }}>
+                  Already have an account?
+                </Typography>
                 <Link href="/account/login">
                   <a>Sign In</a>
                 </Link>

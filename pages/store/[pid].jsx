@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
-import ContainerDefault from "~/components/layouts/ContainerDefault";
-import TableStoreProductItems from "~/components/shared/tables/TableStoreProductsItems";
+import React, { useEffect, useState } from 'react';
+import ContainerDefault from '~/components/layouts/ContainerDefault';
+import TableStoreProductItems from '~/components/shared/tables/TableStoreProductsItems';
 
-import HeaderDashboard from "~/components/shared/headers/HeaderDashboard";
-import { connect, useDispatch } from "react-redux";
-import { toggleDrawerMenu } from "~/store/app/action";
-import { getSelectedStoreProducts } from "~/store/store-product/action";
-import { getSelectedStoreProductList } from "~/store/store-product/selectors";
-import Authenticated from "~/repositories/AuthHoc";
-import { getUserStripeId } from "~/store/auth/selectors";
+import HeaderDashboard from '~/components/shared/headers/HeaderDashboard';
+import { connect, useDispatch } from 'react-redux';
+import { toggleDrawerMenu } from '~/store/app/action';
+import { getSelectedStoreProducts } from '~/store/store-product/action';
+import { getSelectedStoreProductList } from '~/store/store-product/selectors';
+import Authenticated from '~/repositories/AuthHoc';
+import { getUserStripeId } from '~/store/auth/selectors';
 
-import { useRouter } from "next/router";
-import StripeConnect from "~/components/partials/account/StripeConnect";
+import { useRouter } from 'next/router';
+import StripeConnect from '~/components/partials/account/StripeConnect';
 
 const ProductPage = (props) => {
   const { query = {} } = useRouter();
@@ -28,7 +28,7 @@ const ProductPage = (props) => {
   useEffect(() => {
     dispatch(toggleDrawerMenu(false));
     dispatch(getSelectedStoreProducts(query.pid));
-  }, [query.pid]);
+  }, [query.pid, dispatch]);
 
   const { list, stripeId } = props;
 
@@ -54,7 +54,7 @@ const ProductPage = (props) => {
           className="ps-btn success ml-2"
           href={`https://marketplace.duedilly.co/store/${query.pid}`}
           target="_blank"
-        >
+          rel="noreferrer">
           Visit Store Front
         </a>
       </div>

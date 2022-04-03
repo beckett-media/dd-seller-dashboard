@@ -14,9 +14,9 @@ const CountDown = ({ bidStart, bidEnd }) => {
 
   useEffect(() => {
     bidStarted(bidStart, bidEnd) ? setIsBidActive(true) : setIsBidActive(false);
-  }, []);
+  }, [bidStart, bidEnd]);
 
-  const beforeStartRenderer = ({ hours, minutes, seconds, completed }) => {
+  const beforeStartRenderer = ({ hours, minutes, seconds }) => {
     const startDate = moment(bidStart).format('dddd, MMMM Do YYYY, h:mm:ss a');
 
     if (getDifferenceInDays(bidStart) < 1)

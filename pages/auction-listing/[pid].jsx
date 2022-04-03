@@ -1,20 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
-import { useSelector } from 'react-redux';
 import { notification } from 'antd';
-import ContainerAuctionProductDetail from '~/components/layouts/ContainerAuctionProductDetail';
-import AuctionListingRespository from '~/repositories/AuctionListingRespository';
-import SkeletonProductDetail from '~/components/elements/skeltons/SkeltonProductDetail';
-import ProductDetailFullwidth from '~/components/elements/detail/ProductDetailFullwidth';
-import { appName, baseUrl } from '~/repositories/Repository';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
 import io from 'socket.io-client';
+import ProductDetailFullwidth from '~/components/elements/detail/ProductDetailFullwidth';
+import SkeletonProductDetail from '~/components/elements/skeltons/SkeltonProductDetail';
+import ContainerAuctionProductDetail from '~/components/layouts/ContainerAuctionProductDetail';
 import ContainerDefault from '~/components/layouts/ContainerDefault';
+import AuctionListingRespository from '~/repositories/AuctionListingRespository';
+import { appName, baseUrl } from '~/repositories/Repository';
 
 const AuctionProductDefaultPage = () => {
   const router = useRouter();
-  const userId = useSelector((store) => store.auth.user?.id);
   const { pid } = router.query;
-  console.log(pid);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(false);
   const socketIo = io(baseUrl);
@@ -46,7 +43,7 @@ const AuctionProductDefaultPage = () => {
           room: pid,
         });
     };
-  }, [product]);
+  }, [product, socketIo, pid]);
 
   useEffect(() => {
     setLoading(false);
@@ -71,7 +68,7 @@ const AuctionProductDefaultPage = () => {
       });
       socketIo.off('new bid');
     };
-  }, []);
+  }, [socketIo, pid]);
 
   const placeBid = ({ bidAmount }) => {
     console.log('Placing new bid');
@@ -87,9 +84,8 @@ const AuctionProductDefaultPage = () => {
 
   socketIo.on('new bid', async (response) => {
     if (response.success) {
-      const responseData = await AuctionListingRespository.getAuctionProductsById(
-        pid
-      );
+      const responseData =
+        await AuctionListingRespository.getAuctionProductsById(pid);
       const payload = responseData?.data?.auction;
 
       if (payload) {
