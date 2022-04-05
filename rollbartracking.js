@@ -6,6 +6,9 @@ export const RollbarErrorTracking = (() => {
     accessToken: `be5567bcd26d4185aaaf359a1bff8064`,
     captureUncaught: true,
     captureUnhandledRejections: true,
+    payload: {
+      environment: process.env.NODE_ENV,
+    },
   });
   const logErroInfo = (info) => {
     RollbarObj.info(info);
