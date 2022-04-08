@@ -23,7 +23,7 @@ const TableOrdersItems = (props) => {
       width: '20%',
       rowKey: 'title',
       key: 'title',
-      render: (record) => {
+      render: (_text, record) => {
         let productTitle = '';
 
         record.items.forEach(({ title, quantity }) => {
@@ -46,7 +46,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'Price',
       key: 'Price',
       width: '120px',
-      render: (record) => (
+      render: (_text, record) => (
         <strong>{record?.price ? `$ ${record?.price}` : ''}</strong>
       ),
     },
@@ -56,7 +56,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateBuyer',
       key: 'dateBuyer',
       // width: "120px",
-      render: (record) => {
+      render: (_text, record) => {
         return `${record?.buyer?.fullName || 'guest'}`;
       },
     },
@@ -66,7 +66,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateAddress',
       key: 'dateAddress',
       // width: "120px",
-      render: (record) => {
+      render: (_text, record) => {
         return `${record?.buyer?.email || 'guest'}`;
       },
     },
@@ -76,7 +76,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'dateCreate',
       key: 'dateCreate',
       width: '120px',
-      render: (record) => dayjs(record.createdAt).format('MM-DD-YYYY'),
+      render: (_text, record) => dayjs(record.createdAt).format('MM-DD-YYYY'),
     },
 
     {
@@ -85,7 +85,7 @@ const TableOrdersItems = (props) => {
       dataIndex: 'status',
       rowKey: 'status',
       width: '150px',
-      render: (record) => {
+      render: (_text, record) => {
         let fullfillmentView;
         switch (record.status) {
           case 'pending':
@@ -120,7 +120,7 @@ const TableOrdersItems = (props) => {
         locale={locale}
         columns={tableColumn}
         dataSource={tableData}
-        rowKey={(record) => record.id}
+        rowKey={(_text, record) => record.id || record._id}
       />
     </div>
   );

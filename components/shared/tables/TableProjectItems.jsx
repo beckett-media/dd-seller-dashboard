@@ -30,7 +30,7 @@ const TableProjectItems = ({ list = [] }) => {
       dataIndex: 'thumbnail',
       key: 'thumbnail',
       width: '50px',
-      render: (item) => (
+      render: (_text, item) => (
         <>
           {item.images?.length > 0 ? (
             <img
@@ -54,7 +54,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: 'PlayerNames',
       dataIndex: 'PlayerNames',
       key: 'PlayerNames',
-      render: (item) => {
+      render: (_text, item) => {
         let { grade, __v, product, ...rest } = item;
 
         return (
@@ -101,7 +101,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: 'Name',
       key: 'Name',
       width: '25%',
-      render: (record) => (
+      render: (_text, record) => (
         <>
           <small className="text-secondary" style={{ opacity: 0.5 }}>
             {record.id}
@@ -115,7 +115,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: 'Quantity',
       dataIndex: 'Quantity',
       key: 'Quantity',
-      render: (item) => <strong>{item.quantity || ''}</strong>,
+      render: (_text, item) => <strong>{item.quantity || ''}</strong>,
     },
 
     {
@@ -123,7 +123,7 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: 'Price',
       dataIndex: 'Price',
       key: 'Price',
-      render: (item) =>
+      render: (_text, item) =>
         item.price ? <strong>${item.price || 'N/A'}</strong> : '',
     },
 
@@ -132,14 +132,14 @@ const TableProjectItems = ({ list = [] }) => {
       rowKey: 'Date',
       dataIndex: 'Date',
       key: 'Date',
-      render: (item) => dayjs(item.updatedAt).format('MM-DD-YYYY'),
+      render: (_text, item) => dayjs(item.updatedAt).format('MM-DD-YYYY'),
     },
     {
       title: '',
       rowKey: 'menu',
       dataIndex: 'menu',
       key: 'menu',
-      render: (item) => (
+      render: (_text, item) => (
         <TableActions
           isPublic={item.isPublic}
           editDisabled={item.status === 'sold'}
@@ -161,7 +161,7 @@ const TableProjectItems = ({ list = [] }) => {
         locale={locale}
         columns={tableColumn}
         dataSource={tableData}
-        rowKey={(record) => record.id || record._id}
+        rowKey={(_text, record) => record.id || record._id}
       />
     </div>
   );
