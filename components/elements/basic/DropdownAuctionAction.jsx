@@ -3,6 +3,7 @@ import { Tooltip, Popconfirm } from 'antd';
 import moment from 'moment';
 import { useDispatch } from 'react-redux';
 import Router from 'next/router';
+import { marketplaceURL } from '~/repositories/Repository';
 
 const DropdownAuctionAction = ({
   editAuctionAction,
@@ -15,7 +16,7 @@ const DropdownAuctionAction = ({
 
   return (
     <>
-      <Tooltip title="Show Live Auction">
+      <Tooltip title="Show Live Auction Here">
         <span
           style={{ cursor: 'pointer' }}
           onClick={() => {
@@ -46,6 +47,16 @@ const DropdownAuctionAction = ({
           <i className="icon-trash2 mr-2"></i>
         </span>
       </Popconfirm>
+
+      <Tooltip title="View On Marketplace">
+        <span style={{ cursor: 'pointer' }}>
+          <a
+            target="_blank"
+            href={`${marketplaceURL}/auction-product/${itemToHandle._id}`}>
+            <i className="icon-store mr-2"></i>
+          </a>
+        </span>
+      </Tooltip>
     </>
   );
 };
