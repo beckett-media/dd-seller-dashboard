@@ -30,7 +30,7 @@ const TableStoreProductsItems = ({ list = [] }) => {
       dataIndex: 'thumbnail',
       key: 'thumbnail',
       width: '50px',
-      render: (text, item) => (
+      render: (_text, item) => (
         <>
           {item.images?.length > 0 ? (
             <img
@@ -54,7 +54,7 @@ const TableStoreProductsItems = ({ list = [] }) => {
       rowKey: 'PlayerNames',
       dataIndex: 'PlayerNames',
       key: 'PlayerNames',
-      render: (text, item) => {
+      render: (_text, item) => {
         let { grade, __v, product, ...rest } = item;
 
         return (
@@ -102,7 +102,7 @@ const TableStoreProductsItems = ({ list = [] }) => {
       rowKey: 'Name',
       key: 'Name',
       width: '25%',
-      render: (text, record) => (
+      render: (_text, record) => (
         <>
           <small className="text-secondary" style={{ opacity: 0.5 }}>
             {record.id}
@@ -116,7 +116,7 @@ const TableStoreProductsItems = ({ list = [] }) => {
       rowKey: 'Quantity',
       dataIndex: 'Quantity',
       key: 'Quantity',
-      render: (text, item) => <strong>{item.quantity || ''}</strong>,
+      render: (_text, item) => <strong>{item.quantity || ''}</strong>,
     },
 
     {
@@ -124,7 +124,7 @@ const TableStoreProductsItems = ({ list = [] }) => {
       rowKey: 'Price',
       dataIndex: 'Price',
       key: 'Price',
-      render: (text, item) =>
+      render: (_text, item) =>
         item.price ? <strong>${item.price || 'N/A'}</strong> : '',
     },
 
@@ -133,14 +133,14 @@ const TableStoreProductsItems = ({ list = [] }) => {
       rowKey: 'Date',
       dataIndex: 'Date',
       key: 'Date',
-      render: (text, item) => dayjs(item.updatedAt).format('MM-DD-YYYY'),
+      render: (_text, item) => dayjs(item.updatedAt).format('MM-DD-YYYY'),
     },
     {
       title: '',
       rowKey: 'menu',
       dataIndex: 'menu',
       key: 'menu',
-      render: (text, item) => (
+      render: (_text, item) => (
         <TableActions
           isPublic={item.isPublic}
           editDisabled={item.status === 'sold'}
