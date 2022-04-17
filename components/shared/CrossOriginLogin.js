@@ -15,7 +15,7 @@ const CrossOriginLogin = () => {
       dispatch(login({ tokens }));
       router.replace(router.asPath, undefined, { shallow: true });
     }
-  }, [auth, dispatch, router]);
+  }, [auth]);
 
   return null;
 };
