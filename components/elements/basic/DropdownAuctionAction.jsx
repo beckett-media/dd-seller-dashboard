@@ -52,6 +52,7 @@ const DropdownAuctionAction = ({
         <span style={{ cursor: 'pointer' }}>
           <a
             target="_blank"
+            rel="noreferrer"
             href={`${marketplaceURL}/auction-product/${itemToHandle._id}`}>
             <i className="icon-store mr-2"></i>
           </a>
