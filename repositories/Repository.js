@@ -3,14 +3,15 @@ import axios from 'axios';
 // export const marketplaceDomain = "epic-villani-e0510b.netlify.app";
 // export const marketplaceURL = "https://epic-villani-e0510b.netlify.app";
 
-export const baseDomain = 'https://api.duedilly.co';
+export const baseDomain = process.env.NEXT_PUBLIC_API_BASE_DOMAIN;
 // export const baseDomain = "https://staging.duedilly.co";
 // export const baseDomain = "http://127.0.0.1:3000";
 
-export const marketplaceDomain = 'marketplace.duedilly.co';
+export const marketplaceDomain =
+  process.env.NEXT_PUBLIC_MARKETPLACE_DOMAIN;
 // export const marketplaceDomain = "localhost:3001";
 
-export const marketplaceURL = 'https://marketplace.duedilly.co';
+export const marketplaceURL = process.env.NEXT_PUBLIC_MARKETPLACE_URL;
 // export const marketplaceURL = "https://localhost:3001";
 
 const xAppToken = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBOYW1lIjoiRENHUyIsImlhdCI6MTYwNzg2NDcwMX0.F_3ZTAs_7MbboyzrNCkg0oOyV3yIacP81wee8LPTHJw`;
@@ -24,8 +25,7 @@ export const customHeaders = {
 };
 
 export const baseUrl = `${baseDomain}`;
-export const s3baseURL =
-  'https://duedillymobile4ddd12da3ecd4a37ab585dd4904acd7e125824-prod.s3.amazonaws.com/public';
+export const s3baseURL = process.env.NEXT_PUBLIC_S3_BASE_URL;
 
 const instance = axios.create({
   baseUrl,
