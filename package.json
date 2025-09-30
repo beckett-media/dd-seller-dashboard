@@ -19,7 +19,7 @@
     "antd": "^4.8.5",
     "antd-input-tag": "^1.0.14",
     "apexcharts": "^3.22.2",
-    "axios": "^0.21.1",
+    "axios": "^0.30.2",
     "cryptr": "^6.0.2",
     "dayjs": "^1.10.6",
     "es6-promise": "^4.2.8",
